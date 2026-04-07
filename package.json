@@ -1,0 +1,23 @@
+{
+  "name": "lunar_archive_initiative",
+  "version": "1.0.0",
+  "description": "Drupal CMS is a fast-moving open source product that enables site builders to easily create new Drupal sites and extend them with smart defaults, all using their browser.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinicius-o-souza/lunar_archive_initiative.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/vinicius-o-souza/lunar_archive_initiative/issues"
+  },
+  "homepage": "https://github.com/vinicius-o-souza/lunar_archive_initiative#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.5.2"
+  }
+}
