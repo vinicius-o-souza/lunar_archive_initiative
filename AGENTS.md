@@ -1,3 +1,11 @@
+# ✦ Lunar Archive Initiative
+
+The Lunar Archive Initiative (LAI) is a fictitious non-profit web experience built as a portfolio project. It simulates an organization dedicated to preserving humanity's cultural and digital artifacts in a permanent vault on the Moon. The site combines a modern SaaS-style interface with non-profit storytelling — every product, plan, and interaction ties back to the Vault, which functions as both the narrative engine and the central design metaphor. This is entirely fictional and communicates that clearly throughout. The footer of every page reads: **THIS IS A FICTITIOUS PROJECT FOR PORTFOLIO PURPOSES.**
+
+The project is built on Drupal CMS 2.0 using the Canvas Experience Builder for all page assembly, the Haven base theme with a custom child theme (`lunar_archive_initiative`), and TailwindCSS compiled into that child theme. Pages are content-driven: products and blog posts are all managed as Drupal content types, rendered through Views and Canvas sections using Haven's component library plus 8 bespoke Single Directory Components (SDCs) built for this project. Phosphor Icons is the only icon library. No frontend frameworks. No real API calls.
+
+The tone throughout is dry and deadpan — the site presents itself as a completely legitimate organization. The humor comes from the contrast between serious delivery and an absurd premise. Do not wink at the camera. State everything as fact.
+
 # Agent guidance for this Drupal site
 
 This codebase is a Composer-managed Drupal site. Local development uses `ddev`.

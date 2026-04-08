@@ -1,22 +1,5 @@
 # Customizing Lunar Archive Initiative Theme
 
-**Don't subtheme Lunar Archive Initiative Theme**. It is tightly coupled to the Lunar Archive Initiative site template and does not provide backwards compatibility.
-
-### Fonts & colors
-
-To change the fonts or colors, copy the `src/theme.css` and `src/fonts.css` files to the web root, so that `theme.css` and `fonts.css` are sitting next to `index.php`. Commit them to your Git repository, and clear Drupal's cache. You can customize them however you like; changes you make to it will be reflected immediately on your site.
-
-If you want to make deeper customizations, you will need to convert Lunar Archive Initiative Theme to a custom theme with the same machine name. You can do this by running the following at the command line, from the Drupal project root (assuming `web` is the web root):
-
-```shell
-mkdir -p web/themes/custom
-cp -R web/themes/contrib/lunar_archive_initiative web/themes/custom/lunar_archive_initiative
-git add web/themes/custom/lunar_archive_initiative
-composer remove drupal/lunar_archive_initiative
-```
-
-Finally, clear Drupal's cache (via the UI, or `drush cache:rebuild`).
-
 ### Custom components
 
 Lunar Archive Initiative Theme uses [single-directory components](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components) and comes with a variety of commonly used components. You can add new components and modify existing ones, but be sure to rebuild the CSS when you make changes.

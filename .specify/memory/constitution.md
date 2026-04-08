@@ -1,50 +1,284 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+==================
+Version change: 1.2.0 → 1.2.1
+Reason: Sync Impact Report correction (PATCH — no governance change).
+  The prior report incorrectly listed the SDD sequence as a numbered workflow
+  step. That step was removed; the SDD sequence remains mandated implicitly
+  via the Reference Documents section (LUNAR_ARCHIVE_INITIATIVE.md Part IX).
+
+--- Prior amendment (1.1.0 → 1.2.0) summary ---
+Modified principles:
+  - II. Theme Discipline — added design system lock: all design token values
+    (colors, typography, spacing, motion) MUST follow LUNAR_ARCHIVE_INITIATIVE.md
+    Part III. No deviation without a constitutional amendment.
+  - IV. Tone Integrity — expanded disclaimer placement from "footer only" to
+    all 8 mandatory placement locations defined in the spec (Part I).
+Added sections/principles:
+  - Principle VI: Accessibility (NON-NEGOTIABLE) — new principle from spec Part XI.
+  - Reference Documents — new section establishing LUNAR_ARCHIVE_INITIATIVE.md as
+    the single source of truth for all build decisions.
+  - Development Workflow steps 11–12: commit convention (Part IX) and design token
+    authority. SDD sequence is mandated via Reference Documents, not as a numbered
+    workflow step.
+  - Stack Constraints rows: heading + body fonts, Drupal Webform module.
+Removed sections: None.
+Templates requiring updates:
+  ✅ .specify/memory/constitution.md — updated (this file)
+  ✅ .specify/templates/plan-template.md — no change required.
+  ✅ .specify/templates/spec-template.md — no change required.
+  ✅ .specify/templates/tasks-template.md — no change required.
+  ✅ .specify/templates/agent-file-template.md — no change required.
+Follow-up TODOs: None.
+-->
+
+# Lunar Archive Initiative Constitution
+
+## Reference Documents
+
+The following documents govern all build decisions for this project. They MUST be
+consulted in the order listed before starting any implementation task:
+
+1. **This constitution** — governance rules and non-negotiable principles.
+2. **`LUNAR_ARCHIVE_INITIATIVE.md`** (project root) — the single source of truth for
+   all build decisions: Canvas page assembly, content type configuration, component
+   specifications, design system values, interactivity contracts, accessibility baseline,
+   and SDD workflow. Every component, node, and View MUST be traceable to a rule there.
+3. **`AGENTS.md`** (project root) — Drupal agent operational rules.
+4. **`DRUPAL_CODING_STANDARDS.md`** (project root) — PHP coding standards.
+5. **`public_html/themes/custom/lunar_archive_initiative/AGENTS.md`** — Twig and CVA
+   coding rules for theme work.
+6. **`public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md`** — CSS,
+   component, and JavaScript customization guidance for theme work.
+
+In any conflict between these documents, this constitution takes precedence for
+governance rules; `LUNAR_ARCHIVE_INITIATIVE.md` takes precedence for build decisions
+(design tokens, page structure, component props, copy requirements).
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Content-First Architecture
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All site content — products, blog posts, testimonials, pricing tiers, team members — MUST
+exist as Drupal content types managed through the CMS. No content may be hardcoded in
+templates, PHP, or configuration files. Views and Canvas Experience Builder sections MUST
+be used for all content rendering and page assembly. Custom PHP logic MUST NOT replicate
+what Drupal's content model, Views, or Canvas already provide.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Exception**: Leadership profiles, archive plans, open roles, and coordinate data are
+intentionally hardcoded into their respective SDC instances in Canvas. This is specified
+in `LUNAR_ARCHIVE_INITIATIVE.md` Part IV and is not a violation of this principle.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: The project is a portfolio demonstration of Drupal CMS 2.0 capabilities.
+Bypassing the content model undermines the project's core purpose.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Theme Discipline
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+All visual customization MUST live in the `lunar_archive_initiative` child theme under
+`public_html/themes/custom/`. Drupal core, contributed modules, and the Haven base theme
+MUST NOT be edited in place. TailwindCSS MUST be compiled within the child theme; inline
+styles are prohibited. New UI components MUST be implemented as Single Directory Components
+(SDCs) inside the child theme's `components/` directory. Phosphor Icons is the only
+permitted icon library — no other icon sets may be introduced.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Before creating a new SDC, Haven's existing component library MUST be evaluated. New SDCs
+require explicit justification in the implementation plan.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Design system lock**: All design token values — colors, typography scale, spacing,
+border radius, shadows, animation durations, and motion behavior — MUST follow the locked
+specifications in `LUNAR_ARCHIVE_INITIATIVE.md` Part III. No design value may deviate
+from those specifications. Changes to the design system require an amendment to
+`LUNAR_ARCHIVE_INITIATIVE.md` Part III and a corresponding update to this constitution.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Theme reference documents (MUST be consulted before any theme change)**:
+
+Before making any modification to the child theme — including Twig templates, SDCs,
+CSS, JavaScript, or component schemas — the following documents MUST be read in full:
+
+- `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` — mandatory Twig and CVA
+  coding rules: CVA for all conditional classes, `yes`/`no` variant keys, multi-line CVA
+  formatting, array class strings, input normalization for `Cva::apply()`, no inline
+  conditionals in attributes, no split tags across conditionals, no dynamic tag names,
+  `with_context: false` / `with only` on all component includes, and the post-change
+  workflow (`npm run format` then `npm run build`).
+- `public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` — guidance for CSS
+  customization (TailwindCSS build), code formatting (Prettier), and component JavaScript
+  (`ComponentInstance` / `ComponentType` pattern).
+
+Any theme change that violates a rule in either document is a Principle II violation.
+
+**Rationale**: Proper child-theme architecture isolates customizations, survives base-theme
+updates, and is itself a portfolio signal. The reference documents encode the project's
+Twig and CSS conventions; consulting them before each change prevents drift.
+
+### III. Drupal Coding Standards (NON-NEGOTIABLE)
+
+All custom PHP code MUST comply with the rules in `DRUPAL_CODING_STANDARDS.md`. The
+non-negotiable requirements are:
+
+- Every PHP file MUST open with `<?php`, a blank line, then `declare(strict_types=1);`.
+- All dependencies MUST be constructor-injected. `\Drupal::` static calls are forbidden
+  inside class bodies; they are permitted only in `.module` files and procedural contexts.
+- Hooks MUST be implemented as OOP classes in `src/Hook/` using the `#[Hook]` attribute.
+  New hook implementations MUST NOT be added to `.module` files.
+- PHPStan MUST pass at the configured level with no suppressed errors before any commit
+  touching custom PHP. PHPCS MUST pass against the `Drupal,DrupalPractice` standard.
+- Entity queries MUST always call `->accessCheck(TRUE)` or `->accessCheck(FALSE)` explicitly.
+- SQL string concatenation is prohibited. All database access MUST use the entity query API
+  or parameterized `database` service queries.
+- Every concrete service MUST implement a corresponding interface.
+
+**Rationale**: Code quality is a primary portfolio signal. Violations directly undermine
+the project's stated purpose.
+
+### IV. Tone Integrity
+
+All copy — page headings, body text, product descriptions, blog posts, metadata, component
+labels — MUST maintain the project's dry, deadpan voice. The site presents itself as a
+completely legitimate organization pursuing a serious mission. Irony, winking commentary,
+self-aware humor, hedging language, and scare quotes are prohibited.
+
+**Fictional disclaimer — mandatory content**: The footer disclaimer
+("THIS IS A FICTITIOUS PROJECT FOR PORTFOLIO PURPOSES.") MUST appear on every page.
+Additionally, fictional disclaimers MUST appear — using matter-of-fact, never apologetic
+tone — in all of the following locations:
+
+- Home page hero section
+- Archive pricing section
+- Contact form microcopy
+- Vault page V.1 hero (`hero-vault` disclaimer prop)
+- Vault page V.7 CTA text
+- All 5 legal pages (bottom badge)
+- Careers application form microcopy
+- Every product detail page, below the "Add to Vault" button
+
+**Rationale**: The comedic effect derives from contrast between serious delivery and an
+absurd premise. Any break in character collapses that effect. Disclaimer placement ensures
+legal/ethical clarity without sacrificing the deadpan framing.
+
+### V. Simplicity
+
+No frontend JavaScript frameworks (React, Vue, Alpine, Svelte, or equivalents) may be
+introduced. No real external API calls may be made — all data is CMS-managed. No
+JavaScript that depends on external CDNs not bundled in the theme. Custom Drupal modules
+MUST be justified by a demonstrable gap in contributed functionality, not by preference
+for custom code. Complexity MUST be documented and justified in the plan's Complexity
+Tracking table before it is introduced. YAGNI applies.
+
+**Rationale**: The project scope is a portfolio demonstration, not a production system.
+Unnecessary complexity obscures the work it is meant to showcase.
+
+### VI. Accessibility (NON-NEGOTIABLE)
+
+All components and Canvas assemblies MUST meet the following baseline. No exceptions.
+
+- All interactive elements MUST be keyboard-accessible (Tab + Enter/Space).
+- Visible focus rings MUST be present on all inputs, buttons, and accordion triggers.
+- Icon-only buttons MUST have ARIA labels.
+- WCAG AA color contrast minimum MUST be met on all text. Verify `#64748B` on `#EEF2F7`.
+- Webform fields MUST have associated `<label>` elements with matching `for`/`id`
+  attributes.
+- All `image` components MUST have meaningful `alt` text; decorative images MUST use
+  `alt=""`.
+- Haven `accordion`: `aria-expanded` MUST be present on the trigger button.
+- Drupal Webform confirmation messages MUST use `role="status"` for screen reader
+  announcement.
+- Mobile touch targets MUST be minimum `44px` height on all interactive elements.
+
+**Rationale**: Accessibility is a baseline quality gate, not an enhancement. A portfolio
+project that fails WCAG AA undermines the professional signal the site is meant to deliver.
+
+## Stack Constraints
+
+The following technology choices are locked for the life of this project. They MUST NOT be
+changed without a constitutional amendment (MINOR version bump or higher):
+
+| Layer | Technology |
+|---|---|
+| CMS | Drupal CMS 2.0 |
+| Page builder | Canvas Experience Builder |
+| Base theme | Haven |
+| Child theme | `lunar_archive_initiative` |
+| CSS framework | TailwindCSS (compiled in child theme) |
+| Icon library | Phosphor Icons (exclusively) |
+| Heading fonts | Cormorant Garamond or Playfair Display (Google Fonts) |
+| Body fonts | Inter or DM Sans (Google Fonts) |
+| Forms | Drupal Webform module (`contact_form`, `careers_application`) |
+| Local environment | DDEV |
+| PHP static analysis | PHPStan |
+| PHP code style | PHPCS (`Drupal,DrupalPractice` standard) |
+| E2E testing | Playwright |
+| Dependency management | Composer |
+| Frontend frameworks | None permitted |
+| External CDN dependencies | None permitted |
+| External API integrations | None permitted |
+
+Contributed modules and libraries may be added via Composer. New SDCs may be added within
+the child theme. Custom Drupal modules may be added under `public_html/modules/custom/`.
+
+## Development Workflow
+
+The following process rules MUST be followed on every change:
+
+1. All development MUST use the DDEV local environment (`ddev start`, `ddev restart`,
+   `ddev drush`, etc.). Never run `php`, `composer`, or `drush` directly outside DDEV.
+2. PHP dependencies MUST be managed via `ddev composer require` — never bare `composer`.
+3. Configuration changes MUST be exported with `ddev drush config:export --yes` before
+   committing. Configuration MUST be imported after pulling changes with
+   `ddev drush config:import --yes`.
+4. Caches MUST be cleared after any code or configuration change:
+   `ddev drush cache:rebuild`.
+5. PHPStan and PHPCS MUST pass before any commit that touches custom PHP code.
+6. The following files and directories MUST NOT be committed: `.env`, `settings.local.php`,
+   `.ddev/config.local.yaml`, `vendor/`, and uploaded files under `web/sites/*/files`.
+7. Drupal core and contributed projects MUST NOT be edited in place.
+8. Custom code belongs exclusively in `public_html/modules/custom/` and
+   `public_html/themes/custom/`.
+9. Before any change to the child theme, read
+   `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` and
+   `public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` in full.
+10. After any change to the child theme, run `npm run format` then `npm run build` from
+    the theme directory (`public_html/themes/custom/lunar_archive_initiative/`).
+11. **Commit convention**: All commits MUST follow the format in
+    `LUNAR_ARCHIVE_INITIATIVE.md` Part IX:
+    ```
+    feat(component):    build vault-tracker SDC
+    feat(content-type): add lai_product content type
+    feat(view):         add lai_shop view
+    feat(canvas):       assemble Vault page V.1–V.7
+    fix(card-stat):     correct serif accent color on value
+    style(child-theme): add .lai-left-rule and .lai-overlap-below
+    data(content):      create 6 shop products in Drupal admin
+    ```
+12. For all design token decisions (colors, typography, spacing, motion), consult
+    `LUNAR_ARCHIVE_INITIATIVE.md` Part III — it is authoritative and locked.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other guidance for the Lunar Archive Initiative project.
+In any conflict between this document and another file, this constitution takes precedence
+for governance rules; `LUNAR_ARCHIVE_INITIATIVE.md` takes precedence for build-level
+decisions (design tokens, page structure, component props, copy requirements).
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment procedure**:
+
+1. Document the rationale for the change.
+2. Apply a semantic version bump:
+   - MAJOR — principle removed, redefined, or made incompatible with prior behavior.
+   - MINOR — new principle or section added, or existing guidance materially expanded.
+   - PATCH — clarifications, wording, or typo fixes with no semantic change.
+3. Update `LAST_AMENDED_DATE` to the date of amendment (ISO 8601: YYYY-MM-DD).
+4. Prepend an updated Sync Impact Report HTML comment to this file.
+5. Review all dependent templates and update any references that are no longer accurate.
+6. If `LUNAR_ARCHIVE_INITIATIVE.md` is also amended (e.g., design system change), both
+   documents MUST be updated in the same commit.
+
+**Compliance**:
+
+- All implementation plans MUST include a Constitution Check gate before Phase 0 research
+  and re-checked after Phase 1 design.
+- Any deviation from a principle MUST be justified in the plan's Complexity Tracking table.
+- All code reviews MUST verify compliance with Principles III, II, and VI before approval.
+- Agent guidance files (e.g., `AGENTS.md`) MUST remain consistent with this constitution.
+
+**Version**: 1.2.1 | **Ratified**: 2026-04-07 | **Last Amended**: 2026-04-07
