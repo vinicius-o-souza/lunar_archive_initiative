@@ -1,0 +1,73 @@
+{#
+/**
+ * @file
+ * Theme override to display the Secondary navigation menu.
+ *
+ * Renders a two-level multi-column grid:
+ * - Top-level items are non-linked column headings (<nolink> route → <span>).
+ * - Child items are <a> links listed beneath each heading.
+ * - If a top-level item has no children, the column is skipped entirely.
+ *
+ * Available variables:
+ * - items: Top-level menu items (columns).
+ * - attributes: HTML attributes for the <nav> wrapper.
+ * - menu_label: Accessible label for aria-label.
+ */
+#}
+
+{% set nav_classes = 'secondary-nav' %}
+{% set attributes = attributes ? attributes.addClass(nav_classes) : ' class="' ~ nav_classes ~ '"' %}
+
+<nav {{ attributes }} aria-label="{{ menu_label }}">
+  <ul class="grid grid-cols-2 gap-8 md:grid-cols-3">
+    {% for item in items %}
+      {# Skip columns with no children — FR-006 / contract requirement #}
+      {% if item.below is not empty %}
+        {% set title = item.title is not empty ? item.title : item.text %}
+        {% set url %}
+          {{- item.url -}}
+        {% endset %}
+
+        <li>
+          {# Column heading: render as <a> only if URL is non-empty and not <nolink> #}
+          {% if url is not empty and url != '#' %}
+            <a
+              href="{{ url }}"
+              class="text-sm font-semibold tracking-wider text-primary-foreground/70 uppercase hover:underline hover:underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {{ title }}
+            </a>
+          {% else %}
+            <span class="text-sm font-semibold tracking-wider text-primary-foreground/70 uppercase">{{ title }}</span>
+          {% endif %}
+
+          <ul class="mt-3 flex flex-col gap-2">
+            {% for child in item.below %}
+              {% set child_title = child.title is not empty ? child.title : child.text %}
+              {% set child_url %}
+                {{- child.url -}}
+              {% endset %}
+
+              <li>
+                {% if child_url is not empty %}
+                  <a
+                    href="{{ child_url }}"
+                    class="flex min-h-[44px] items-center text-sm text-primary-foreground/90 hover:underline hover:underline-offset-2 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground {{
+                    child.in_active_trail
+                      ? 'font-semibold'
+                      : ''
+                    }}"
+                  >
+                    {{ child_title }}
+                  </a>
+                {% else %}
+                  <span class="flex min-h-[44px] items-center text-sm text-primary-foreground/70">{{ child_title }}</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>

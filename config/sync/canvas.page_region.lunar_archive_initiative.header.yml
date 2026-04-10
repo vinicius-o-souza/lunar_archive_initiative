@@ -2,9 +2,34 @@ uuid: fccbd308-0e69-4375-b8f0-da23586de951
 langcode: en
 status: true
 dependencies:
+  config:
+    - canvas.component.block.system_branding_block
+    - canvas.component.block.system_menu_block.main
+    - canvas.component.sdc.lunar_archive_initiative.navbar
+  module:
+    - options
   theme:
     - lunar_archive_initiative
 id: lunar_archive_initiative.header
 region: header
 theme: lunar_archive_initiative
-component_tree: {  }
+component_tree:
+  0:
+    uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    component_id: sdc.lunar_archive_initiative.navbar
+    component_version: 3149f199d66bbc29
+    inputs: '{"menu_align":"left"}'
+  '0:logo:0':
+    parent_uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    slot: logo
+    uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+    component_id: block.system_branding_block
+    component_version: b168140fdcaebae5
+    inputs: '{"label":"Site branding","label_display":"0","use_site_logo":true,"use_site_name":false,"use_site_slogan":false}'
+  '0:navigation:0':
+    parent_uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    slot: navigation
+    uuid: c3d4e5f6-a7b8-9012-cdef-123456789012
+    component_id: block.system_menu_block.main
+    component_version: 023ff7ba63f80798
+    inputs: '{"label":"Main navigation","label_display":"0","level":1,"depth":null,"expand_all_items":false}'

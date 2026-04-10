@@ -6,5 +6,5 @@ _core:
   default_config_hash: NlaaiQOSf0HWxoknAbNx3SkNkB3KuiVaH-qqdkZcmQY
 id: top-tasks
 label: 'Top tasks'
-description: 'Things users can do when they start using Drupal CMS.'
+description: 'Quick-access links to the most common tasks for new site users and content editors'
 locked: false

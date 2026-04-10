@@ -6,5 +6,5 @@ _core:
   default_config_hash: GufBG4ciNyD-y2OVzA-OaTPou_uOUTrrPmaDe3GFeoQ
 id: secondary
 label: 'Secondary navigation'
-description: 'Site section links for content outside the main navigation'
+description: 'Grouped footer links organized by category (Explore, Organization, Legal)'
 locked: false

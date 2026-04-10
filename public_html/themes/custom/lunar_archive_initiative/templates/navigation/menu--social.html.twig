@@ -1,10 +1,16 @@
 {#
 /**
  * @file
- * Theme override to display a menu.
+ * Theme override to display the Social menu.
+ *
+ * Relies on ui_icons_menu with "Icon only" display mode.
+ * When icon_display = 'icon_only', ui_icons_menu replaces item.title with
+ * the rendered SVG icon. The original CMS title (e.g. "LinkedIn") is
+ * recovered from item.original_link.title for the accessible aria-label.
  *
  * Available variables:
- * - menu_name: The machine name of the menu.
+ * - attributes: HTML attributes for the wrapper element.
+ * - menu_name: Always 'social'.
  * - items: A nested list of menu items. Each menu item contains:
  *   - attributes: HTML attributes for the menu item.
  *   - below: The menu item child items.
@@ -25,12 +31,12 @@
     <li class="social-menu--item text-accent">
       <a
         href="{{ item.url }}"
-        aria-label="Follow us on {{ item.title|striptags|trim }}"
+        aria-label="Follow us on {{ item.original_link.title }}"
         target="_blank"
         rel="noopener noreferrer"
-        class="social-menu--icon align-center flex aspect-square text-3xl opacity-100 hover:opacity-60"
+        class="social-menu--icon align-center flex aspect-square text-3xl opacity-100 hover:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        {{ item.title }}
+        {{- item.title -}}
       </a>
     </li>
   {% endfor %}

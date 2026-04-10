@@ -475,11 +475,13 @@ Component: navbar
 Props: menu_align: center
 Slots:
   logo:       Site logo SVG — "✦ Lunar Archive Initiative" wordmark
-  navigation: Drupal menu "Main navigation"
+  navigation: Drupal menu "Main navigation" (machine name: main)
               Items: Home / Shop / Blog / About (4 items, no Leadership/Careers)
+              Layout: flat horizontal bar — no dropdowns, each item is a direct link
+              Mobile: collapses to hamburger toggle (via navbar.js)
   links:      button (variant: primary, size: medium,
                       label: "Fund the Vault", href: /shop#plans)
-Notes: Sticky on scroll, hamburger mobile (via navbar.js)
+Notes: Sticky on scroll. Active page link visually highlighted.
 ```
 
 ### Global: Footer (all pages)
@@ -493,15 +495,25 @@ Slots:
       text: "Humanity's backup, stored beyond Earth."
       text: Newsletter description
       button: "Subscribe to the Void" (variant: primary)
+      Drupal menu "Social" (machine name: social)
+        Layout: icon-only links — each item displays the platform icon (Phosphor Icons),
+                no text labels visible. Links open in a new tab.
   footer_last:
-    grid (4 columns desktop, 2 mobile)
-      Col 1 — Explore:       menu "Footer - Explore" (Home/Shop/Blog/About/FAQ)
-      Col 2 — Organization:  menu "Footer - Organization" (Vault/Leadership/Careers/Contact)
-      Col 3 — Legal:         menu "Footer - Legal" (Terms/Privacy/Cookies/Refunds/Lunar Jurisdiction)
+    Drupal menu "Secondary navigation" (machine name: secondary)
+    Layout: multi-column block — parent menu items render as column headings,
+            child links render as a list beneath each heading.
+    Columns (defined via parent/child menu item hierarchy):
+      Col 1 — Explore:       Home / Shop / Blog / About / FAQ
+      Col 2 — Organization:  The Vault / Leadership / Careers / Contact
+      Col 3 — Legal:         Terms / Privacy / Cookies / Refunds / Lunar Jurisdiction
   footer_utility_first: text: copyright
   footer_utility_last:
-    badge: style: accent,
-           label: "THIS IS A FICTITIOUS PROJECT FOR PORTFOLIO PURPOSES"
+    Drupal menu "Footer" (machine name: footer)
+    Layout: flat slim bar at the very bottom of the page for low-priority utility links
+            (e.g., cookie preferences, legal notices).
+    Also includes:
+      badge: style: accent,
+             label: "THIS IS A FICTITIOUS PROJECT FOR PORTFOLIO PURPOSES"
 ```
 
 ### Home Page (`/`)
@@ -855,15 +867,40 @@ Vault node      → /vault
 
 ### 7.2 Menus
 
-| Menu | Items |
-|---|---|
-| Main navigation | Home / Shop / Blog / About |
-| Footer — Explore | Home / Shop / Blog / About / FAQ |
-| Footer — Organization | The Vault / Leadership / Careers / Contact |
-| Footer — Legal | Terms / Privacy / Cookies / Refunds / Lunar Jurisdiction |
+All Default Theme menus use the Drupal CMS 2.0 built-in menu system. Machine names are
+authoritative and must be used in block configuration and Canvas assembly.
 
-**Note:** Leadership and Careers are NOT in main navigation. Accessible via About page
-CTAs and the Footer — Organization column only.
+#### Default Theme Menus
+
+| Menu | Machine Name | Placement | Layout | Items |
+|---|---|---|---|---|
+| Main navigation | `main` | Page header | Flat horizontal bar — no dropdowns | Home / Shop / Blog / About |
+| Secondary navigation | `secondary` | Footer columns | Multi-column block (parent = column heading, children = links below) | See column breakdown below |
+| Social | `social` | Footer social area | Icon-only links (Phosphor Icons), no text labels, open in new tab | Social media profiles |
+| Footer | `footer` | Bottom utility bar | Flat slim bar below secondary nav and social icons | Cookie preferences / low-priority utility links |
+
+**Secondary navigation column structure** (defined via parent/child menu item hierarchy):
+
+| Column heading (parent item) | Child links |
+|---|---|
+| Explore | Home / Shop / Blog / About / FAQ |
+| Organization | The Vault / Leadership / Careers / Contact |
+| Legal | Terms / Privacy / Cookies / Refunds / Lunar Jurisdiction |
+
+**Note:** Leadership and Careers are NOT in Main navigation. Accessible via About page
+CTAs and the Secondary navigation — Organization column only.
+
+#### Menu Description Requirements
+
+All default Drupal CMS 2.0 menu descriptions must be replaced with user-friendly
+descriptions before launch. The descriptions below replace the Drupal defaults:
+
+| Menu | Default (Drupal CMS 2.0) | Updated Description |
+|---|---|---|
+| Main navigation | Site section links | Primary links to the main sections of the website |
+| Secondary navigation | Site section links for content outside the main navigation | Grouped footer links organized by category (Explore, Organization, Legal) |
+| Social | Social media links | Links to the organization's social media profiles and channels |
+| Footer | Site information links | Low-priority utility links displayed at the bottom of every page (e.g., cookie preferences) |
 
 ### 7.3 Webforms
 

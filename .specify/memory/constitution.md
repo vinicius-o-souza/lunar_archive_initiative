@@ -1,28 +1,49 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 1.2.0 → 1.2.1
-Reason: Sync Impact Report correction (PATCH — no governance change).
-  The prior report incorrectly listed the SDD sequence as a numbered workflow
-  step. That step was removed; the SDD sequence remains mandated implicitly
-  via the Reference Documents section (LUNAR_ARCHIVE_INITIATIVE.md Part IX).
+Version change: 1.4.0 → 1.5.0
+Reason: Drupal CMS 2.0 and Playwright lessons from 001-website-navigations (MINOR —
+  new guidance added to two existing sections, no principles removed or redefined).
 
---- Prior amendment (1.1.0 → 1.2.0) summary ---
-Modified principles:
-  - II. Theme Discipline — added design system lock: all design token values
-    (colors, typography, spacing, motion) MUST follow LUNAR_ARCHIVE_INITIATIVE.md
-    Part III. No deviation without a constitutional amendment.
-  - IV. Tone Integrity — expanded disclaimer placement from "footer only" to
-    all 8 mandatory placement locations defined in the spec (Part I).
-Added sections/principles:
-  - Principle VI: Accessibility (NON-NEGOTIABLE) — new principle from spec Part XI.
-  - Reference Documents — new section establishing LUNAR_ARCHIVE_INITIATIVE.md as
-    the single source of truth for all build decisions.
-  - Development Workflow steps 11–12: commit convention (Part IX) and design token
-    authority. SDD sequence is mandated via Reference Documents, not as a numbered
-    workflow step.
-  - Stack Constraints rows: heading + body fonts, Drupal Webform module.
-Removed sections: None.
+Changes in this amendment:
+  - Development Workflow step 3: added WARNING about config:import overwriting
+    in-memory drush changes that have not been exported yet. Prevents a recurring
+    mistake where menu/config changes are silently reset by a subsequent import.
+  - Principle VII: added three Playwright/Drupal CMS 2.0 specifics:
+    (a) non-admin projects must use testIgnore for *.admin.spec.ts;
+    (b) anonymous context inside admin project requires storageState with empty
+        cookies/origins, not undefined;
+    (c) Drupal CMS 2.0 returns 403 (not a login redirect) for anonymous users on
+        protected pages — permission boundary tests must check response status.
+  - theme AGENTS.md: added "Menu Templates and ui_icons_menu" section documenting
+    icon_only display mode behavior (item.title = SVG, use item.original_link.title
+    for aria-label) and updated the Summary list with rule 14.
+
+Templates requiring updates:
+  ✅ .specify/memory/constitution.md — updated (this file)
+  ✅ public_html/themes/custom/lunar_archive_initiative/AGENTS.md — updated
+  ✅ .specify/templates/plan-template.md — no change required
+  ✅ .specify/templates/spec-template.md — no change required
+  ✅ .specify/templates/tasks-template.md — no change required
+Follow-up TODOs: None.
+
+--- Prior amendment (1.3.0 → 1.4.0) summary ---
+Playwright testing mandate added (MINOR — Principle VII added).
+
+--- Prior amendment (1.2.1 → 1.3.0) summary ---
+Navigation architecture defined (MINOR). Four Default Theme menus documented.
+
+-->
+<!--
+SYNC IMPACT REPORT (superseded)
+==================
+Version change: 1.3.0 → 1.4.0
+Reason: Playwright testing mandate added (MINOR — new principle added).
+  Principle VII: Test Coverage (NON-NEGOTIABLE) requires every feature spec to have
+  a corresponding Playwright test file covering all user story acceptance scenarios.
+  Development Workflow step 13 added: tests must pass before merging any feature branch.
+  Stack Constraints row added: Playwright already listed, no change needed there.
+
 Templates requiring updates:
   ✅ .specify/memory/constitution.md — updated (this file)
   ✅ .specify/templates/plan-template.md — no change required.
@@ -30,6 +51,53 @@ Templates requiring updates:
   ✅ .specify/templates/tasks-template.md — no change required.
   ✅ .specify/templates/agent-file-template.md — no change required.
 Follow-up TODOs: None.
+
+--- Prior amendment (1.2.1 → 1.3.0) summary ---
+Navigation architecture defined (MINOR). Four Default Theme menus documented with
+machine names, placements, layouts, and updated descriptions.
+
+--- Prior amendment (1.2.0 → 1.2.1) summary ---
+Sync Impact Report correction (PATCH — no governance change).
+
+--- Prior amendment (1.1.0 → 1.2.0) summary ---
+Modified principles: II (design system lock), IV (disclaimer placement).
+Added: Principle VI (Accessibility), Reference Documents, Workflow steps 11–12,
+Stack Constraints rows (fonts, Webform).
+-->
+Reason: Navigation architecture defined (MINOR — new build-level guidance added).
+  Default Theme navigation structure is now specified: four menus (Main navigation,
+  Secondary navigation, Social, Footer) with machine names, placements, layouts, and
+  updated descriptions. LUNAR_ARCHIVE_INITIATIVE.md Part VI (Global Navbar/Footer) and
+  Part VII Section 7.2 updated accordingly.
+
+Changes in this amendment:
+  - Stack Constraints: no change.
+  - LUNAR_ARCHIVE_INITIATIVE.md Part VI — Global Navbar updated: machine name `main`
+    added; layout documented as flat horizontal bar, no dropdowns, hamburger mobile.
+  - LUNAR_ARCHIVE_INITIATIVE.md Part VI — Global Footer updated: replaced three custom
+    "Footer — Explore/Organization/Legal" menus with Drupal CMS 2.0 native menus:
+    Secondary navigation (`secondary`) as multi-column block, Social (`social`) as
+    icon-only links, Footer (`footer`) as bottom utility bar.
+  - LUNAR_ARCHIVE_INITIATIVE.md Section 7.2 — Menus table replaced with authoritative
+    four-menu Default Theme table (machine names, placements, layouts, items) plus
+    Secondary navigation column breakdown and updated description requirements.
+
+Templates requiring updates:
+  ✅ .specify/memory/constitution.md — updated (this file)
+  ✅ LUNAR_ARCHIVE_INITIATIVE.md — updated (Part VI and Section 7.2)
+  ✅ .specify/templates/plan-template.md — no change required.
+  ✅ .specify/templates/spec-template.md — no change required.
+  ✅ .specify/templates/tasks-template.md — no change required.
+  ✅ .specify/templates/agent-file-template.md — no change required.
+Follow-up TODOs: None.
+
+--- Prior amendment (1.2.0 → 1.2.1) summary ---
+Sync Impact Report correction (PATCH — no governance change).
+
+--- Prior amendment (1.1.0 → 1.2.0) summary ---
+Modified principles: II (design system lock), IV (disclaimer placement).
+Added: Principle VI (Accessibility), Reference Documents, Workflow steps 11–12,
+Stack Constraints rows (fonts, Webform).
 -->
 
 # Lunar Archive Initiative Constitution
@@ -168,6 +236,40 @@ Tracking table before it is introduced. YAGNI applies.
 **Rationale**: The project scope is a portfolio demonstration, not a production system.
 Unnecessary complexity obscures the work it is meant to showcase.
 
+### VII. Test Coverage (NON-NEGOTIABLE)
+
+Every feature spec MUST have a corresponding Playwright test file in `tests/` that covers
+all user story acceptance scenarios defined in the spec. No feature branch may be merged
+without passing Playwright tests.
+
+**Requirements**:
+
+- Every user story in a spec MUST map to at least one Playwright `test.describe` block.
+- Every acceptance scenario in a user story MUST map to at least one `test()` assertion.
+- Anonymous visitor behavior and authenticated (admin) behavior MUST be tested separately:
+  - Anonymous tests go in `tests/<feature-name>.spec.ts`.
+  - Admin/authenticated tests go in `tests/<feature-name>.admin.spec.ts`, using the saved
+    session from `tests/.auth/admin.json` (generated by `tests/auth.setup.ts`).
+- Accessibility assertions from Principle VI MUST be covered by at least one test per
+  component (focus visibility, ARIA labels, keyboard navigation).
+- Tests MUST use `baseURL` from `playwright.config.ts` — no hardcoded URLs.
+- `tests/.auth/admin.json` MUST NOT be committed to version control (`.gitignore` entry
+  required).
+- `npx playwright test` MUST pass across all configured projects before merging.
+- Non-admin Playwright projects (chromium, firefox, webkit, Mobile Chrome) MUST include
+  `testIgnore: /.*\.admin\.spec\.ts/` to prevent admin test files from running without
+  an authenticated session.
+- To test anonymous behavior inside an admin Playwright project, use
+  `browser.newContext({ storageState: { cookies: [], origins: [] } })` — passing
+  `storageState: undefined` does NOT clear the project-level session.
+- Drupal CMS 2.0 returns HTTP `403` for anonymous users accessing protected pages; it
+  does NOT redirect to `/user/login`. Permission boundary tests MUST assert
+  `expect(response?.status()).toBe(403)`, not `toHaveURL(/user\/login/)`.
+
+**Rationale**: A portfolio project without automated tests is a weaker signal than one
+with full E2E coverage. Playwright tests are the executable proof that every acceptance
+scenario in a spec actually works. They also guard against regressions across features.
+
 ### VI. Accessibility (NON-NEGOTIABLE)
 
 All components and Canvas assemblies MUST meet the following baseline. No exceptions.
@@ -226,6 +328,10 @@ The following process rules MUST be followed on every change:
 3. Configuration changes MUST be exported with `ddev drush config:export --yes` before
    committing. Configuration MUST be imported after pulling changes with
    `ddev drush config:import --yes`.
+   **WARNING**: `config:import` reimports ALL YAML files from disk and silently overwrites
+   any drush-made changes that have not yet been exported. Always run `config:export`
+   immediately after any drush config change (e.g., updating menu descriptions, setting
+   theme variables) — never defer the export until after a subsequent `config:import`.
 4. Caches MUST be cleared after any code or configuration change:
    `ddev drush cache:rebuild`.
 5. PHPStan and PHPCS MUST pass before any commit that touches custom PHP code.
@@ -252,6 +358,11 @@ The following process rules MUST be followed on every change:
     ```
 12. For all design token decisions (colors, typography, spacing, motion), consult
     `LUNAR_ARCHIVE_INITIATIVE.md` Part III — it is authoritative and locked.
+13. **Playwright tests MUST pass before merging any feature branch** (Principle VII):
+    - Run `npx playwright test --project=setup` once to authenticate.
+    - Run `npx playwright test tests/<feature>.spec.ts` for anonymous tests.
+    - Run `npx playwright test --project=admin tests/<feature>.admin.spec.ts` for admin tests.
+    - All projects (chromium, firefox, webkit, Mobile Chrome) must pass.
 
 ## Governance
 
@@ -278,7 +389,7 @@ decisions (design tokens, page structure, component props, copy requirements).
 - All implementation plans MUST include a Constitution Check gate before Phase 0 research
   and re-checked after Phase 1 design.
 - Any deviation from a principle MUST be justified in the plan's Complexity Tracking table.
-- All code reviews MUST verify compliance with Principles III, II, and VI before approval.
+- All code reviews MUST verify compliance with Principles III, II, VI, and VII before approval.
 - Agent guidance files (e.g., `AGENTS.md`) MUST remain consistent with this constitution.
 
-**Version**: 1.2.1 | **Ratified**: 2026-04-07 | **Last Amended**: 2026-04-07
+**Version**: 1.5.0 | **Ratified**: 2026-04-07 | **Last Amended**: 2026-04-10

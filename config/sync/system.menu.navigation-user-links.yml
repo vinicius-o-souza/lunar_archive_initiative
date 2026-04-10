@@ -9,5 +9,5 @@ _core:
   default_config_hash: RP5hKQYc151zqBiiWtGfY-3JN7i35Gtxo1f2hhS09hM
 id: navigation-user-links
 label: 'Navigation user links'
-description: 'User links to be used in Navigation'
+description: 'User-facing links displayed within the navigation area'
 locked: true

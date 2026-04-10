@@ -6,5 +6,5 @@ _core:
   default_config_hash: Pt4c9tJz9CDseyfnF64UYm8wq6wzfaU4pFBP_EUTwl8
 id: social
 label: Social
-description: 'Social media links'
+description: "Links to the organization's social media profiles and channels"
 locked: false

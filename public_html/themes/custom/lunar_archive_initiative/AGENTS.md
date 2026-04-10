@@ -497,6 +497,40 @@ Or use a wrapper approach:
 
 **Note**: Here, `level: 3` and `url: 'No URL'` are hardcoded values specific to this card component, so they are passed explicitly. However, `align`, `font_color`, and `font_size` are not passed because they are not configurable in this component.
 
+## Menu Templates and ui_icons_menu
+
+### Icon-Only Display Mode
+
+**Rule**: When `ui_icons_menu` renders a menu item with `icon_only` display mode,
+`item.title` is replaced entirely by the rendered SVG markup. It cannot be used for
+accessible text labels.
+
+Use `item.original_link.title` to retrieve the original CMS-authored title (e.g.
+"LinkedIn", "GitHub") for `aria-label` attributes.
+
+**❌ Bad:**
+
+```twig
+<a href="{{ item.url }}" aria-label="{{ item.title|striptags|trim }}">
+  {{- item.title -}}
+</a>
+```
+
+`item.title|striptags|trim` returns an empty string when the title is a raw SVG — the
+`striptags` filter strips the icon and leaves nothing.
+
+**✅ Good:**
+
+```twig
+<a href="{{ item.url }}" aria-label="Follow us on {{ item.original_link.title }}">
+  {{- item.title -}}
+</a>
+```
+
+**Note**: `item.original_link.title` always holds the label the editor typed in the CMS,
+regardless of the icon display mode. It is the only reliable source for accessible text
+when `icon_only` is active.
+
 ## Workflow
 
 ### Run Format and Build After Changes
@@ -535,3 +569,4 @@ npm run build
 11. **Always use `with only` or `with_context: false`** - When including components, prevent context pollution
 12. **Only pass configurable props** - When including components, only pass props that are actually configurable in the current component's schema or template
 13. **Run `npm run format` and `npm run build`** - After completing changes, format code and rebuild assets
+14. **`ui_icons_menu` icon-only mode** - `item.title` is the rendered SVG; use `item.original_link.title` for `aria-label`
