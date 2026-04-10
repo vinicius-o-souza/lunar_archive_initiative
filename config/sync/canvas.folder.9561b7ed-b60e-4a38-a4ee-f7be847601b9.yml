@@ -12,3 +12,9 @@ items:
   - sdc.haven_theme.card-logo
   - sdc.haven_theme.card-pricing
   - sdc.haven_theme.card-testimonial
+  - sdc.lunar_archive_initiative.card
+  - sdc.lunar_archive_initiative.card-feature
+  - sdc.lunar_archive_initiative.card-icon
+  - sdc.lunar_archive_initiative.card-logo
+  - sdc.lunar_archive_initiative.card-pricing
+  - sdc.lunar_archive_initiative.card-testimonial

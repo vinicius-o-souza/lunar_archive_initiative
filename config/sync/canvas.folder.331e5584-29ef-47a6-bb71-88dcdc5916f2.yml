@@ -13,3 +13,10 @@ items:
   - sdc.haven_theme.group
   - sdc.haven_theme.navbar
   - sdc.haven_theme.section
+  - sdc.lunar_archive_initiative.accordion
+  - sdc.lunar_archive_initiative.accordion-container
+  - sdc.lunar_archive_initiative.footer
+  - sdc.lunar_archive_initiative.grid
+  - sdc.lunar_archive_initiative.group
+  - sdc.lunar_archive_initiative.navbar
+  - sdc.lunar_archive_initiative.section

@@ -1,0 +1,61 @@
+uuid: afd1b0e1-b199-43c6-a5b7-46922cae44b4
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+  theme:
+    - lunar_archive_initiative
+active_version: b180b228e47a27ec
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        label:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: 'Badge text'
+          expression: ℹ︎string␟value
+        style:
+          required: true
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: primary
+          expression: ℹ︎list_string␟value
+        icon:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: rocket
+          expression: ℹ︎string␟value
+        icon_first:
+          required: false
+          field_type: boolean
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: boolean_checkbox
+          default_value:
+            -
+              value: true
+          expression: ℹ︎boolean␟value
+    fallback_metadata:
+      slot_definitions: {  }
+label: Badge
+id: sdc.lunar_archive_initiative.badge
+provider: lunar_archive_initiative
+source: sdc
+source_local_id: 'lunar_archive_initiative:badge'

@@ -1,0 +1,10 @@
+uuid: afbfc615-4f48-4bbd-81bb-6e8ce203b797
+langcode: en
+status: true
+dependencies:
+  theme:
+    - lunar_archive_initiative
+id: lunar_archive_initiative.footer
+region: footer
+theme: lunar_archive_initiative
+component_tree: {  }

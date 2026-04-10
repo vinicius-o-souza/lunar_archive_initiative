@@ -1,0 +1,28 @@
+uuid: ff1a8398-d45b-45ed-8b62-3593c64139f8
+langcode: en
+status: true
+dependencies:
+  theme:
+    - lunar_archive_initiative
+active_version: '5524813695409257'
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        id:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: anchor-id
+          expression: ℹ︎string␟value
+    fallback_metadata:
+      slot_definitions: {  }
+label: Anchor
+id: sdc.lunar_archive_initiative.anchor
+provider: lunar_archive_initiative
+source: sdc
+source_local_id: 'lunar_archive_initiative:anchor'

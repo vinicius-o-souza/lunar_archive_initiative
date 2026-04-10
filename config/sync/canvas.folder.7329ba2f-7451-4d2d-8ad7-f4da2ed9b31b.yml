@@ -15,3 +15,12 @@ items:
   - sdc.haven_theme.image
   - sdc.haven_theme.text
   - sdc.haven_theme.video
+  - sdc.lunar_archive_initiative.anchor
+  - sdc.lunar_archive_initiative.badge
+  - sdc.lunar_archive_initiative.blockquote
+  - sdc.lunar_archive_initiative.button
+  - sdc.lunar_archive_initiative.heading
+  - sdc.lunar_archive_initiative.icon
+  - sdc.lunar_archive_initiative.image
+  - sdc.lunar_archive_initiative.text
+  - sdc.lunar_archive_initiative.video

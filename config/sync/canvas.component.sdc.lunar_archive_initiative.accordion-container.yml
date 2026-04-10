@@ -1,0 +1,21 @@
+uuid: 20de677f-a40c-4e41-a7e3-0f4c3580ce13
+langcode: en
+status: true
+dependencies:
+  theme:
+    - lunar_archive_initiative
+active_version: 6d6367123c15a82a
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions: {  }
+    fallback_metadata:
+      slot_definitions:
+        accordion_content:
+          title: 'Accordion content'
+          description: 'Only one of collapsible sections added can be open at a time.'
+label: 'Accordion container'
+id: sdc.lunar_archive_initiative.accordion-container
+provider: lunar_archive_initiative
+source: sdc
+source_local_id: 'lunar_archive_initiative:accordion-container'
