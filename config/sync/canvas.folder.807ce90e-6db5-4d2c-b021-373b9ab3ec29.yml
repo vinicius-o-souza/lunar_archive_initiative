@@ -1,0 +1,9 @@
+uuid: 807ce90e-6db5-4d2c-b021-373b9ab3ec29
+langcode: en
+status: true
+dependencies: {  }
+name: Block
+configEntityTypeId: component
+weight: 0
+items:
+  - block.dashboard_placeholder

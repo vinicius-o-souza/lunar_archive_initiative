@@ -1,0 +1,26 @@
+uuid: 33c8f877-1ac5-46a9-8935-b2342eba61a3
+langcode: en
+status: true
+dependencies:
+  module:
+    - webform
+active_version: 75298500addde82f
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: webform_block
+        label: Webform
+        label_display: '0'
+        provider: webform
+        webform_id: ''
+        default_data: ''
+        redirect: false
+        lazy: false
+    fallback_metadata:
+      slot_definitions: null
+label: Webform
+id: block.webform_block
+provider: webform
+source: block
+source_local_id: webform_block

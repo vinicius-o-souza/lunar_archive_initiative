@@ -1,0 +1,10 @@
+uuid: dd376c92-7ccc-4aa7-b141-e7e09c87976d
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: XzLJz-bM_i90nbJjCLisHL9rjpQArg6hC2EDckd4uTM
+id: security
+label: Security
+description: ''
+weight: 4

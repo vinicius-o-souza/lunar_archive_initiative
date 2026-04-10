@@ -1,0 +1,15 @@
+uuid: 331e5584-29ef-47a6-bb71-88dcdc5916f2
+langcode: en
+status: true
+dependencies: {  }
+name: Layout
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.haven_theme.accordion
+  - sdc.haven_theme.accordion-container
+  - sdc.haven_theme.footer
+  - sdc.haven_theme.grid
+  - sdc.haven_theme.group
+  - sdc.haven_theme.navbar
+  - sdc.haven_theme.section

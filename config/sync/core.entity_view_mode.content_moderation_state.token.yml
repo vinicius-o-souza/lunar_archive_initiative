@@ -1,0 +1,13 @@
+uuid: 4db15de6-fd78-4106-8595-206f0761da0a
+langcode: en
+status: true
+dependencies:
+  module:
+    - content_moderation
+_core:
+  default_config_hash: woKnu9cWHeo-B9may2pU1N-IouBlH0G80cap4LDIaW0
+id: content_moderation_state.token
+label: Token
+description: null
+targetEntityType: content_moderation_state
+cache: true

@@ -1,0 +1,10 @@
+uuid: 3d70f18b-e2bb-4acc-9f7e-177ad30bd2bd
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 6Rk-3PcauSenNpCSkJj6BmTcIShTlNZ2trwlnMI-pDk
+id: rss
+label: RSS
+locked: false
+pattern: r

@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: HlN7eAN2N4JIHsYv56V4E7sqC9bS609KwvGFjyD_mgk
+langcode: en
+uuid: 6eae2ab5-0e09-4b1d-9172-4f13e1b3d897
+name: 'Lunar Archive Initiative'
+mail: admin@mail.com
+slogan: ''
+page:
+  404: /404
+  front: /page/6
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

@@ -1,0 +1,9 @@
+uuid: 29251d35-dc18-4bd5-a9e8-4a8a2d5e87f4
+langcode: en
+status: true
+dependencies: {  }
+name: Forms
+configEntityTypeId: component
+weight: 0
+items:
+  - block.user_login_block
