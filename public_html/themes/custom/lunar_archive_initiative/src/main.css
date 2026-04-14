@@ -133,22 +133,17 @@
     @apply mb-4;
   }
 
-  ul,
-  ol {
-    @apply list-disc ps-5;
-  }
-
   /* Set base heading styles since Tailwind sets them to inherit */
   h1 {
-    @apply font-serif text-5xl leading-none font-normal tracking-[-0.01em] md:text-6xl lg:text-7xl 2xl:text-8xl;
+    @apply font-serif text-5xl leading-none font-bold tracking-[-0.01em] md:text-6xl lg:text-7xl 2xl:text-8xl;
   }
 
   h2 {
-    @apply font-serif text-3xl font-normal md:text-4xl lg:text-5xl 2xl:text-6xl;
+    @apply font-serif text-3xl font-bold md:text-4xl lg:text-5xl 2xl:text-6xl;
   }
 
   h3 {
-    @apply font-sans text-2xl font-semibold tracking-[0.12em] uppercase xl:text-3xl;
+    @apply font-sans text-2xl font-semibold tracking-[0.12em] xl:text-3xl;
   }
 
   h4 {
@@ -297,7 +292,7 @@
   input[type="time"]:focus,
   textarea:focus,
   select:focus {
-    @apply border-primary bg-primary-foreground shadow-sm;
+    @apply border-primary shadow-sm;
   }
 
   select:focus {
@@ -377,11 +372,6 @@
   /* Set a fixed width on the main content container. */
   .region-content {
     @apply container pb-8;
-  }
-
-  /* Alter the logo in the footer manually for the dark background. */
-  .site-footer .branding img {
-    filter: brightness(0) invert(92%) sepia(51%) saturate(793%) hue-rotate(329deg) brightness(105%) contrast(101%);
   }
 
   /* Add a utility class for full-width elements. */

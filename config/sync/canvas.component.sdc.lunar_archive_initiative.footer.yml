@@ -4,9 +4,32 @@ status: true
 dependencies:
   theme:
     - lunar_archive_initiative
-active_version: d696cea1796b650e
+active_version: 6790be7ce9e21cb1
 versioned_properties:
   active:
+    settings:
+      prop_field_definitions:
+        align:
+          required: false
+          field_type: boolean
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: boolean_checkbox
+          default_value:
+            -
+              value: true
+          expression: ℹ︎boolean␟value
+    fallback_metadata:
+      slot_definitions:
+        footer_first:
+          title: 'Branding, Social & Navigation'
+        footer_last:
+          title: 'Newsletter'
+        footer_utility_first:
+          title: 'Utility Links'
+        footer_utility_last:
+          title: 'Footer Navigation'
+  d696cea1796b650e:
     settings:
       prop_field_definitions:
         align:

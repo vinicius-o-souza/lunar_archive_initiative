@@ -11,10 +11,10 @@ props:
         - true
 slots:
   footer_first:
-    title: Branding & Social
+    title: 'Branding, Social & Navigation'
   footer_last:
-    title: Call to action
+    title: 'Newsletter'
   footer_utility_first:
-    title: Utility links
+    title: 'Utility Links'
   footer_utility_last:
-    title: Copyright text
+    title: 'Footer Navigation'

@@ -7,7 +7,9 @@ dependencies:
     - canvas.component.block.system_menu_block.footer
     - canvas.component.block.system_menu_block.secondary
     - canvas.component.block.system_menu_block.social
+    - canvas.component.block.webform_block
     - canvas.component.sdc.lunar_archive_initiative.footer
+    - canvas.component.sdc.lunar_archive_initiative.heading
     - canvas.component.sdc.lunar_archive_initiative.text
     - filter.format.canvas_html_block
   module:
@@ -22,7 +24,7 @@ component_tree:
   0:
     uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
     component_id: sdc.lunar_archive_initiative.footer
-    component_version: d696cea1796b650e
+    component_version: 6790be7ce9e21cb1
     inputs: '{"align":true}'
   '0:footer_first:0':
     parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
@@ -34,28 +36,63 @@ component_tree:
   '0:footer_first:1':
     parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
     slot: footer_first
+    uuid: 83449ff7-5cca-40b3-abc5-bf0d75bfdd9e
+    component_id: sdc.lunar_archive_initiative.text
+    component_version: 75c8d6e04ca4b729
+    inputs: '{"text":{"value":"\u003Cp\u003EPreserving the lunar surface record. On behalf of everyone who will never go there.\u003C\/p\u003E","format":"canvas_html_block"},"text_size":"normal","text_color":"inverted","columns":"1 column"}'
+  '0:footer_first:2':
+    parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
+    slot: footer_first
     uuid: 68fdbf99-4fbf-420a-9743-9fec56c36bc8
     component_id: block.system_menu_block.social
     component_version: 61f1f0168c94b6b6
     inputs: '{"label":"Social","label_display":"0","level":1,"depth":null,"expand_all_items":false}'
-  '0:footer_last:0':
+  '0:footer_first:3':
     parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
-    slot: footer_last
+    slot: footer_first
     uuid: f075fc22-bfed-41f0-be24-de4e47daa34d
     component_id: block.system_menu_block.secondary
     component_version: 2f5ebe22feed1255
     inputs: '{"label":"Secondary navigation","label_display":"0","level":1,"depth":null,"expand_all_items":false}'
+  '0:footer_last:0':
+    parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
+    slot: footer_last
+    uuid: e319e055-21e2-4be0-98c2-c859f3f83e1d
+    component_id: sdc.lunar_archive_initiative.heading
+    component_version: 3ad446225da16aea
+    inputs: '{"heading_text":"Sign up for our newsletter","level":2,"text_size":"heading-responsive-4xl","text_color":"default","align":"left"}'
+  '0:footer_last:1':
+    parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
+    slot: footer_last
+    uuid: 55316b4f-6e26-4e6f-8afc-42569671adc3
+    component_id: sdc.lunar_archive_initiative.text
+    component_version: 75c8d6e04ca4b729
+    inputs: '{"text":{"value":"\u003Cp\u003EStay informed about our archival efforts. Updates are infrequent, factual, and completely fictional.\u003C\/p\u003E","format":"canvas_html_block"},"text_size":"normal","text_color":"inverted","columns":"1 column"}'
+  '0:footer_last:2':
+    parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
+    slot: footer_last
+    uuid: 4313296b-6adc-4e7b-8257-65f521233aaa
+    component_id: block.webform_block
+    component_version: 75298500addde82f
+    inputs: '{"label":"Webform","label_display":"0","webform_id":"newsletter_signup","default_data":"","redirect":false,"lazy":false}'
+  '0:footer_last:3':
+    parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
+    slot: footer_last
+    uuid: 9ff5d9ea-ea8a-4f0e-a5b7-18f96dd49abe
+    component_id: sdc.lunar_archive_initiative.text
+    component_version: 75c8d6e04ca4b729
+    inputs: '{"text_size":"normal","text_color":"inverted","columns":"1 column","text":{"value":"\u003Cp\u003EBy subscribing, you agree to our \u003Ca href=\u0022\/node\/7\u0022 data-entity-type=\u0022node\u0022 data-entity-uuid=\u002200d105b3-6f05-40c6-a289-3dd61c89480e\u0022 data-entity-substitution=\u0022canonical\u0022\u003E\u003Cstrong\u003EPrivacy Policy\u003C\/strong\u003E \u003C\/a\u003Eand provide consent to receive updates from our company.\u003C\/p\u003E","format":"canvas_html_block"}}'
   '0:footer_utility_first:0':
     parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
     slot: footer_utility_first
+    uuid: b57a10ea-0e10-4cae-ad3a-2e969bda02c2
+    component_id: sdc.lunar_archive_initiative.text
+    component_version: 75c8d6e04ca4b729
+    inputs: '{"text":{"value":"\u003Cp\u003E2026 \u00a9 All rights reserved.\u003C\/p\u003E","format":"canvas_html_block"},"text_size":"normal","text_color":"inverted","columns":"1 column"}'
+  '0:footer_utility_last:0':
+    parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
+    slot: footer_utility_last
     uuid: e7ef34b8-74bb-48a5-b921-ce74f5ee56db
     component_id: block.system_menu_block.footer
     component_version: 68bdb40e1ac48125
     inputs: '{"label":"Footer","label_display":"0","level":1,"depth":null,"expand_all_items":false}'
-  '0:footer_utility_last:0':
-    parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
-    slot: footer_utility_last
-    uuid: 2afdc0f8-58c5-4af0-b1d8-379fcf58c334
-    component_id: sdc.lunar_archive_initiative.text
-    component_version: 75c8d6e04ca4b729
-    inputs: '{"text_size":"normal","text_color":"inverted","columns":"1 column","text":{"value":"\u003Cp\u003ETHIS IS A FICTITIOUS PROJECT FOR PORTFOLIO PURPOSES\u003C\/p\u003E","format":"canvas_html_block"}}'
