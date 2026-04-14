@@ -22,7 +22,7 @@
 %}
 
 <div
-  class="navbar @container/navbar relative z-[500] flex h-16 w-full items-center justify-between gap-x-10 border-b border-white/[0.06] bg-[#0F172A] px-6 md:h-20 md:gap-x-14 md:px-14"
+  class="navbar @container/navbar relative z-[500] flex h-16 w-full items-center justify-between gap-x-10 border-b border-white/[0.06] bg-[var(--surface-inverted)] px-6 md:h-20 md:gap-x-14 md:px-14"
 >
   <div class="navbar--logo [&>div]:flex [&>div]:flex-col [&>div]:justify-center">
     {% block logo %}
@@ -31,7 +31,7 @@
   </div>
 
   <div
-    class="navbar--menu fixed inset-0 top-[calc(var(--drupal-displace-offset-top,0px)+var(--gin-toolbar-height,0px)-var(--navbar-scroll-top,0px))] grid shrink grow grid-cols-[1fr] grid-rows-[auto_1fr_auto] flex-col items-stretch justify-start gap-x-6 bg-[#0F172A] pb-8 md:static md:flex md:h-full md:flex-row md:items-stretch md:bg-transparent md:pb-0"
+    class="navbar--menu fixed inset-0 top-[calc(var(--drupal-displace-offset-top,0px)+var(--gin-toolbar-height,0px)-var(--navbar-scroll-top,0px))] grid shrink grow grid-cols-[1fr] grid-rows-[auto_1fr_auto] flex-col items-stretch justify-start gap-x-6 bg-[var(--surface-inverted)] pb-8 md:static md:flex md:h-full md:flex-row md:items-stretch md:bg-transparent md:pb-0"
   >
     <div
       class="navbar--modal-top relative z-500 col-span-1 col-start-1 row-span-1 row-start-1 container mx-auto flex w-full justify-between p-2 md:hidden"

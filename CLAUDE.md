@@ -4,7 +4,9 @@ Auto-generated from all feature plans. Last updated: 2026-04-14
 
 ## Active Technologies
 
-PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Haven base theme, Canvas Experience Builder, TailwindCSS v4 (compiled in child theme), CVA (class-variance-authority via `html_cva` Twig function), Playwright (E2E tests), DDEV (local environment).
+PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4 (compiled in `lunar_archive_initiative` theme), CVA (class-variance-authority via `html_cva` Twig function), Playwright (E2E tests), DDEV (local environment).
+
+**Theme**: `lunar_archive_initiative` is the **only** active theme. Haven is an upstream Composer dependency that provides the base SDC component scaffold — it is NOT used directly. Every component, template, and style the site renders comes from `lunar_archive_initiative`. Never reference or configure Haven theme settings; all design decisions live in this theme's own files.
 
 ## Project Structure
 
@@ -69,8 +71,14 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 
 ### TailwindCSS v4 — @apply in Component CSS
 - Nested CSS (`& {}`) and `@apply` both work inside `*.tailwind.css` component files.
-- Opacity modifier on arbitrary hex colors works: `bg-[#0F172A]/92`.
+- Always use CSS tokens (`bg-[var(--surface-inverted)]`), never bare hex — SC-001 rule.
 - `drop-shadow-[…]` applies CSS `filter: drop-shadow(…)` — affects all rendered pixels including borders; use for glows on bordered elements.
+- For opacity + CSS variable colors, use `color-mix()` instead of `rgba()`: `color-mix(in srgb, var(--primary) 30%, transparent)`.
+
+### Design Tokens (SC-001)
+- All color values live in `src/theme.css` as CSS custom properties.
+- No bare hex or `rgba()` values in any file outside `src/theme.css` — use `var(--token-name)` everywhere.
+- Use `color-mix(in srgb, var(--token) X%, transparent)` for semi-transparent token references.
 
 ### Canvas `@apply` / `@layer`
 - Component CSS files must start with `@layer components;` to integrate with the Tailwind build.
@@ -81,6 +89,7 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 |---|---------|--------|------|-------|
 | 001 | Website Navigations (header nav, footer nav, social, utility bar) | `001-website-navigations` | `specs/001-website-navigations/` | `tests/navigation.spec.ts`, `tests/navigation.admin.spec.ts` |
 | 002 | Website Header (dark bar, sticky, CTA, scroll state, mobile menu) | `002-website-header` | `specs/002-website-header/` | `tests/header.spec.ts` |
+| 004 | Design System (tokens, typography, animations, hex refactor) | `004-design-system` | `specs/004-design-system/` | `tests/design-system.spec.ts` |
 
 ## Next Feature Checklist
 
@@ -94,3 +103,6 @@ Before starting any new feature:
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->
+
+## Recent Changes
+- 004-design-system: Full design token system, Cormorant Garamond + Inter fonts (locally hosted), scroll entrance animations, zero hardcoded hex outside `src/theme.css`

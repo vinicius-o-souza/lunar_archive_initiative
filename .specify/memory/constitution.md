@@ -1,6 +1,48 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.5.0 → 1.6.0
+Reason: Design system discipline from 004-design-system (MINOR — new rules added to
+  Principle II, Stack Constraints updated, no principles removed or redefined).
+
+Changes in this amendment:
+  - Principle II: Clarified that Haven is a Composer dependency only, not configured
+    directly. Removed "Haven's existing component library MUST be evaluated" — evaluation
+    is now within lunar_archive_initiative's own component library.
+  - Principle II: Added SC-001 rule — no bare hex or rgba() outside src/theme.css;
+    use var(--token) and color-mix() everywhere else. Grep-verifiable.
+  - Principle II: Added Component JavaScript ownership rule — JS lives in component
+    directory, declared via libraryOverrides, ES module, prefers-reduced-motion required.
+  - Stack Constraints: Removed "Base theme: Haven / Child theme: lunar_archive_initiative"
+    rows; replaced with single "Active theme" row clarifying Haven is dep only.
+  - Stack Constraints: Updated font rows — removed Playfair Display, removed Google Fonts
+    CDN references, added "locally hosted TTF" for both heading and body fonts.
+  - theme AGENTS.md: Added "Design Tokens (SC-001)" section with SC-001 rule, color-mix()
+    pattern, and Tailwind arbitrary-value guidance. Added "Component JavaScript" section
+    with libraryOverrides rule, module-level shared state pattern, and prefers-reduced-motion
+    mandate. Updated Summary list with rules 15, 16, 17.
+  - theme CUSTOMIZING.md: Added "Design Tokens" section explaining two-layer architecture,
+    token addition workflow, and color-mix() vs rgba() guidance. Expanded "Component
+    JavaScript" with libraryOverrides registration and cross-instance coordination pattern.
+
+Templates requiring updates:
+  ✅ .specify/memory/constitution.md — updated (this file)
+  ✅ public_html/themes/custom/lunar_archive_initiative/AGENTS.md — updated
+  ✅ public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md — updated
+  ✅ LUNAR_ARCHIVE_INITIATIVE.md — updated (Parts II and III, earlier in this session)
+  ✅ CLAUDE.md — updated (earlier in this session)
+  ✅ .specify/templates/plan-template.md — no change required
+  ✅ .specify/templates/spec-template.md — no change required
+  ✅ .specify/templates/tasks-template.md — no change required
+Follow-up TODOs: None.
+
+--- Prior amendment (1.4.0 → 1.5.0) summary ---
+Drupal CMS 2.0 and Playwright lessons from 001-website-navigations (MINOR).
+
+-->
+<!--
+SYNC IMPACT REPORT
+==================
 Version change: 1.4.0 → 1.5.0
 Reason: Drupal CMS 2.0 and Playwright lessons from 001-website-navigations (MINOR —
   new guidance added to two existing sections, no principles removed or redefined).
@@ -142,15 +184,18 @@ Bypassing the content model undermines the project's core purpose.
 
 ### II. Theme Discipline
 
-All visual customization MUST live in the `lunar_archive_initiative` child theme under
+All visual customization MUST live in the `lunar_archive_initiative` theme under
 `public_html/themes/custom/`. Drupal core, contributed modules, and the Haven base theme
-MUST NOT be edited in place. TailwindCSS MUST be compiled within the child theme; inline
+MUST NOT be edited in place. TailwindCSS MUST be compiled within the theme; inline
 styles are prohibited. New UI components MUST be implemented as Single Directory Components
-(SDCs) inside the child theme's `components/` directory. Phosphor Icons is the only
+(SDCs) inside the theme's `components/` directory. Phosphor Icons is the only
 permitted icon library — no other icon sets may be introduced.
 
-Before creating a new SDC, Haven's existing component library MUST be evaluated. New SDCs
-require explicit justification in the implementation plan.
+**Haven is a Composer dependency only.** Haven provides the base SDC scaffold but is
+NOT configured or used directly. Every component, template, CSS, and JS rendered on the
+site comes exclusively from `lunar_archive_initiative`. Never configure Haven theme
+settings. Before creating a new SDC, evaluate `lunar_archive_initiative`'s own component
+library first — new SDCs require explicit justification in the implementation plan.
 
 **Design system lock**: All design token values — colors, typography scale, spacing,
 border radius, shadows, animation durations, and motion behavior — MUST follow the locked
@@ -158,26 +203,37 @@ specifications in `LUNAR_ARCHIVE_INITIATIVE.md` Part III. No design value may de
 from those specifications. Changes to the design system require an amendment to
 `LUNAR_ARCHIVE_INITIATIVE.md` Part III and a corresponding update to this constitution.
 
+**SC-001 — No bare hex outside `src/theme.css`**: All color values in component Twig,
+component CSS (`.tailwind.css`), Twig template overrides, and `src/main.css` utility
+definitions MUST reference a CSS custom property (`var(--token-name)`). Raw hex values,
+`rgba()` with hardcoded channels, and color literals are forbidden outside `src/theme.css`.
+For semi-transparent token colors, use `color-mix(in srgb, var(--token) X%, transparent)`.
+This rule is grep-verifiable: zero matches for `#[0-9A-Fa-f]{3,6}` or `rgba\(` outside
+`src/theme.css` and `src/fonts.css`.
+
+**Component JavaScript ownership**: Behavior JS for a component MUST live in the
+component's own directory and be declared via `libraryOverrides` in `.component.yml`.
+Do NOT add component-specific JS to `lunar_archive_initiative.libraries.yml` global
+entries. All component JS files MUST use `type: module` (ES module). Any JS that drives
+animation MUST respect `prefers-reduced-motion` at module load time.
+
 **Theme reference documents (MUST be consulted before any theme change)**:
 
-Before making any modification to the child theme — including Twig templates, SDCs,
+Before making any modification to the theme — including Twig templates, SDCs,
 CSS, JavaScript, or component schemas — the following documents MUST be read in full:
 
-- `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` — mandatory Twig and CVA
-  coding rules: CVA for all conditional classes, `yes`/`no` variant keys, multi-line CVA
-  formatting, array class strings, input normalization for `Cva::apply()`, no inline
-  conditionals in attributes, no split tags across conditionals, no dynamic tag names,
-  `with_context: false` / `with only` on all component includes, and the post-change
-  workflow (`npm run format` then `npm run build`).
-- `public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` — guidance for CSS
-  customization (TailwindCSS build), code formatting (Prettier), and component JavaScript
-  (`ComponentInstance` / `ComponentType` pattern).
+- `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` — mandatory Twig, CVA,
+  SC-001, and component JS rules.
+- `public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` — CSS build, token
+  architecture, Prettier, and `ComponentInstance` / `ComponentType` pattern.
 
 Any theme change that violates a rule in either document is a Principle II violation.
 
-**Rationale**: Proper child-theme architecture isolates customizations, survives base-theme
-updates, and is itself a portfolio signal. The reference documents encode the project's
-Twig and CSS conventions; consulting them before each change prevents drift.
+**Rationale**: Proper theme architecture isolates customizations, survives base-theme
+updates, and is itself a portfolio signal. SC-001 ensures the design system remains the
+single source of truth — if a brand color changes, only `src/theme.css` needs editing.
+Component-owned JS keeps behavior co-located with its markup, making the codebase
+navigable and testable.
 
 ### III. Drupal Coding Standards (NON-NEGOTIABLE)
 
@@ -299,12 +355,11 @@ changed without a constitutional amendment (MINOR version bump or higher):
 |---|---|
 | CMS | Drupal CMS 2.0 |
 | Page builder | Canvas Experience Builder |
-| Base theme | Haven |
-| Child theme | `lunar_archive_initiative` |
-| CSS framework | TailwindCSS (compiled in child theme) |
+| Active theme | `lunar_archive_initiative` (Haven is a Composer dep only — not configured directly) |
+| CSS framework | TailwindCSS v4 (compiled in theme) |
 | Icon library | Phosphor Icons (exclusively) |
-| Heading fonts | Cormorant Garamond or Playfair Display (Google Fonts) |
-| Body fonts | Inter or DM Sans (Google Fonts) |
+| Heading fonts | Cormorant Garamond (locally hosted TTF — no CDN) |
+| Body fonts | Inter or DM Sans (locally hosted TTF — no CDN) |
 | Forms | Drupal Webform module (`contact_form`, `careers_application`) |
 | Local environment | DDEV |
 | PHP static analysis | PHPStan |
@@ -392,4 +447,4 @@ decisions (design tokens, page structure, component props, copy requirements).
 - All code reviews MUST verify compliance with Principles III, II, VI, and VII before approval.
 - Agent guidance files (e.g., `AGENTS.md`) MUST remain consistent with this constitution.
 
-**Version**: 1.5.0 | **Ratified**: 2026-04-07 | **Last Amended**: 2026-04-10
+**Version**: 1.6.0 | **Ratified**: 2026-04-07 | **Last Amended**: 2026-04-14

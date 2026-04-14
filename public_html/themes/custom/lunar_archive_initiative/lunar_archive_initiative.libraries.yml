@@ -11,6 +11,8 @@ global:
         minified: true
       src/theme.css:
         preprocess: false
+  dependencies:
+    - core/drupal
 
 messages:
   js:

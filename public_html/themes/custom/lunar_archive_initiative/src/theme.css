@@ -1,63 +1,147 @@
 /**
  * @file theme.css
- * shadcn/ui-compatible theme variables for Lunar Archive Initiative Theme.
+ * Design token file for Lunar Archive Initiative Theme.
+ * All values authoritative per LUNAR_ARCHIVE_INITIATIVE.md Part III.
+ *
+ * Two-layer token architecture:
+ *   Layer 1 — Brand primitives: raw hex values, source of truth.
+ *   Layer 2 — Semantic tokens: mapped to roles; consumed by all components.
+ *
+ * oklch() fallback pattern: hex fallback declared first, oklch override second.
+ * Browsers without oklch support use the hex value; modern browsers use oklch.
  *
  * You can customize these values without rebuilding the compiled CSS.
- * Tools like https://tweakcn.com can help generate these values. Copy this
- * file to your web root, so it sits next to index.php, and clear Drupal's
- * cache. Then, any changes you make in this file should be reflected right away.
+ * Clear Drupal's cache after editing: ddev drush cache:rebuild
  */
 
 :root {
-  --background: oklch(0.952 0 89.876);
-  --foreground: oklch(0.321 0 89.876);
-  --card: oklch(1 0 89.876);
-  --card-foreground: oklch(0.321 0 89.876);
-  --primary: oklch(0.292 0.057 154.902);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.653 0.131 230.943);
-  --secondary-foreground: oklch(1 0 89.876);
-  --muted: oklch(0.925 0 89.876);
-  --muted-foreground: oklch(0.321 0 89.876);
-  --accent: oklch(0.935 0.163 102.299);
-  --accent-foreground: oklch(0.321 0 89.876);
+  /* ── Brand Primitives (used only inside this file) ──────────────── */
+  --brand-navy: #0f172a;
+  --brand-blue: #4da6ff;
+  --brand-sky: #7dd3fc;
+  --brand-body: #334155;
+  --brand-muted: #64748b;
+  --brand-placeholder: #94a3b8;
+  --brand-off-white: #f8fafc;
+  --brand-off-white-2: #eef2f7;
+  --brand-border: #e2e8f0;
+
+  /* ── Backgrounds ─────────────────────────────────────────────────── */
+  --background: #f8fafc;
+  --background: oklch(0.981 0.004 247.86);
+  --background-secondary: #eef2f7;
+  --background-secondary: oklch(0.961 0.008 241.55);
+  --background-accent: linear-gradient(135deg, #4da6ff 0%, #7dd3fc 100%);
+
+  /* ── Text / Foreground ───────────────────────────────────────────── */
+  --foreground: #334155;
+  --foreground: oklch(0.397 0.031 252.89);
+  --text-heading: #0f172a;
+  --text-heading: oklch(0.208 0.037 265.75);
+  --text-body: #334155;
+  --text-body: oklch(0.397 0.031 252.89);
+  --text-muted: #64748b;
+  --text-muted: oklch(0.541 0.027 259.04);
+  --text-placeholder: #94a3b8;
+  --text-placeholder: oklch(0.703 0.019 258.09);
+
+  /* ── Card ────────────────────────────────────────────────────────── */
+  --card: #ffffff;
+  --card-foreground: #334155;
+  --card-foreground: oklch(0.397 0.031 252.89);
+
+  /* ── Primary — accent blue (#4DA6FF) ─────────────────────────────── */
+  --primary: #4da6ff;
+  --primary: oklch(0.676 0.15 229.06);
+  --primary-foreground: #ffffff;
+  --primary-light: color-mix(in oklch, var(--primary) 80%, white);
+  --primary-dark: color-mix(in oklch, var(--primary) 80%, black);
+
+  /* ── Secondary — light sky blue (#7DD3FC) ───────────────────────── */
+  --secondary: #7dd3fc;
+  --secondary: oklch(0.812 0.1 219.2);
+  --secondary-foreground: #0f172a;
+  --secondary-foreground: oklch(0.208 0.037 265.75);
+  --secondary-light: color-mix(in oklch, var(--secondary) 90%, white);
+  --secondary-dark: color-mix(in oklch, var(--secondary) 85%, black);
+
+  /* ── Accent — same hue as primary ───────────────────────────────── */
+  --accent: #4da6ff;
+  --accent: oklch(0.676 0.15 229.06);
+  --accent-foreground: #ffffff;
+  --accent-light: color-mix(in oklch, var(--accent) 95%, white);
+  --accent-dark: color-mix(in oklch, var(--accent) 95%, black);
+
+  /* ── Surfaces ────────────────────────────────────────────────────── */
+  --surface-inverted: #0f172a;
+  --surface-inverted: oklch(0.208 0.037 265.75);
+  --surface-elevated: #ffffff;
+  --surface-overlay: rgba(15, 23, 42, 0.04);
+
+  /* ── Muted ───────────────────────────────────────────────────────── */
+  --muted: #eef2f7;
+  --muted: oklch(0.961 0.008 241.55);
+  --muted-foreground: #64748b;
+  --muted-foreground: oklch(0.541 0.027 259.04);
+
+  /* ── Destructive (unchanged from Haven base) ─────────────────────── */
   --destructive: oklch(0.6368 0.2078 25.3313);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.321 0 89.876);
-  --input: oklch(0.872 0.009 258.338);
-  --font-sans: "Geist", "Helvetica Neue", Arial, Helvetica, sans-serif;
-  --font-serif: "Gelasio", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --destructive-foreground: #ffffff;
+
+  /* ── Border / Input ──────────────────────────────────────────────── */
+  --border: #e2e8f0;
+  --border: oklch(0.914 0.011 252.6);
+  --input: #ffffff;
+
+  /* ── Typography ──────────────────────────────────────────────────── */
+  --font-sans: "Inter", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, Cambria, "Times New Roman", serif;
   --font-mono: "Fira Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
-  --radius: 1rem;
+
+  /* ── Border Radius ───────────────────────────────────────────────── */
+  --radius: 0.75rem; /* 12px — matches card spec */
+
+  /* ── Shadow Scale ────────────────────────────────────────────────── */
+  --shadow-2xs: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 0 hsl(0 0% 0% / 0.08), 0 1px 2px -1px hsl(0 0% 0% / 0.06);
+  --shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.08);
+  --shadow: 0 2px 4px 0 hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1), 0 8px 10px -6px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
+
+  /* Semantic shadows */
+  --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-navbar-scrolled: 0 8px 32px rgba(0, 0, 0, 0.55);
+  --focus-ring: 0 0 0 3px rgba(77, 166, 255, 0.15);
+
+  /* Shadow legacy vars (kept for compat) */
   --shadow-x: 0;
   --shadow-y: 1px;
   --shadow-blur: 3px;
   --shadow-spread: 0px;
   --shadow-opacity: 0.1;
   --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 1px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 1px hsl(0 0% 0% / 0.05), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-sm: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 4px 6px -2px hsl(0 0% 0% / 0.1);
-  --shadow-lg: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 8px 10px -2px hsl(0 0% 0% / 0.1);
-  --shadow-xl: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 12px 14px -3px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 16px 18px -3px hsl(0 0% 0% / 0.1);
-  --tracking-normal: 0em;
+
+  /* ── Motion Tokens ───────────────────────────────────────────────── */
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --duration-hero: 80ms;
+
+  /* Easing curves */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Spacing ─────────────────────────────────────────────────────── */
   --spacing: 0.25rem;
+  --tracking-normal: 0em;
 
-  /* Extra color variants for primary, secondary and accent */
-  /* color-mix() blends two colors in a specified color space. */
-  /* Syntax: color-mix(in <colorspace>, <color1> <percentage>, <color2>) */
-  /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix */
-  --primary-light: color-mix(in oklch, var(--primary) 80%, white);
-  --primary-dark: color-mix(in oklch, var(--primary) 80%, black);
-  --secondary-light: color-mix(in oklch, var(--secondary) 90%, white);
-  --secondary-dark: color-mix(in oklch, var(--secondary) 85%, black);
-  --accent-light: color-mix(in oklch, var(--accent) 95%, white);
-  --accent-dark: color-mix(in oklch, var(--accent) 95%, black);
-
-  /* Set navbar height for hero billboard overlay */
+  /* ── Navbar Height (responsive) ─────────────────────────────────── */
   --navbar-height: calc(var(--spacing) * 14);
 
   @media (min-width: 768px) {

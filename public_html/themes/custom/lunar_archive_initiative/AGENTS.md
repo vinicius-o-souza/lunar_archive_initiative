@@ -531,6 +531,149 @@ Use `item.original_link.title` to retrieve the original CMS-authored title (e.g.
 regardless of the icon display mode. It is the only reliable source for accessible text
 when `icon_only` is active.
 
+## Design Tokens (SC-001)
+
+### No Bare Hex Values Outside `src/theme.css`
+
+**Rule (SC-001)**: No bare hex values (`#4DA6FF`, `#0F172A`, etc.) or raw `rgba()` calls may appear in any theme file except `src/theme.css`. All color values in component Twig, component CSS (`.tailwind.css`), template overrides, and `src/main.css` utility classes MUST reference a CSS custom property.
+
+**❌ Bad:**
+
+```twig
+<div class="bg-[#0F172A] hover:border-[#4DA6FF]">
+```
+
+```css
+/* navbar.tailwind.css */
+.navbar--scrolled {
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+}
+```
+
+**✅ Good:**
+
+```twig
+<div class="bg-[var(--surface-inverted)] hover:border-[var(--primary)]">
+```
+
+```css
+/* navbar.tailwind.css */
+.navbar--scrolled {
+  @apply bg-[var(--surface-inverted)]/92 shadow-[var(--shadow-navbar-scrolled)];
+}
+```
+
+### Use `color-mix()` for Semi-Transparent Token Colors
+
+**Rule**: When you need a token color at reduced opacity, use `color-mix(in srgb, var(--token) X%, transparent)`. Do NOT use `rgba()` with hardcoded RGB values.
+
+The `rgba()` approach breaks SC-001 (hardcoded channel values) and silently stops tracking the token if the token value changes.
+
+**❌ Bad:**
+
+```css
+filter: drop-shadow(0 0 8px rgba(77, 166, 255, 0.5));
+box-shadow: 0 0 22px rgba(77, 166, 255, 0.3);
+```
+
+**✅ Good:**
+
+```css
+filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 50%, transparent));
+box-shadow: 0 0 22px color-mix(in srgb, var(--primary) 30%, transparent);
+```
+
+**Note**: `color-mix()` is supported in all modern browsers (Chromium 111+, Firefox 113+, Safari 16.2+). This project targets those baselines.
+
+### Tailwind Arbitrary Values with CSS Variables
+
+When writing Tailwind arbitrary-value classes that reference CSS variables, use `var()` notation:
+
+```twig
+{# Color with opacity modifier #}
+bg-[var(--surface-inverted)]/92
+
+{# Shadow #}
+shadow-[var(--shadow-navbar-scrolled)]
+
+{# Color for border #}
+border-[var(--primary)]
+```
+
+**Note**: `color-mix()` cannot be used inside Tailwind's `[]` bracket syntax. Use raw CSS properties in `.tailwind.css` component files when you need `color-mix()`.
+
+## Component JavaScript
+
+### JS Belongs in the Component Directory
+
+**Rule**: Behavior JavaScript for a component MUST live in the component's own directory as `<component-name>.js` and be declared via `libraryOverrides` in the component's `.component.yml`. Do NOT add component-specific JS to `lunar_archive_initiative.libraries.yml` global entries.
+
+**❌ Bad** (component JS added to global library):
+
+```yaml
+# lunar_archive_initiative.libraries.yml
+global:
+  js:
+    src/my-component-behavior.js:
+      attributes:
+        defer: true
+```
+
+**✅ Good** (component JS declared in component):
+
+```yaml
+# components/section/section.component.yml
+libraryOverrides:
+  js:
+    section.js:
+      attributes:
+        type: module
+```
+
+**Note**: `libraryOverrides` uses `type: module` (ES module), which enables `import` statements to other files in the theme. The global library approach cannot use `type: module` with `defer` — pick one.
+
+### Module-Level Shared State for Cross-Instance Coordination
+
+**Rule**: When multiple instances of a component need to coordinate (e.g., stagger animations across sections), use module-level variables — NOT instance-level state. The `ComponentType` / `ComponentInstance` pattern gives each instance its own `this.el`, but cross-instance logic belongs at the module scope.
+
+```js
+// Module-level — shared across all SectionEntrance instances on the page
+let sharedObserver = null;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function getObserver() {
+  if (sharedObserver) return sharedObserver;
+  sharedObserver = new IntersectionObserver(/* ... */);
+  return sharedObserver;
+}
+
+class SectionEntrance extends ComponentInstance {
+  init() {
+    getObserver().observe(this.el); // all instances share one observer
+  }
+  remove() {
+    if (sharedObserver) sharedObserver.unobserve(this.el);
+  }
+}
+```
+
+### `prefers-reduced-motion` is Non-Negotiable
+
+**Rule**: Any component JS that drives animation MUST check `prefers-reduced-motion` at module load time and skip or immediately complete the animation. Do not gate this behind a flag.
+
+```js
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+init() {
+  if (reducedMotion) {
+    this.el.classList.add("lai-entrance-done"); // reveal immediately
+    return;
+  }
+  // ... animation setup
+}
+```
+
 ## Workflow
 
 ### Run Format and Build After Changes
@@ -570,3 +713,6 @@ npm run build
 12. **Only pass configurable props** - When including components, only pass props that are actually configurable in the current component's schema or template
 13. **Run `npm run format` and `npm run build`** - After completing changes, format code and rebuild assets
 14. **`ui_icons_menu` icon-only mode** - `item.title` is the rendered SVG; use `item.original_link.title` for `aria-label`
+15. **SC-001: no bare hex outside `src/theme.css`** - All colors in component files MUST use `var(--token)`. Use `color-mix(in srgb, var(--token) X%, transparent)` for opacity.
+16. **Component JS in component directory** - Use `libraryOverrides` in `.component.yml`, not global library entries. Always ES module (`type: module`).
+17. **`prefers-reduced-motion` always respected** - Check at module level; skip or immediately complete any JS-driven animation when reduced motion is preferred.

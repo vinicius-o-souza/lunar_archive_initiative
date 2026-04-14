@@ -162,6 +162,14 @@ props:
         - true
       default:
         - true
+    no_animate:
+      type: boolean
+      title: Disable entrance animation
+      description: When true, adds .lai-no-entrance — the scroll entrance animation is skipped for this section.
+      examples:
+        - false
+      default:
+        - false
 
 slots:
   header_slot:
@@ -170,3 +178,9 @@ slots:
     title: "Grid"
   footer_slot:
     title: "Footer"
+
+libraryOverrides:
+  js:
+    section.js:
+      attributes:
+        type: module

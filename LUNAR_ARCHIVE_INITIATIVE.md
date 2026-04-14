@@ -45,16 +45,20 @@ detail page below the "Add to Vault" button. Tone: matter-of-fact, never apologe
 ```
 CMS:            Drupal CMS 2.0
 Layout Builder: Canvas (Experience Builder) — all page assembly happens here
-Base Theme:     Haven
-Child Theme:    lunar_archive (child of Haven)
-Icons:          Phosphor Icons — native to Haven, MANDATORY, no substitution
-Fonts:          Configured via Haven theme settings
-                  Heading: Cormorant Garamond or Playfair Display (Google Fonts)
-                  Body:    Inter or DM Sans (Google Fonts)
-CSS additions:  TailwindCSS compiled into lunar_archive child theme
+Theme:          lunar_archive_initiative — the ONLY active theme
+                  Haven is an upstream Composer dependency only; it is NOT
+                  configured or used directly. All components, templates,
+                  CSS, and JS are exclusive to lunar_archive_initiative.
+Icons:          Phosphor Icons (bundled in lunar_archive_initiative), no substitution
+Fonts:          Locally hosted TTF (no CDN dependency)
+                  Heading: Cormorant Garamond
+                  Body:    Inter or DM Sans
+CSS:            TailwindCSS v4 compiled into lunar_archive_initiative theme
+                  All values via CSS custom properties — no bare hex anywhere
+                  except src/theme.css (SC-001 rule)
 Forms:          Drupal Webform module (contact_form, careers_application)
 Views:          Drupal Views module — all listing pages and embeds
-Custom comps:   Drupal SDC (Single Directory Components) in lunar_archive child theme
+Custom comps:   Drupal SDC (Single Directory Components) in lunar_archive_initiative
 ```
 
 ### Disallowed
@@ -68,18 +72,20 @@ Custom comps:   Drupal SDC (Single Directory Components) in lunar_archive child 
 
 ## PART III — DESIGN SYSTEM (LOCKED)
 
-All values below are authoritative. Register in Haven theme settings where possible;
-extend via `lunar_archive` child theme CSS and Tailwind config for custom overrides.
+All values below are authoritative. They are implemented exclusively in the
+`lunar_archive_initiative` theme (`src/theme.css`, `src/main.css`, component
+`*.tailwind.css` files). Never configure these in Haven theme settings — Haven
+is not used directly.
 
-### 3.1 Haven Theme Color Configuration
+### 3.1 Color Tokens
 
-| Haven Slot | Hex | Usage |
-|---|---|---|
-| Primary | `#4DA6FF` | Buttons, links, active states, accent lines |
-| Secondary | `#7DD3FC` | Badges, highlights, soft accents |
-| Accent | `#4DA6FF` | Same as primary in Haven accent slots |
-| Muted | `#64748B` | Secondary text, labels, placeholders |
-| Inverted | `#0F172A` | Footer background, inverted text |
+| Haven Slot | Hex | CSS Token | Usage |
+|---|---|---|---|
+| Primary | `#4DA6FF` | `--primary` | Buttons, links, active states, accent lines |
+| Secondary | `#7DD3FC` | `--secondary` | Badges, highlights, soft accents |
+| Accent | `#4DA6FF` | `--accent` | Same as primary in Haven accent slots |
+| Muted | `#64748B` | `--muted-foreground` | Secondary text, labels, placeholders |
+| Inverted | `#0F172A` | `--surface-inverted` | Footer background, inverted text |
 
 **Page backgrounds (Canvas section `background_color` prop):**
 - `primary` → `#F8FAFC`
@@ -94,12 +100,12 @@ extend via `lunar_archive` child theme CSS and Tailwind config for custom overri
 - Muted/labels: `#64748B`
 - Placeholder: `#94A3B8`
 
-**Card shadow:** `0 4px 12px rgba(15,23,42,0.05)` default; `0 8px 24px rgba(15,23,42,0.08)` on hover
+**Card shadow:** `var(--shadow-card)` default; `var(--shadow-card-hover)` on hover
 
 **Section background rule:** Sections alternate `primary` and `secondary`. Never two
 consecutive sections with the same background unless separated by an `accent` section.
 
-### 3.2 Haven Font Configuration
+### 3.2 Typography
 
 | Role | Font | Size | Weight | Notes |
 |---|---|---|---|---|
@@ -138,9 +144,9 @@ consecutive sections with the same background unless separated by an `accent` se
 - Focus ring: `0 0 0 3px rgba(77,166,255,0.15)`
 - Border radius: `8px`
 
-**Badges (Haven `badge` component):**
-- `style: accent` → background: `rgba(125,211,252,0.15)`, border: `#7DD3FC`,
-  color: `#0369A1`, font: `11px uppercase medium wide-tracking`
+**Badges (`badge` component in `lunar_archive_initiative`):**
+- `style: accent` → background: `color-mix(in srgb, var(--secondary) 15%, transparent)`, border: `var(--secondary)`,
+  color: `var(--text-body)`, font: `11px uppercase medium wide-tracking`
 - `style: secondary` → same treatment, slightly muted
 - Border radius: `6px`
 
@@ -168,34 +174,35 @@ consecutive sections with the same background unless separated by an `accent` se
 
 All animations are defined in `lunar_archive` child theme CSS/JS:
 
-| Element | Behavior | Duration |
-|---|---|---|
-| Card hover | `translateY(-4px)`, shadow deepens | `200ms ease` |
-| Button primary hover | `bg #2F80ED`, shadow | `150ms` |
-| Section entrance | `opacity 0→1` + `translateY(16px→0)`, `60ms` stagger | `250ms` |
-| Hero type reveal | Line-by-line reveal, `80ms` stagger per line | `80ms/line` |
-| Progress bar (vault-tracker) | CSS `@keyframes lai-fill` from 0 to `{percentage}%` | `600ms ease-out` |
-| Plan card selection | Instant border snap + scale — no delay | Instant |
-| FAQ accordion | Expand answer, border → `#4DA6FF`, blue bg tint | `250ms ease` |
-| Thumbnail swap | Main image swaps, active thumb gets `2px #4DA6FF` border | Instant |
-| Form submit | Button → "Transmitting…", disabled, 1.5s, then inline confirmation | 1.5s |
-| Nav scroll shadow | `box-shadow 0 2px 8px rgba(15,23,42,0.06)` on scroll | Instant |
+| Element | Behavior | Duration | CSS Tokens |
+|---|---|---|---|
+| Card hover | `translateY(-4px)`, shadow deepens | `200ms ease` | `--duration-base`, `--ease-smooth` |
+| Button primary hover | `bg --primary-dark`, shadow | `150ms` | `--duration-fast` |
+| Section entrance | `opacity 0→1` + `translateY(16px→0)`, `60ms` stagger | `250ms` | `--duration-slow`, `--ease-out` |
+| Hero type reveal | Line-by-line reveal, `80ms` stagger per line | `80ms/line` | `--duration-hero` |
+| Progress bar (vault-tracker) | CSS `@keyframes lai-fill` from 0 to `{percentage}%` | `600ms ease-out` | `--ease-out` |
+| Plan card selection | Instant border snap + scale — no delay | Instant | `--duration-instant` |
+| FAQ accordion | Expand answer, border → `--primary`, blue bg tint | `250ms ease` | `--duration-slow`, `--ease-smooth` |
+| Thumbnail swap | Main image swaps, active thumb gets `2px --primary` border | Instant | `--duration-instant` |
+| Form submit | Button → "Transmitting…", disabled, 1.5s, then inline confirmation | 1.5s | — |
+| Nav scroll shadow | `shadow-[var(--shadow-navbar-scrolled)]` on scroll | Instant | `--shadow-navbar-scrolled` |
 
 **Prohibited animations:**
 - No glow pulse, no orbital rings, no floating elements, no animation > 400ms except hero
 
-### 3.6 child theme CSS Classes (lunar_archive)
+### 3.6 `lunar_archive_initiative` CSS Utility Classes
 
-These custom classes must be defined in the `lunar_archive` child theme. Apply via
-Canvas component CSS class fields.
+Defined in `src/main.css` under `@layer utilities`. Apply via Canvas component CSS class fields.
 
 | Class | Definition | Usage |
 |---|---|---|
-| `.lai-left-rule` | `border-left: 3px solid #4DA6FF; padding-left: 1.5rem` | Mission text, blog blockquotes |
+| `.lai-left-rule` | `border-left: 3px solid var(--primary); padding-left: 1.5rem` | Mission text, blog blockquotes |
 | `.lai-overlap-below` | `margin-top: -4rem; position: relative; z-index: 10` | vault-tracker overlap on home |
-| `.lai-year-bg` | `opacity: 0.08; pointer-events: none; font-size: 12rem; position: absolute` | Decorative "3026" on Vault V.5 |
-| `.lai-star-field` | Pure CSS star dot pattern via `::before` pseudo-element | Hero sections only |
-| `.lai-moon-circle` | CSS radial gradient circle, right side, semi-transparent | Hero + mission sections |
+| `.lai-year-bg` | `opacity: 0.06; pointer-events: none; font-size: 12rem; font-family: var(--font-serif); position: absolute` | Decorative "3026" on Vault V.5 |
+| `.lai-star-field` | 20-point radial-gradient dot pattern using `color-mix(in srgb, var(--surface-inverted) X%, transparent)` | Hero sections only |
+| `.lai-moon-circle` | CSS radial gradient circle using `color-mix(in srgb, var(--primary) 18%, transparent)` | Hero + mission sections |
+| `.lai-entrance` | Initial hidden state — set by JS on `.layout-section` | Scroll entrance animation |
+| `.lai-no-entrance` | Opt-out marker — section skips scroll entrance animation | Static sections |
 
 **`@keyframes lai-fill`** (for vault-tracker progress bar):
 ```css
@@ -206,11 +213,10 @@ Canvas component CSS class fields.
 ```
 
 ### 3.7 Decorative Visual Language
-- **Moon circle:** `.lai-moon-circle` — soft `linear-gradient(135deg, #4DA6FF, #7DD3FC)` circle,
-  right side, partially cropped, semi-transparent, low opacity. Not an image — pure CSS.
-- **Stars:** `.lai-star-field` — 20–30 static 1px dots, `rgba(15,23,42,0.08)`, hero only. No animation.
-- **Coordinate text:** Small muted text (`NODE-07 / SECTOR 12-B`) in `#94A3B8` — purely visual.
-- **Blue accent rule:** `.lai-left-rule` — 3px `#4DA6FF` left border on mission/editorial text.
+- **Moon circle:** `.lai-moon-circle` — soft radial gradient circle using `var(--primary)` and `var(--secondary)`, right side, partially cropped. Not an image — pure CSS.
+- **Stars:** `.lai-star-field` — 20 static 1px dots using `color-mix(in srgb, var(--surface-inverted) X%, transparent)`, hero only. No animation.
+- **Coordinate text:** Small muted text (`NODE-07 / SECTOR 12-B`) using `var(--text-muted)` — purely visual.
+- **Blue accent rule:** `.lai-left-rule` — 3px `var(--primary)` left border on mission/editorial text.
 - No illustrations. No dark gradients outside footer. No gold. No neon.
 
 ---

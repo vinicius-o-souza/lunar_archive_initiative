@@ -27,6 +27,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
 
+  /* New semantic tokens — design system 004 */
+  --color-surface-inverted: var(--surface-inverted);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-background-secondary: var(--background-secondary);
+  --color-text-heading: var(--text-heading);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-text-placeholder: var(--text-placeholder);
+
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
@@ -131,15 +140,15 @@
 
   /* Set base heading styles since Tailwind sets them to inherit */
   h1 {
-    @apply font-sans text-5xl leading-none font-semibold md:text-6xl lg:text-7xl 2xl:text-8xl;
+    @apply font-serif text-5xl leading-none font-normal tracking-[-0.01em] md:text-6xl lg:text-7xl 2xl:text-8xl;
   }
 
   h2 {
-    @apply font-sans text-3xl font-semibold md:text-4xl lg:text-5xl 2xl:text-6xl;
+    @apply font-serif text-3xl font-normal md:text-4xl lg:text-5xl 2xl:text-6xl;
   }
 
   h3 {
-    @apply font-sans text-2xl font-semibold xl:text-3xl;
+    @apply font-sans text-2xl font-semibold tracking-[0.12em] uppercase xl:text-3xl;
   }
 
   h4 {
@@ -152,6 +161,31 @@
 
   h6 {
     @apply font-sans text-base font-semibold md:text-lg;
+  }
+
+  /* Font feature settings — optical sizing + contextual alternates */
+  h1,
+  h2 {
+    font-optical-sizing: auto;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1,
+      "calt" 1;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-feature-settings: "kern" 1;
+  }
+
+  body,
+  p {
+    font-optical-sizing: auto;
+    font-feature-settings:
+      "kern" 1,
+      "cv05" 1;
   }
 
   code,
@@ -387,5 +421,117 @@
 
   .heading-responsive-xl {
     @apply text-lg md:text-xl; /* H5 */
+  }
+
+  /* ── LAI Custom Utility Classes ──────────────────────────────────── */
+
+  /* Accent left border — mission text, blockquotes */
+  .lai-left-rule {
+    border-left: 3px solid var(--primary);
+    padding-left: 1.5rem;
+    margin-block: 1.5rem;
+  }
+
+  /* Negative margin overlap — vault-tracker section */
+  .lai-overlap-below {
+    margin-top: -4rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Decorative year backdrop — Vault V.5 */
+  .lai-year-bg {
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+    font-size: 12rem;
+    line-height: 1;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    position: absolute;
+    color: var(--text-heading);
+  }
+
+  /* CSS star dot pattern — hero sections (20-point radial gradient tile) */
+  .lai-star-field {
+    background-image:
+      radial-gradient(1px 1px at 5% 8%, color-mix(in srgb, var(--surface-inverted) 15%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 18% 22%, color-mix(in srgb, var(--surface-inverted) 10%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 32% 12%, color-mix(in srgb, var(--surface-inverted) 12%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 47% 3%, color-mix(in srgb, var(--surface-inverted) 8%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 61% 18%, color-mix(in srgb, var(--surface-inverted) 14%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 74% 9%, color-mix(in srgb, var(--surface-inverted) 9%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 25%, color-mix(in srgb, var(--surface-inverted) 12%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 12% 42%, color-mix(in srgb, var(--surface-inverted) 8%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 27% 55%, color-mix(in srgb, var(--surface-inverted) 11%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 42% 37%, color-mix(in srgb, var(--surface-inverted) 7%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 57% 48%, color-mix(in srgb, var(--surface-inverted) 13%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 33%, color-mix(in srgb, var(--surface-inverted) 9%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 44%, color-mix(in srgb, var(--surface-inverted) 10%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 8% 68%, color-mix(in srgb, var(--surface-inverted) 8%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 23% 78%, color-mix(in srgb, var(--surface-inverted) 12%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 38% 62%, color-mix(in srgb, var(--surface-inverted) 7%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 52% 73%, color-mix(in srgb, var(--surface-inverted) 10%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 67% 85%, color-mix(in srgb, var(--surface-inverted) 8%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 81% 67%, color-mix(in srgb, var(--surface-inverted) 11%, transparent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 93% 79%, color-mix(in srgb, var(--surface-inverted) 9%, transparent) 0%, transparent 100%);
+    background-size: 400px 300px;
+    background-repeat: repeat;
+  }
+
+  /* Radial gradient moon circle — hero / mission sections */
+  .lai-moon-circle {
+    position: absolute;
+    right: -8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36rem;
+    height: 36rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 40% 40%,
+      color-mix(in srgb, var(--primary) 18%, transparent) 0%,
+      color-mix(in srgb, var(--secondary) 8%, transparent) 50%,
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Section Entrance Animation ──────────────────────────────────── */
+
+  /* Initial state — set by JS on all .layout-section elements */
+  .lai-entrance {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  /* Triggered state — added by IntersectionObserver when section enters viewport */
+  .lai-entrance-done {
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Reduced motion — immediately visible, no animation */
+  @media (prefers-reduced-motion: reduce) {
+    .lai-entrance {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────── */
+
+/* Vault-tracker progress bar fill animation */
+@keyframes lai-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--lai-fill-target, 0%);
   }
 }

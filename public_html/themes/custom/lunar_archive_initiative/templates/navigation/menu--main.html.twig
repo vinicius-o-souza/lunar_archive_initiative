@@ -51,9 +51,9 @@
         {% if url is not empty %}
           <a
             href="{{ url }}"
-            class="flex min-h-11 shrink grow basis-0 items-center gap-1 border-b-2 border-l-2 border-transparent p-2 leading-none text-white/80 transition-colors duration-200 hover:text-white max-md:pl-3 max-md:hover:border-l-[#4DA6FF]/60 md:min-h-0 md:self-stretch md:rounded-none md:border-l-0 md:px-3 md:hover:border-[#4DA6FF]/60 focus-visible:md:outline-2 focus-visible:md:outline-offset-2 focus-visible:md:outline-white {{
+            class="flex min-h-11 shrink grow basis-0 items-center gap-1 border-b-2 border-l-2 border-transparent p-2 leading-none text-white/80 transition-colors duration-200 hover:text-white max-md:pl-3 max-md:hover:border-l-[var(--primary)]/60 md:min-h-0 md:self-stretch md:rounded-none md:border-l-0 md:px-3 md:hover:border-[var(--primary)]/60 focus-visible:md:outline-2 focus-visible:md:outline-offset-2 focus-visible:md:outline-white {{
             item.in_active_trail
-              ? 'navbar--active text-white max-md:border-l-[#4DA6FF] md:border-[#4DA6FF]'
+              ? 'navbar--active text-white max-md:border-l-[var(--primary)] md:border-[var(--primary)]'
               : ''
             }}"
             data-level="1"
