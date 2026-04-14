@@ -28,7 +28,7 @@
 
 /* Scroll state — frosted depth */
 .navbar--scrolled {
-  @apply bg-[#0F172A]/92 shadow-[0_8px_32px_rgba(0,0,0,0.55)] backdrop-blur-md;
+  @apply bg-[var(--surface-inverted)]/92 shadow-[var(--shadow-navbar-scrolled)] backdrop-blur-md;
 }
 
 /* External region styling */
@@ -62,18 +62,18 @@
 
 /* Active nav link — luminous glow */
 nav a.navbar--active {
-  @apply drop-shadow-[0_0_8px_rgba(77,166,255,0.5)];
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 50%, transparent));
 }
 
 /* Hover nav link — faint glow */
 nav a:not(.navbar--active):hover {
-  @apply drop-shadow-[0_0_6px_rgba(77,166,255,0.25)];
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 25%, transparent));
 }
 
 /* CTA button — ambient glow on hover */
 .navbar--links a {
   @apply transition-shadow duration-300;
   &:hover {
-    @apply shadow-[0_0_22px_rgba(77,166,255,0.3)];
+    box-shadow: 0 0 22px color-mix(in srgb, var(--primary) 30%, transparent);
   }
 }

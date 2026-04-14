@@ -4,6 +4,8 @@
 {% set has_background_image_variant = has_background_image ? 'yes' : 'no' %}
 {% set is_restricted = restrict_width ? 'yes' : 'no' %}
 {% set is_reverse = reverse_mobile ? 'yes' : 'no' %}
+{# Entrance animation opt-out — computed before HTML, never inline #}
+{% set entrance_opt_out = no_animate ? 'lai-no-entrance' : '' %}
 
 {% set section =
   html_cva(
@@ -221,7 +223,7 @@
   })
 %}
 
-<section class="{{ section_classes }}">
+<section class="{{ ['lai-section', section_classes, entrance_opt_out]|filter(c => c is not empty)|join(' ') }}">
   {# if there is background media #}
   {% if background_media is not empty and background_media.src is not empty %}
     {% block background_media_block %}

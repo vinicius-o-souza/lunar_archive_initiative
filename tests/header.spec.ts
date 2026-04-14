@@ -28,7 +28,8 @@ test.describe('US1 — Desktop Header', () => {
   test('US1: navbar has dark background', async ({ page }) => {
     const navbar = page.locator('.navbar').first();
     await expect(navbar).toBeVisible();
-    await expect(navbar).toHaveClass(/bg-\[#0F172A\]/);
+    // After design-system token refactor, background is now via CSS var (not hardcoded hex)
+    await expect(navbar).toHaveClass(/bg-\[var\(--surface-inverted\)\]/);
   });
 
   test('US1: header spans full width with no top gap (no floating card)', async ({ page }) => {
