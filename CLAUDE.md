@@ -3,10 +3,8 @@
 Auto-generated from all feature plans. Last updated: 2026-04-14
 
 ## Active Technologies
-- PHP 8.x / Drupal 11, Twig 3 + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4, CVA (`html_cva`), Phosphor Icons, Drupal Webform module, ui_icons_menu (003-website-footer)
-- N/A — all content is CMS-managed (menus, webform). No new entities or schema. (003-website-footer)
 
-PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4 (compiled in `lunar_archive_initiative` theme), CVA (class-variance-authority via `html_cva` Twig function), Playwright (E2E tests), DDEV (local environment).
+PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4 (compiled in `lunar_archive_initiative` theme), CVA (class-variance-authority via `html_cva` Twig function), Drupal Webform module, Phosphor Icons, Playwright (E2E tests), DDEV (local environment).
 
 **Theme**: `lunar_archive_initiative` is the **only** active theme. Haven is an upstream Composer dependency that provides the base SDC component scaffold — it is NOT used directly. Every component, template, and style the site renders comes from `lunar_archive_initiative`. Never reference or configure Haven theme settings; all design decisions live in this theme's own files.
 
@@ -66,6 +64,12 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 - Allocate border space on all states using `border-2 border-transparent` as a base class.
 - Only change the color on active/hover — never add/remove border-width (prevents layout shift).
 - Pattern used in `menu--main.html.twig`: `border-b-2 border-l-2 border-transparent` base; `md:border-l-0` removes left on desktop; color classes applied on active/hover only.
+- Same pattern in `menu--secondary.html.twig` footer nav: `border-l-2 border-transparent` base on child links; `border-primary-foreground` on active trail.
+
+### Form Inputs on Inverted Backgrounds
+- When a webform sits inside a dark/inverted section (`bg-surface-inverted`), inputs with an explicit light background (`bg-background`) still **inherit** `color` from the dark parent — white text on white background.
+- Always add `text-foreground` explicitly on the input element in this context.
+- Submit buttons inside dark sections also need `text-primary-foreground` explicitly — `text-primary` (blue) on `bg-primary` (blue) is invisible. Match the primary button: `bg-primary text-primary-foreground rounded-full`.
 
 ### Playwright + Drupal Sticky Tests
 - `page.locator('.element').boundingBox()` returns **page-relative** coordinates — it will be negative after scrolling.
@@ -91,6 +95,7 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 |---|---------|--------|------|-------|
 | 001 | Website Navigations (header nav, footer nav, social, utility bar) | `001-website-navigations` | `specs/001-website-navigations/` | `tests/navigation.spec.ts`, `tests/navigation.admin.spec.ts` |
 | 002 | Website Header (dark bar, sticky, CTA, scroll state, mobile menu) | `002-website-header` | `specs/002-website-header/` | `tests/header.spec.ts` |
+| 003 | Website Footer (two-column layout, secondary nav, newsletter webform) | `003-website-footer` | `specs/003-website-footer/` | `tests/footer.spec.ts` |
 | 004 | Design System (tokens, typography, animations, hex refactor) | `004-design-system` | `specs/004-design-system/` | `tests/design-system.spec.ts` |
 
 ## Next Feature Checklist
@@ -107,5 +112,5 @@ Before starting any new feature:
 <!-- MANUAL ADDITIONS END -->
 
 ## Recent Changes
-- 003-website-footer: Added PHP 8.x / Drupal 11, Twig 3 + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4, CVA (`html_cva`), Phosphor Icons, Drupal Webform module, ui_icons_menu
+- 003-website-footer: Two-column footer (branding/social/secondary-nav left, newsletter right), active-state left-border on nav links, newsletter webform with primary button styling, Canvas slot restructure
 - 004-design-system: Full design token system, Cormorant Garamond + Inter fonts (locally hosted), scroll entrance animations, zero hardcoded hex outside `src/theme.css`
