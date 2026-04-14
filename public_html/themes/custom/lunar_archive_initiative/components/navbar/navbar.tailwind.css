@@ -23,7 +23,12 @@
 }
 
 .navbar--dropdown-menu-wrapper > :last-child {
-  @apply pb-24 md:pb-0;
+  @apply pb-8 md:pb-0;
+}
+
+/* Scroll state — frosted depth */
+.navbar--scrolled {
+  @apply bg-[#0F172A]/92 shadow-[0_8px_32px_rgba(0,0,0,0.55)] backdrop-blur-md;
 }
 
 /* External region styling */
@@ -34,13 +39,41 @@
 }
 
 /* Branding component styling */
-.navbar--logo,
-.navbar--modal-logo {
+.navbar--logo {
+  @apply md:border-r md:border-white/10 md:pr-10;
   .branding {
-    @apply h-5 @2xl/navbar:h-7;
+    @apply h-10 md:h-14;
     svg,
     img[src$=".svg"] {
       @apply h-auto! max-h-full;
     }
+  }
+}
+
+.navbar--modal-logo {
+  .branding {
+    @apply h-10;
+    svg,
+    img[src$=".svg"] {
+      @apply h-auto! max-h-full;
+    }
+  }
+}
+
+/* Active nav link — luminous glow */
+nav a.navbar--active {
+  @apply drop-shadow-[0_0_8px_rgba(77,166,255,0.5)];
+}
+
+/* Hover nav link — faint glow */
+nav a:not(.navbar--active):hover {
+  @apply drop-shadow-[0_0_6px_rgba(77,166,255,0.25)];
+}
+
+/* CTA button — ambient glow on hover */
+.navbar--links a {
+  @apply transition-shadow duration-300;
+  &:hover {
+    @apply shadow-[0_0_22px_rgba(77,166,255,0.3)];
   }
 }

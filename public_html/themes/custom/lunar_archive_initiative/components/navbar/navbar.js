@@ -11,6 +11,11 @@ class Navbar extends ComponentInstance {
 
     measureScrollbarAndObserve(this.el.querySelector(".navbar--dropdown-menu"));
 
+    const navbar = this.el.querySelector(".navbar") ?? this.el;
+    const onScroll = () => navbar.classList.toggle("navbar--scrolled", window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     this.menuButton.addEventListener("click", () => {
       this.menu.querySelectorAll(".dropdown-menu__expand-button--has-been-opened").forEach((button) => {
         button.classList.remove("dropdown-menu__expand-button--has-been-opened");

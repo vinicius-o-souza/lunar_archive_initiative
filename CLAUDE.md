@@ -1,10 +1,10 @@
 # lunar_archive_initiative Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-04-10
+Auto-generated from all feature plans. Last updated: 2026-04-14
 
 ## Active Technologies
 
-- PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Haven base theme, Canvas Experience Builder, TailwindCSS (compiled in child theme), CVA (class-variance-authority via `cva` module) (001-website-navigations)
+PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Haven base theme, Canvas Experience Builder, TailwindCSS v4 (compiled in child theme), CVA (class-variance-authority via `html_cva` Twig function), Playwright (E2E tests), DDEV (local environment).
 
 ## Project Structure
 
@@ -12,37 +12,85 @@ Auto-generated from all feature plans. Last updated: 2026-04-10
 public_html/
 ├── modules/custom/        # Custom Drupal modules
 ├── themes/custom/lunar_archive_initiative/
-│   ├── components/        # SDC components (navbar, footer, etc.)
+│   ├── components/        # SDC components (navbar, footer, button, icon, …)
 │   ├── templates/         # Twig overrides (navigation/, block/, layout/)
-│   ├── src/               # JS source
-│   └── build/             # Compiled CSS/JS (do not edit)
+│   ├── src/               # CSS/JS source (main.css compiled by Tailwind)
+│   └── build/             # Compiled output — DO NOT edit
 ├── config/sync/           # Exported Drupal configuration YAML
 └── profiles/              # Drupal CMS 2.0 install profile
-specs/                     # Feature specs and plans (speckit)
+specs/                     # Feature specs and plans (speckit workflow)
+tests/                     # Playwright E2E tests
 ```
 
 ## Commands
 
 ```bash
-# Drupal (always via DDEV)
+# Drupal (always via DDEV — never run drush/php/composer directly)
 ddev drush cache:rebuild
 ddev drush config:export --yes
 ddev drush config:import --yes
 
-# Theme (from public_html/themes/custom/lunar_archive_initiative/)
-npm run format
-npm run build
+# Theme (run from public_html/themes/custom/lunar_archive_initiative/)
+npm run format   # Prettier — always run before build
+npm run build    # Tailwind CSS compile → build/main.min.css
+
+# Tests
+npx playwright test                          # full suite
+npx playwright test --project=setup          # authenticate admin once
+npx playwright test tests/<feature>.spec.ts  # specific feature
 ```
 
 ## Code Style
 
-- PHP: `declare(strict_types=1);`, constructor injection, no `\Drupal::` in class bodies, OOP hooks via `#[Hook]` in `src/Hook/`
-- Twig: CVA for all conditional classes, `with only` on all component includes, no inline conditionals in attributes
-- CSS: TailwindCSS utility classes only; no inline styles
+- **PHP**: `declare(strict_types=1);`, constructor injection, no `\Drupal::` in class bodies, OOP hooks via `#[Hook]` in `src/Hook/`
+- **Twig**: `html_cva()` for all conditional classes, `with_context: false` on all component includes, no inline conditionals in attributes
+- **CSS**: TailwindCSS utility classes only — no inline styles, no custom CSS outside `*.tailwind.css` component files or `src/main.css`
+- **JS**: `ComponentInstance` / `ComponentType` pattern from `lib/component.js`; ES modules only
 
-## Recent Changes
+## Key Patterns & Lessons Learned
 
-- 001-website-navigations: Added PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Haven base theme, Canvas Experience Builder, TailwindCSS (compiled in child theme), CVA (class-variance-authority via `cva` module)
+### Sticky Header
+- Apply `position: sticky` to `header[role="banner"]` — **not** `.region-header`.
+- `.region-header` is the same height as its child `.navbar`, so sticky on the child has no scroll gap to stick against. The `<header>` element is taller than the viewport and works correctly.
+
+### Canvas XB + SDC Blocks (Slots)
+- Canvas Experience Builder treats `{% block … %}` in SDC Twig as **slots** that editors can override.
+- **Default slot content must live inside the block** — content placed outside the block is bypassed when Canvas overrides the slot.
+- Example: the "Fund the Vault" CTA in `navbar.twig` lives inside `{% block links %}` so Canvas can replace it while it still renders by default.
+
+### No-Layout-Shift Border Indicators
+- Allocate border space on all states using `border-2 border-transparent` as a base class.
+- Only change the color on active/hover — never add/remove border-width (prevents layout shift).
+- Pattern used in `menu--main.html.twig`: `border-b-2 border-l-2 border-transparent` base; `md:border-l-0` removes left on desktop; color classes applied on active/hover only.
+
+### Playwright + Drupal Sticky Tests
+- `page.locator('.element').boundingBox()` returns **page-relative** coordinates — it will be negative after scrolling.
+- Use `page.evaluate(() => el.getBoundingClientRect())` for **viewport-relative** coordinates when testing sticky/fixed elements.
+
+### TailwindCSS v4 — @apply in Component CSS
+- Nested CSS (`& {}`) and `@apply` both work inside `*.tailwind.css` component files.
+- Opacity modifier on arbitrary hex colors works: `bg-[#0F172A]/92`.
+- `drop-shadow-[…]` applies CSS `filter: drop-shadow(…)` — affects all rendered pixels including borders; use for glows on bordered elements.
+
+### Canvas `@apply` / `@layer`
+- Component CSS files must start with `@layer components;` to integrate with the Tailwind build.
+
+## Features Completed
+
+| # | Feature | Branch | Spec | Tests |
+|---|---------|--------|------|-------|
+| 001 | Website Navigations (header nav, footer nav, social, utility bar) | `001-website-navigations` | `specs/001-website-navigations/` | `tests/navigation.spec.ts`, `tests/navigation.admin.spec.ts` |
+| 002 | Website Header (dark bar, sticky, CTA, scroll state, mobile menu) | `002-website-header` | `specs/002-website-header/` | `tests/header.spec.ts` |
+
+## Next Feature Checklist
+
+Before starting any new feature:
+1. Run `/speckit.specify <feature name>` to create spec branch and spec.md
+2. Run `/speckit.clarify` to resolve ambiguities
+3. Run `/speckit.plan` to generate plan.md, research.md, data-model.md, contracts/
+4. Run `/speckit.tasks` to generate tasks.md
+5. Run `/speckit.implement` to execute tasks
+6. Ensure `npx playwright test` passes before merging
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->

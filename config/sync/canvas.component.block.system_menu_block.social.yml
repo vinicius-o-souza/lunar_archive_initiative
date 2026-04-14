@@ -1,6 +1,6 @@
 uuid: d4086811-d176-43bc-845a-4f0ef9746e33
 langcode: en
-status: false
+status: true
 dependencies:
   config:
     - system.menu.social
@@ -8,11 +8,6 @@ dependencies:
     - system
 _core:
   default_config_hash: mC-cdsGcX6zCuNiI3twjO8-oxx9tbMGnL0yMpzugEcM
-label: Social
-id: block.system_menu_block.social
-source: block
-source_local_id: 'system_menu_block:social'
-provider: system
 active_version: 61f1f0168c94b6b6
 versioned_properties:
   active:
@@ -27,3 +22,8 @@ versioned_properties:
         expand_all_items: false
     fallback_metadata:
       slot_definitions: null
+label: Social
+id: block.system_menu_block.social
+provider: system
+source: block
+source_local_id: 'system_menu_block:social'

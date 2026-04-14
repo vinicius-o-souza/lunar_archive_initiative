@@ -108,8 +108,16 @@
   body {
     @apply rounded-b-3xl font-normal text-foreground antialiased;
   }
-  .region-header {
-    @apply bg-background;
+  /* The <header role="banner"> wraps .region-header and must be sticky,
+     not .region-header itself (sticky on a child only works if the parent
+     is taller than the child, which isn't the case here). */
+  header[role="banner"] {
+    @apply sticky top-[var(--drupal-displace-offset-top,0px)] z-[500] bg-background;
+  }
+
+  :target,
+  [id] {
+    scroll-margin-top: calc(var(--drupal-displace-offset-top, 0px) + var(--header-height, 4rem));
   }
 
   p {

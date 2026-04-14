@@ -5,8 +5,10 @@ dependencies:
   config:
     - canvas.component.block.system_branding_block
     - canvas.component.block.system_menu_block.main
+    - canvas.component.sdc.lunar_archive_initiative.button
     - canvas.component.sdc.lunar_archive_initiative.navbar
   module:
+    - link
     - options
   theme:
     - lunar_archive_initiative
@@ -15,21 +17,28 @@ region: header
 theme: lunar_archive_initiative
 component_tree:
   0:
-    uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    uuid: e0c59672-0ef8-47d0-8793-696c97ba0af9
     component_id: sdc.lunar_archive_initiative.navbar
     component_version: 3149f199d66bbc29
-    inputs: '{"menu_align":"left"}'
+    inputs: '{"menu_align":"center"}'
+  '0:links:0':
+    parent_uuid: e0c59672-0ef8-47d0-8793-696c97ba0af9
+    slot: links
+    uuid: 6c998cca-7ba6-408f-9fbd-c58bfd196cae
+    component_id: sdc.lunar_archive_initiative.button
+    component_version: 0e9e84d691ccddc4
+    inputs: '{"variant":"light","outlined":false,"label":"Fund the vault","size":"medium","icon":"arrow-right","icon_first":false,"mobile_width":false,"disabled":false,"href":{"uri":"internal:\/shop#plans","options":[]}}'
   '0:logo:0':
-    parent_uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    parent_uuid: e0c59672-0ef8-47d0-8793-696c97ba0af9
     slot: logo
-    uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+    uuid: 59c55d41-337e-473f-a91b-1da57bd20e82
     component_id: block.system_branding_block
     component_version: b168140fdcaebae5
     inputs: '{"label":"Site branding","label_display":"0","use_site_logo":true,"use_site_name":false,"use_site_slogan":false}'
   '0:navigation:0':
-    parent_uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    parent_uuid: e0c59672-0ef8-47d0-8793-696c97ba0af9
     slot: navigation
-    uuid: c3d4e5f6-a7b8-9012-cdef-123456789012
+    uuid: 6b8e837f-acdc-4282-a5f7-63394f4c30cd
     component_id: block.system_menu_block.main
     component_version: 023ff7ba63f80798
     inputs: '{"label":"Main navigation","label_display":"0","level":1,"depth":null,"expand_all_items":false}'

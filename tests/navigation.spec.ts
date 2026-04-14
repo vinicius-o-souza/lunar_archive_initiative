@@ -36,10 +36,9 @@ test.describe('US1 — Main Navigation Header (desktop)', () => {
   });
 
   test('US1 Header: active state applied to current page link', async ({ page }) => {
-    // Home page — Home link should have active class
-    const homeLink = page.getByRole('navigation').getByRole('link', { name: 'Home' }).first();
-    const parentLi = homeLink.locator('xpath=..');
-    await expect(parentLi).toHaveClass(/bg-muted\/50/);
+    // Home page — Home link should have the navbar--active class (accent bottom border on desktop)
+    const activeLink = page.getByRole('navigation').getByRole('link', { name: 'Home' }).first();
+    await expect(activeLink).toHaveClass(/navbar--active/);
   });
 
   test('US1 Header: keyboard focus visible on nav links', async ({ page }) => {

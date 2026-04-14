@@ -1,6 +1,6 @@
 uuid: 2330592f-e1ec-4a80-966a-83fadd8cca87
 langcode: en
-status: false
+status: true
 dependencies:
   config:
     - system.menu.secondary
@@ -8,11 +8,6 @@ dependencies:
     - system
 _core:
   default_config_hash: K341XSlVeHTop-3mYuST7hDHW7omrOCCbHz8hFF-ugY
-label: 'Secondary navigation'
-id: block.system_menu_block.secondary
-source: block
-source_local_id: 'system_menu_block:secondary'
-provider: system
 active_version: 2f5ebe22feed1255
 versioned_properties:
   active:
@@ -27,3 +22,8 @@ versioned_properties:
         expand_all_items: false
     fallback_metadata:
       slot_definitions: null
+label: 'Secondary navigation'
+id: block.system_menu_block.secondary
+provider: system
+source: block
+source_local_id: 'system_menu_block:secondary'

@@ -19,11 +19,11 @@
  */
 #}
 
-{% set classes = 'flex justify-start relative' %}
+{% set classes = 'flex justify-start relative md:self-stretch md:h-full md:items-stretch' %}
 {% set attributes = attributes ? attributes.addClass(classes) : ' class="' ~ classes ~ '"' %}
 
 <nav {{ attributes }} aria-label="{{ menu_label }}">
-  <ul class="flex flex-col gap-3 p-0 md:w-auto md:flex-row" data-level="1">
+  <ul class="flex flex-col gap-3 p-0 md:h-full md:w-auto md:flex-row md:items-stretch" data-level="1">
     {% for item in items %}
       {% set title = item.title is not empty ? item.title : item.text %}
       {# Capture the rendered URL before testing it for emptiness, since it's a Drupal object under the hood.
@@ -34,10 +34,9 @@
 
       {% set item_classes =
         [
-          item.in_active_trail ? 'bg-muted/50' : '',
-          'flex flex-wrap justify-between md:flex-nowrap',
+          'flex flex-wrap justify-between md:flex-nowrap md:self-stretch',
           'md:w-auto md:relative md:max-w-[375px]',
-          'text-sm font-normal rounded-md uppercase'
+          'text-sm font-medium tracking-[0.08em] uppercase md:text-base'
         ]|filter(c => c is not empty)
       %}
 
@@ -52,7 +51,11 @@
         {% if url is not empty %}
           <a
             href="{{ url }}"
-            class="flex min-h-11 shrink grow basis-0 items-center gap-1 rounded-md p-2 leading-none duration-300 md:min-h-auto md:px-3 hover:md:text-secondary hover:md:text-secondary-light focus-visible:md:text-secondary focus-visible:md:outline-2 focus-visible:md:outline-offset-2 focus-visible:md:outline-secondary"
+            class="flex min-h-11 shrink grow basis-0 items-center gap-1 border-b-2 border-l-2 border-transparent p-2 leading-none text-white/80 transition-colors duration-200 hover:text-white max-md:pl-3 max-md:hover:border-l-[#4DA6FF]/60 md:min-h-0 md:self-stretch md:rounded-none md:border-l-0 md:px-3 md:hover:border-[#4DA6FF]/60 focus-visible:md:outline-2 focus-visible:md:outline-offset-2 focus-visible:md:outline-white {{
+            item.in_active_trail
+              ? 'navbar--active text-white max-md:border-l-[#4DA6FF] md:border-[#4DA6FF]'
+              : ''
+            }}"
             data-level="1"
           >
             {{ title }}
