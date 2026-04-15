@@ -115,7 +115,7 @@
 /* Custom theme classes */
 @layer base {
   body {
-    @apply rounded-b-3xl font-normal text-foreground antialiased;
+    @apply font-normal text-foreground antialiased;
   }
   /* The <header role="banner"> wraps .region-header and must be sticky,
      not .region-header itself (sticky on a child only works if the parent
@@ -307,7 +307,7 @@
 
   .form-submit,
   input.button {
-    @apply cursor-pointer rounded-full bg-primary px-5 py-2 text-base text-primary-foreground;
+    @apply cursor-pointer bg-primary px-5 py-2 text-base text-primary-foreground;
   }
 
   .form-submit:hover,
@@ -367,11 +367,6 @@
   .layout-content {
     container-type: inline-size;
     @apply relative z-100 bg-background;
-  }
-
-  /* Set a fixed width on the main content container. */
-  .region-content {
-    @apply container;
   }
 
   /* Add a utility class for full-width elements. */

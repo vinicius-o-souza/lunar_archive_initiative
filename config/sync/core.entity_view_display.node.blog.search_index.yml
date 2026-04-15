@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.search_index
-    - field.field.node.blog.field_blog__byline
     - field.field.node.blog.field_content
     - field.field.node.blog.field_description
     - field.field.node.blog.field_featured_image
@@ -57,7 +56,6 @@ content:
     weight: 3
     region: content
 hidden:
-  field_blog__byline: true
   field_component_tree: true
   field_description: true
   field_seo_analysis: true

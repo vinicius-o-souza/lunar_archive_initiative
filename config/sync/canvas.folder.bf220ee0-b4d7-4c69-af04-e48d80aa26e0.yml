@@ -1,0 +1,8 @@
+uuid: bf220ee0-b4d7-4c69-af04-e48d80aa26e0
+langcode: en
+status: true
+dependencies: {  }
+name: Content
+configEntityTypeId: component
+weight: 0
+items: {  }
