@@ -4,10 +4,10 @@ status: true
 dependencies:
   config:
     - canvas.component.block.system_branding_block
-    - canvas.component.block.system_menu_block.footer
     - canvas.component.block.system_menu_block.secondary
     - canvas.component.block.system_menu_block.social
     - canvas.component.block.webform_block
+    - canvas.component.sdc.lunar_archive_initiative.badge
     - canvas.component.sdc.lunar_archive_initiative.footer
     - canvas.component.sdc.lunar_archive_initiative.heading
     - canvas.component.sdc.lunar_archive_initiative.text
@@ -92,7 +92,7 @@ component_tree:
   '0:footer_utility_last:0':
     parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
     slot: footer_utility_last
-    uuid: e7ef34b8-74bb-48a5-b921-ce74f5ee56db
-    component_id: block.system_menu_block.footer
-    component_version: 68bdb40e1ac48125
-    inputs: '{"label":"Footer","label_display":"0","level":1,"depth":null,"expand_all_items":false}'
+    uuid: 9074de72-ae17-4bd3-8a5f-5070da672b48
+    component_id: sdc.lunar_archive_initiative.badge
+    component_version: b180b228e47a27ec
+    inputs: '{"label":"THIS IS A FICTITIOUS PROJECT FOR PORTFOLIO PURPOSES.","style":"primary","icon_first":true}'
