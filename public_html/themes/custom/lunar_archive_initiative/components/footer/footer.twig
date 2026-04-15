@@ -24,14 +24,14 @@
     variants: {
       align: {
         left: '',
-        right: ['md:flex md:justify-end']
+        right: ['lg:flex lg:justify-end']
       }
     }
   )
 %}
 
 <section class="site-footer -mt-6 bg-surface-inverted text-primary-foreground">
-  <div class="container mx-auto px-4 pt-6 md:px-12 {{ footer_variants.apply({}, additional_classes) }}">
+  <div class="container mx-auto pt-6 {{ footer_variants.apply({}, additional_classes) }}">
     <div class="{{ footer_top_variants.apply({}) }}">
       {% if block('footer_first') is defined %}
         <div class="{{ footer_first_col_variants.apply({}) }}">

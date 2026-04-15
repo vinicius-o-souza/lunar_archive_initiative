@@ -28,7 +28,7 @@
 
 /* Scroll state — frosted depth */
 .navbar--scrolled {
-  @apply bg-[var(--surface-inverted)]/92 shadow-[var(--shadow-navbar-scrolled)] backdrop-blur-md;
+  @apply shadow-[var(--shadow-navbar-scrolled)] backdrop-blur-md;
 }
 
 /* External region styling */
@@ -40,7 +40,6 @@
 
 /* Branding component styling */
 .navbar--logo {
-  @apply md:border-r md:border-white/10 md:pr-10;
   .branding {
     @apply h-10 md:h-14;
     svg,
