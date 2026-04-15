@@ -1,0 +1,28 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Tag List
+group: Base
+status: stable
+props:
+  type: object
+  properties:
+    tags:
+      type: array
+      title: Tags
+      description: List of tag labels to display as badges.
+      items:
+        type: string
+      examples:
+        - [Research, Archive, History]
+    style:
+      type: string
+      title: Badge style
+      enum:
+        - primary
+        - secondary
+        - accent
+      meta:enum:
+        primary: Primary
+        secondary: Secondary
+        accent: Accent
+      examples:
+        - secondary

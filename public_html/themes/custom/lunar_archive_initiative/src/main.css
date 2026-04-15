@@ -371,7 +371,7 @@
 
   /* Set a fixed width on the main content container. */
   .region-content {
-    @apply container pb-8;
+    @apply container;
   }
 
   /* Add a utility class for full-width elements. */

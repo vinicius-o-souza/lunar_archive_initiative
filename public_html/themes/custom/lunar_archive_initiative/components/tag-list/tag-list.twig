@@ -1,0 +1,18 @@
+{% if tags is not empty %}
+  <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Tags">
+    {% for tag in tags %}
+      <li>
+        {{
+          include(
+            '@lunar_archive_initiative/components/badge/badge.twig',
+            {
+              label: tag,
+              style: style|default('secondary')
+            },
+            with_context: false
+          )
+        }}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

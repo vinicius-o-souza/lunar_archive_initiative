@@ -22,5 +22,6 @@ items:
   - sdc.lunar_archive_initiative.heading
   - sdc.lunar_archive_initiative.icon
   - sdc.lunar_archive_initiative.image
+  - sdc.lunar_archive_initiative.tag-list
   - sdc.lunar_archive_initiative.text
   - sdc.lunar_archive_initiative.video

@@ -1,0 +1,46 @@
+uuid: a4ff6ef2-5605-4f9a-88e3-d897b1b2fd97
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+  theme:
+    - lunar_archive_initiative
+active_version: c6d91616de47fb54
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        tags:
+          required: false
+          field_type: string
+          cardinality: -1
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: Research
+            -
+              value: Archive
+            -
+              value: History
+          expression: ℹ︎string␟value
+        style:
+          required: false
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: secondary
+          expression: ℹ︎list_string␟value
+    fallback_metadata:
+      slot_definitions: {  }
+label: 'Tag List'
+id: sdc.lunar_archive_initiative.tag-list
+provider: lunar_archive_initiative
+source: sdc
+source_local_id: 'lunar_archive_initiative:tag-list'

@@ -1,8 +1,10 @@
 # lunar_archive_initiative Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-04-14
+Auto-generated from all feature plans. Last updated: 2026-04-15
 
 ## Active Technologies
+- PHP 8.x (Drupal CMS 2.0) / Twig 3 + Canvas Experience Builder, `lunar_archive_initiative` theme SDCs, Playwright (005-canvas-utility-pages)
+- Drupal YAML config (`config/sync/`), Drupal database (node content — not exportable as config) (005-canvas-utility-pages)
 
 PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4 (compiled in `lunar_archive_initiative` theme), CVA (class-variance-authority via `html_cva` Twig function), Drupal Webform module, Phosphor Icons, Playwright (E2E tests), DDEV (local environment).
 
@@ -112,5 +114,6 @@ Before starting any new feature:
 <!-- MANUAL ADDITIONS END -->
 
 ## Recent Changes
+- 005-canvas-utility-pages: Added PHP 8.x (Drupal CMS 2.0) / Twig 3 + Canvas Experience Builder, `lunar_archive_initiative` theme SDCs, Playwright
 - 003-website-footer: Two-column footer (branding/social/secondary-nav left, newsletter right), active-state left-border on nav links, newsletter webform with primary button styling, Canvas slot restructure
 - 004-design-system: Full design token system, Cormorant Garamond + Inter fonts (locally hosted), scroll entrance animations, zero hardcoded hex outside `src/theme.css`

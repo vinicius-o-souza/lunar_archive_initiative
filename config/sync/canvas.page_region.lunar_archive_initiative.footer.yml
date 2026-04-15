@@ -24,7 +24,7 @@ component_tree:
   0:
     uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533
     component_id: sdc.lunar_archive_initiative.footer
-    component_version: 6790be7ce9e21cb1
+    component_version: 4e44bd1fb2d3aa27
     inputs: '{"align":true}'
   '0:footer_first:0':
     parent_uuid: e4333420-f8ad-4fa0-ae4a-74a4729e6533

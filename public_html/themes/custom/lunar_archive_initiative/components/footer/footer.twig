@@ -30,8 +30,8 @@
   )
 %}
 
-<section class="site-footer -mt-6 bg-surface-inverted text-primary-foreground">
-  <div class="container mx-auto pt-6 {{ footer_variants.apply({}, additional_classes) }}">
+<section class="site-footer bg-surface-inverted text-primary-foreground">
+  <div class="container mx-auto {{ footer_variants.apply({}, additional_classes) }}">
     <div class="{{ footer_top_variants.apply({}) }}">
       {% if block('footer_first') is defined %}
         <div class="{{ footer_first_col_variants.apply({}) }}">
