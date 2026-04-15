@@ -8,7 +8,7 @@ Auto-generated from all feature plans. Last updated: 2026-04-15
 
 PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4 (compiled in `lunar_archive_initiative` theme), CVA (class-variance-authority via `html_cva` Twig function), Drupal Webform module, Phosphor Icons, Playwright (E2E tests), DDEV (local environment).
 
-**Theme**: `lunar_archive_initiative` is the **only** active theme. Haven is an upstream Composer dependency that provides the base SDC component scaffold — it is NOT used directly. Every component, template, and style the site renders comes from `lunar_archive_initiative`. Never reference or configure Haven theme settings; all design decisions live in this theme's own files.
+**Theme**: `lunar_archive_initiative` is the **only** active theme. Gin is the admin theme. Haven has been fully removed — it is no longer a Composer dependency and has no components, templates, or config remaining in the project. Every component, template, and style the site renders comes from `lunar_archive_initiative`. Never reference Haven or configure Haven theme settings; all design decisions live in this theme's own files.
 
 ## Project Structure
 

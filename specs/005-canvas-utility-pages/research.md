@@ -24,11 +24,11 @@
 
 ---
 
-## Finding 3 — Component IDs: use `sdc.lunar_archive_initiative.*` not `sdc.haven_theme.*`
+## Finding 3 — Component IDs: always use `sdc.lunar_archive_initiative.*`
 
-**Decision**: The Canvas template component tree MUST reference `sdc.lunar_archive_initiative.*` component IDs wherever available, following Principle II of the constitution.
+**Decision**: The Canvas template component tree MUST reference `sdc.lunar_archive_initiative.*` component IDs exclusively.
 
-**Rationale**: Both `canvas.component.sdc.haven_theme.*` and `canvas.component.sdc.lunar_archive_initiative.*` configs exist in `config/sync`. The existing blog and project templates use `haven_theme` IDs (created before the theme was locked down). The constitution is unambiguous: all rendered components must come from `lunar_archive_initiative`.
+**Rationale**: Haven has been fully removed from Composer and the project. Only `sdc.lunar_archive_initiative.*` component configs exist in `config/sync`. All components, templates, and styles come from `lunar_archive_initiative`.
 
 **Key version hashes** (from `config/sync`):
 | Component ID | active_version |
@@ -41,8 +41,6 @@
 | `sdc.lunar_archive_initiative.image` | `d77451010df91d0e` |
 | `sdc.lunar_archive_initiative.text` | `75c8d6e04ca4b729` |
 | `sdc.lunar_archive_initiative.button` | `0e9e84d691ccddc4` |
-
-**Alternatives considered**: Using `haven_theme` IDs (consistent with existing templates). Rejected — constitution violation. The plan will note this as a known inconsistency with older templates that should not be propagated.
 
 ---
 

@@ -27,7 +27,7 @@
 
 **⚠️ CRITICAL**: The Canvas template is the shared foundation. US1, US2, and US3 all render through `canvas.content_template.node.page.full.yml`.
 
-- [x] T002 Populate `config/sync/canvas.content_template.node.page.full.yml` — write the full `component_tree` and `dependencies` block per `specs/005-canvas-utility-pages/data-model.md` (section → breadcrumbs in header_slot, grid → group → heading from `node:page.title`, image from `field_featured_image`, text from `field_content.processed`, badge from `field_tags`). Use `sdc.lunar_archive_initiative.*` component IDs throughout; do NOT use `haven_theme` IDs. Version hashes are documented in `data-model.md`.
+- [x] T002 Populate `config/sync/canvas.content_template.node.page.full.yml` — write the full `component_tree` and `dependencies` block per `specs/005-canvas-utility-pages/data-model.md` (section → breadcrumbs in header_slot, grid → group → heading from `node:page.title`, image from `field_featured_image`, text from `field_content.processed`, badge from `field_tags`). Use `sdc.lunar_archive_initiative.*` component IDs throughout. Version hashes are documented in `data-model.md`.
 
 - [x] T003 [P] Implement multi-value tag rendering: created `tag-list` SDC component (`components/tag-list/`) that accepts a `tags: array` prop (`cardinality: -1`) and renders one `badge` include per term. Canvas passes all `field_tags` term names as an array via the `cardinality: -1` declaration. Component added to the Canvas template at `group_slot:3`.
 
@@ -70,7 +70,7 @@
 
 - [x] T010 [P] Export all configuration to `config/sync/`: `ddev drush config:export --yes` — captures the populated `canvas.content_template.node.page.full.yml`.
 
-- [x] T011 Review all changed files against constitution checklist before committing: no bare hex outside `src/theme.css` (SC-001), `sdc.lunar_archive_initiative.*` IDs used throughout, no `haven_theme` IDs in the new template, WCAG 2.1 AA met on all new pages.
+- [x] T011 Review all changed files against constitution checklist before committing: no bare hex outside `src/theme.css` (SC-001), `sdc.lunar_archive_initiative.*` IDs used throughout, WCAG 2.1 AA met on all new pages.
 
 - [x] T012 Commit changes using the correct convention from plan.md:
   - `feat(canvas): populate utility page Canvas template (node.page.full)`
