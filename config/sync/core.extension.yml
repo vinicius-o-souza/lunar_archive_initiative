@@ -113,7 +113,6 @@ module:
   pathauto: 1
   views: 10
 theme:
-  stark: 0
   claro: 0
   canvas_stark: 0
   easy_email_theme: 0
