@@ -248,29 +248,28 @@ Display modes:
 - **Teaser** → `card` component (image, title, category, price)
 - **Full** → Canvas layout (gallery, description, specs, related products)
 
-#### Blog Post — `article` (standard Drupal, extended)
+#### Blog Post — `blog`
 | Field | Machine name | Type | Notes |
 |---|---|---|---|
 | Title | title | Standard | |
-| Category | field_category | Taxonomy ref | Mission Updates / Field Notes / Artifacts / Science (Probably) |
-| Cover image | field_cover_image | Media, single | |
-| Excerpt | field_excerpt | Text (plain, max 300 chars) | |
-| Author name | field_author_name | Text (plain) | Fictional |
-| Author title | field_author_title | Text (plain) | Fictional |
-| Body | body | Rich text | Canvas on full view |
-| Related posts | field_related_posts | Entity ref, multiple, self | View: lai_related_posts |
-| Created | created | Standard | Sort field |
+| Description | field_description | Text (plain, max 300 chars) | Summary / teaser text |
+| Featured Image | field_featured_image | Media, single | Hero / cover image |
+| Content | field_content | Rich text | Body content |
+| Tags | field_tags | Taxonomy ref, multiple | Category tags (taxonomy:tags) |
+| SEO Title | field_seo_title | Text | SEO meta title override |
+| SEO Description | field_seo_description | Text | SEO meta description override |
+| SEO Image | field_seo_image | Media, single | SEO / OG image |
 
 Display modes:
-- **Teaser** → `card` (image, category, title, date, excerpt)
-- **Full** → Canvas layout (cover hero, meta, body, related posts)
+- **Card** → `card` SDC (image, title, description, tags)
+- **Full Content** → Canvas layout (hero with featured image + tags + title, content section with description + body, static CTA)
 
 ### 4.2 Taxonomy Vocabularies
 
 | Vocabulary | Terms |
 |---|---|
 | Product Category | Physical Goods, Archive Plans |
-| Blog Category | Mission Updates, Field Notes, Artifacts, Science (Probably) |
+| Tags | Blog post category tags (e.g., Mission Updates, Field Notes, Artifacts, Science) |
 
 > **Note:** The `Department` taxonomy vocabulary is no longer required. Leadership profiles,
 > archive plans, and open roles are not Drupal content types — their data is hardcoded
@@ -282,13 +281,10 @@ Display modes:
 |---|---|---|---|
 | `lai_shop` | All products, exposed filter: product category, 3-col | card teaser + card-pricing | /shop |
 | `lai_shop_preview` | Physical Goods only, max 3 | card teaser, 3-col | Home Section 7 |
-| `lai_blog` | All articles, exposed filter: category, date desc | card teaser, 3-col | /blog |
+| `lai_blog` | All blog posts, exposed filter: tags, date desc | card display, 3-col | /blog |
 | `lai_related_products` | Related products, contextual filter by field_related_products | card teaser, 3-col | Product detail Section 5 |
-| `lai_related_posts` | Related posts, contextual filter by field_related_posts | card teaser, 3-col | Blog post Section 4 |
 
-> **Note:** `lai_leadership` and `lai_careers` views are not required. Leadership profiles
-> and open roles are assembled directly in Canvas using hardcoded `★ card-team` and
-> `★ card-role` SDC instances — no View embed needed.
+> **Note:** `lai_related_posts` view is not required — blog posts do not have a `field_related_posts` field. `lai_leadership` and `lai_careers` views are also not required. Leadership profiles and open roles are assembled directly in Canvas using hardcoded `★ card-team` and `★ card-role` SDC instances — no View embed needed.
 
 ---
 
@@ -615,29 +611,26 @@ S1  cta                 background:primary, text_align:left, level:1
       "Dispatches from Earth" / "Field notes, mission updates, and things we made up."
 
 S2  section             background:primary, 1col
-      View embed: lai_blog (exposed filter: category tabs, 3-col, date desc)
-      card: heading_text:[title], date:[created], category:[field_category],
-            media:[field_cover_image], url:[node path], icon:"arrow-right"
+      View embed: lai_blog (exposed filter: tags, 3-col, date desc)
+      card display mode: heading_text:[title], description:[field_description], tags:[field_tags],
+                        media:[field_featured_image], url:[node path]
 ```
 
-### Blog Post (`/blog/[slug]`) — Full display mode on `article`
+### Blog Post (`/blog/[slug]`) — Full Content display mode on `blog`
 ```
 S1  hero-billboard      height:large, flex_position:bottom-left, overlay:60%
-      media: field_cover_image
-      [badge category] + [H1 5xl inverted]
+      media: field_featured_image
+      tag-list (field_tags, style:secondary) + [H1 5xl inverted]
+      breadcrumbs in header_slot
 
 S2  section             background:white, 1col, width:70%
-      header_slot: group horizontal (date · badge · author info)
-      main_slot: body rich text
-                 Pull quotes → blockquote component + .lai-left-rule
+      main_slot: group vertical (gap:md)
+                 text (field_description, size:large, color:muted)
+                 text (field_content, size:normal, color:default)
 
 S3  cta                 background:secondary, text_align:center
       "Interested in preserving your own data?"
       button "View Archive Plans ->" primary href:/shop#plans
-
-S4  section             background:primary, 1col, section_header
-      "More Dispatches"
-      View embed: lai_related_posts (3 items, card teaser, 3-col)
 ```
 
 ### About (`/about`)

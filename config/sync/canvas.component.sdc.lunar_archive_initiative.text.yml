@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - filter.format.canvas_full_html
     - filter.format.canvas_html_block
   module:
     - options

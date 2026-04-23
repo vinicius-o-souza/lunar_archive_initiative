@@ -1,10 +1,12 @@
 # lunar_archive_initiative Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-04-15
+Auto-generated from all feature plans. Last updated: 2026-04-22
 
 ## Active Technologies
 - PHP 8.x (Drupal CMS 2.0) / Twig 3 + Canvas Experience Builder, `lunar_archive_initiative` theme SDCs, Playwright (005-canvas-utility-pages)
 - Drupal YAML config (`config/sync/`), Drupal database (node content — not exportable as config) (005-canvas-utility-pages)
+- PHP 8.x (Drupal CMS 2.0), Twig 3 + Canvas Experience Builder, SDC (Single Directory Components), TailwindCSS v4 (006-blog-canvas-templates)
+- Drupal config YAML (`config/sync/`); SDC component files in `components/` (006-blog-canvas-templates)
 
 PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4 (compiled in `lunar_archive_initiative` theme), CVA (class-variance-authority via `html_cva` Twig function), Drupal Webform module, Phosphor Icons, Playwright (E2E tests), DDEV (local environment).
 
@@ -91,6 +93,16 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 ### Canvas `@apply` / `@layer`
 - Component CSS files must start with `@layer components;` to integrate with the Tailwind build.
 
+### Canvas Template SDC Extensions
+- Existing SDCs can be extended with optional props (e.g., card `description` and `tags`) to support new use cases without creating new components.
+- Optional props should default to `null`/empty and render conditionally (`{% if prop %}`); they do not affect existing instances.
+- Multi-value fields (e.g., `field_tags`) are rendered via existing utility components like `tag-list` inside the extended SDC, keeping the component self-contained.
+
+### Blog Canvas Templates
+- **Full Content**: Three-section layout using `hero-billboard` (featured image + tags + title), content section (description + body), and static CTA.
+- **Card**: Uses extended `card` SDC with `description` and `tags` props; tags rendered via internal `tag-list` include.
+- Featured image field (`field_featured_image`) requires null guard at the `card` level to prevent broken layout.
+
 ## Features Completed
 
 | # | Feature | Branch | Spec | Tests |
@@ -99,6 +111,8 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 | 002 | Website Header (dark bar, sticky, CTA, scroll state, mobile menu) | `002-website-header` | `specs/002-website-header/` | `tests/header.spec.ts` |
 | 003 | Website Footer (two-column layout, secondary nav, newsletter webform) | `003-website-footer` | `specs/003-website-footer/` | `tests/footer.spec.ts` |
 | 004 | Design System (tokens, typography, animations, hex refactor) | `004-design-system` | `specs/004-design-system/` | `tests/design-system.spec.ts` |
+| 005 | Canvas Utility Pages (content pages via Canvas XB with SDC slots) | `005-canvas-utility-pages` | `specs/005-canvas-utility-pages/` | `tests/utility-pages.spec.ts` |
+| 006 | Blog Canvas Templates (full post & card display modes via Canvas XB) | `006-blog-canvas-templates` | `specs/006-blog-canvas-templates/` | `tests/blog.spec.ts`, `tests/blog.admin.spec.ts` |
 
 ## Next Feature Checklist
 
@@ -114,6 +128,6 @@ Before starting any new feature:
 <!-- MANUAL ADDITIONS END -->
 
 ## Recent Changes
+- 006-blog-canvas-templates: Added PHP 8.x (Drupal CMS 2.0), Twig 3 + Canvas Experience Builder, SDC (Single Directory Components), TailwindCSS v4
 - 005-canvas-utility-pages: Added PHP 8.x (Drupal CMS 2.0) / Twig 3 + Canvas Experience Builder, `lunar_archive_initiative` theme SDCs, Playwright
 - 003-website-footer: Two-column footer (branding/social/secondary-nav left, newsletter right), active-state left-border on nav links, newsletter webform with primary button styling, Canvas slot restructure
-- 004-design-system: Full design token system, Cormorant Garamond + Inter fonts (locally hosted), scroll entrance animations, zero hardcoded hex outside `src/theme.css`

@@ -36,16 +36,16 @@ props:
           width: 800
           height: 600
           alt: "Blue to green gradient placeholder image"
-    category:
+    description:
       type: string
-      title: Category
-      default: "Category"
+      title: Description
       examples:
-        - "Category"
-    icon:
-      type: string
-      title: Icon name
-      description: 'The ID of an icon from the <a href="https://phosphoricons.com/" target="_blank">Phosphor Icons</a> library.'
-      default: "globe"
+        - "A brief summary of the card content."
+    tags:
+      type: array
+      title: Tags
+      items:
+        type: string
       examples:
-        - "globe"
+        - - Research
+          - Archive

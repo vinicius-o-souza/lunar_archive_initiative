@@ -48,6 +48,7 @@ module:
   image: 0
   jquery_ui: 0
   jquery_ui_resizable: 0
+  key: 0
   klaro: 0
   layout_builder: 0
   layout_discovery: 0

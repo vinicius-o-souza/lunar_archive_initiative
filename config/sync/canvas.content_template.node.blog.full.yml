@@ -3,12 +3,119 @@ langcode: en
 status: true
 dependencies:
   config:
+    - canvas.component.block.system_breadcrumb_block
+    - canvas.component.block.views_block.blog-related
+    - canvas.component.sdc.lunar_archive_initiative.button
+    - canvas.component.sdc.lunar_archive_initiative.cta
+    - canvas.component.sdc.lunar_archive_initiative.group
+    - canvas.component.sdc.lunar_archive_initiative.heading
+    - canvas.component.sdc.lunar_archive_initiative.hero-billboard
+    - canvas.component.sdc.lunar_archive_initiative.section
+    - canvas.component.sdc.lunar_archive_initiative.tag-list
+    - canvas.component.sdc.lunar_archive_initiative.text
     - core.entity_view_mode.node.full
-_core:
-  default_config_hash: BYdqJyYPV95gewnZXcoKiBhIM9_UwvaGhHM9_gaE0mI
+    - field.field.media.image.field_media_image
+    - field.field.node.blog.field_content
+    - field.field.node.blog.field_featured_image
+    - field.field.node.blog.field_tags
+    - filter.format.content_format
+    - image.style.canvas_parametrized_width
+    - media.type.image
+    - node.type.blog
+    - taxonomy.vocabulary.tags
+  module:
+    - file
+    - link
+    - media
+    - node
+    - options
+    - taxonomy
 id: node.blog.full
 content_entity_type_id: node
 content_entity_type_bundle: blog
 content_entity_type_view_mode: full
-component_tree: {  }
+component_tree:
+  0:
+    uuid: 518db495-d42f-4c2c-bbd7-a2ed2915346f
+    component_id: sdc.lunar_archive_initiative.hero-billboard
+    component_version: 1d223068bd6931f9
+    inputs: '{"height":"large","flex_position":"bottom-left","overlay_opacity":"60%","object_position":"center","overlap_navbar":true,"media":{"sourceType":"entity-field","expression":"\u2139\ufe0e\u241centity:node:blog\u241dfield_featured_image\u241e\u241fentity\u241c\u241centity:media:image\u241dfield_media_image\u241e\u241f{src\u21a0src_with_alternate_widths,alt\u21a0alt,width\u21a0width,height\u21a0height}"}}'
+  '0:hero_slot:0':
+    parent_uuid: 518db495-d42f-4c2c-bbd7-a2ed2915346f
+    slot: hero_slot
+    uuid: 3e78849f-1ec3-4dc9-b78a-ad2359229c37
+    component_id: sdc.lunar_archive_initiative.group
+    component_version: 7a3163ee5e2a1c66
+    inputs: '{"flex_direction":"column","flex_gap":"sm","items_align":"start","flex_align":"start","stretch":false}'
+  '0:hero_slot:0:group_slot:0':
+    parent_uuid: 3e78849f-1ec3-4dc9-b78a-ad2359229c37
+    slot: group_slot
+    uuid: 2c6d2fae-1a39-4e0e-9207-5ea913a1a62d
+    component_id: sdc.lunar_archive_initiative.tag-list
+    component_version: c6d91616de47fb54
+    inputs: '{"tags":{"sourceType":"entity-field","expression":"\u2139\ufe0e\u241centity:node:blog\u241dfield_tags\u241e\u241fentity\u241c\u241centity:taxonomy_term\u241dname\u241e\u241fvalue"},"style":"secondary"}'
+  '0:hero_slot:0:group_slot:1':
+    parent_uuid: 3e78849f-1ec3-4dc9-b78a-ad2359229c37
+    slot: group_slot
+    uuid: e9a48a04-16ce-48e3-9901-fb2f0163e638
+    component_id: sdc.lunar_archive_initiative.heading
+    component_version: 3ad446225da16aea
+    inputs: '{"heading_text":{"sourceType":"entity-field","expression":"\u2139\ufe0e\u241centity:node:blog\u241dtitle\u241e\u241fvalue"},"level":1,"text_size":"default","text_color":"inverted","align":"left"}'
+  1:
+    uuid: 911c57d2-895e-49d9-b809-51adb2aa7dfe
+    component_id: sdc.lunar_archive_initiative.section
+    component_version: 0d56a17e9ebd59ca
+    inputs: '{"width":"70%","columns":"1 column","mobile_columns":"1","margin_block_start":"48","margin_block_end":"48","padding_block_start":"0","padding_block_end":"0","reverse_mobile":false,"restrict_width":true,"section_header":true,"section_footer":false,"no_animate":false}'
+  '1:header_slot:0':
+    parent_uuid: 911c57d2-895e-49d9-b809-51adb2aa7dfe
+    slot: header_slot
+    uuid: c7e5de84-4e4d-46de-87f8-ed4984971b6e
+    component_id: block.system_breadcrumb_block
+    component_version: ad6359c331fc7c45
+    inputs: '{"label":"Breadcrumbs","label_display":"0"}'
+  '1:main_slot:0':
+    parent_uuid: 911c57d2-895e-49d9-b809-51adb2aa7dfe
+    slot: main_slot
+    uuid: dc94dd21-0000-4d58-8a9c-45a15e5bab33
+    component_id: sdc.lunar_archive_initiative.group
+    component_version: 7a3163ee5e2a1c66
+    inputs: '{"flex_direction":"column","flex_gap":"md","items_align":"start","flex_align":"start","stretch":false}'
+  '1:main_slot:0:group_slot:0':
+    parent_uuid: dc94dd21-0000-4d58-8a9c-45a15e5bab33
+    slot: group_slot
+    uuid: 2df68185-e8f0-462e-87a3-b5dbf6a0e80d
+    component_id: sdc.lunar_archive_initiative.text
+    component_version: 75c8d6e04ca4b729
+    inputs: '{"text":{"sourceType":"entity-field","expression":"\u2139\ufe0e\u241centity:node:blog\u241dfield_content\u241e\u241fprocessed"},"text_size":"normal","text_color":"default","columns":"1 column"}'
+  2:
+    uuid: ec71591c-d9b7-4594-95f8-d0f89abd0736
+    component_id: sdc.lunar_archive_initiative.section
+    component_version: 0d56a17e9ebd59ca
+    inputs: '{"width":"100%","columns":"1 column","mobile_columns":"1","margin_block_start":"48","margin_block_end":"0","padding_block_start":"64","padding_block_end":"64","reverse_mobile":false,"restrict_width":false,"section_header":true,"section_footer":false,"no_animate":false,"views_columns":"3 columns","background_color":"primary"}'
+  '2:header_slot:0':
+    parent_uuid: ec71591c-d9b7-4594-95f8-d0f89abd0736
+    slot: header_slot
+    uuid: e1885ccd-c323-4c91-ba6e-1f81b61bf1ae
+    component_id: sdc.lunar_archive_initiative.heading
+    component_version: 3ad446225da16aea
+    inputs: '{"heading_text":"Related posts","level":2,"text_size":"default","text_color":"inverted","align":"center"}'
+  '2:main_slot:0':
+    parent_uuid: ec71591c-d9b7-4594-95f8-d0f89abd0736
+    slot: main_slot
+    uuid: ef82e2bd-39f6-4ee4-85d6-0249358a8a16
+    component_id: block.views_block.blog-related
+    component_version: d30c747ee7b1d2d7
+    inputs: '{"label":"Blog: Related blog posts","label_display":"0","views_label":"","items_per_page":null}'
+  3:
+    uuid: 65804934-161c-4757-b39f-c44116da9f69
+    component_id: sdc.lunar_archive_initiative.cta
+    component_version: 3e24fb49e950d1db
+    inputs: '{"heading_text":"Interested in preserving your own data?","level":2,"text_align":"center","background_color":"secondary"}'
+  '3:actions:0':
+    parent_uuid: 65804934-161c-4757-b39f-c44116da9f69
+    slot: actions
+    uuid: 651557d8-dd4e-4f47-8d79-c6a4ab2c3085
+    component_id: sdc.lunar_archive_initiative.button
+    component_version: 0e9e84d691ccddc4
+    inputs: '{"variant":"primary","label":"View Archive Plans \u2192","href":{"uri":"internal:\/shop#plans","options":[]},"size":"medium","outlined":false,"icon_first":false,"mobile_width":false,"disabled":false}'
 exposed_slots: {  }
