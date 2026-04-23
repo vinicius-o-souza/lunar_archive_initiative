@@ -1,0 +1,9 @@
+uuid: 34a1d26b-81ef-4427-b272-d3cdb2b5a620
+langcode: en
+status: true
+dependencies: {  }
+name: Commerce
+configEntityTypeId: component
+weight: 0
+items:
+  - block.commerce_checkout_progress

@@ -1,0 +1,22 @@
+uuid: 885e7e51-cf2c-4d6a-a336-09eeabc2be63
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_checkout
+active_version: 438f88b7c93da403
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: commerce_checkout_progress
+        label: 'Checkout progress'
+        label_display: '0'
+        provider: commerce_checkout
+    fallback_metadata:
+      slot_definitions: null
+label: 'Checkout progress'
+id: block.commerce_checkout_progress
+provider: commerce_checkout
+source: block
+source_local_id: commerce_checkout_progress

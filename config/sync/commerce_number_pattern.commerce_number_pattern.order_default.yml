@@ -1,0 +1,18 @@
+uuid: d80bc9a3-47a4-4fa1-a0cc-dbd4091a04bf
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - commerce_order
+_core:
+  default_config_hash: zyTJjisGAiNCmSVzU73UWGY2joBWA3QXvlcjDDIuWcs
+id: order_default
+label: Default
+targetEntityType: commerce_order
+plugin: infinite
+configuration:
+  pattern: 'LAI-[pattern:number]'
+  initial_number: 1
+  padding: 0
+  per_store_sequence: true
