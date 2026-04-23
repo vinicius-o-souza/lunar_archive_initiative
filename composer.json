@@ -131,7 +131,8 @@
                 "web-root": "web/"
             },
             "file-mapping": {
-                "[web-root]/example.gitignore": false
+                "[web-root]/example.gitignore": false,
+                "[web-root]/sites/default/default.settings.php": false
             },
             "allowed-packages": [
                 "drupal/drupal_cms_seo_tools"
