@@ -2,10 +2,10 @@ parameters:
   level: 9
 
   paths:
-    - public_html/modules/custom
+    - web/modules/custom
 
   excludePaths:
-    - public_html/modules/custom/*/tests/fixtures/*
+    - web/modules/custom/*/tests/fixtures/*
 
   drupal:
-    drupal_root: public_html
+    drupal_root: web

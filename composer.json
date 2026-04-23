@@ -127,7 +127,7 @@
     "extra": {
         "drupal-scaffold": {
             "locations": {
-                "web-root": "public_html/"
+                "web-root": "web/"
             },
             "file-mapping": {
                 "[web-root]/example.gitignore": false
@@ -137,16 +137,16 @@
             ]
         },
         "installer-paths": {
-            "public_html/core": ["type:drupal-core"],
-            "public_html/libraries/{$name}": ["type:drupal-library"],
-            "public_html/modules/contrib/{$name}": ["type:drupal-module"],
-            "public_html/profiles/contrib/{$name}": ["type:drupal-profile"],
-            "public_html/themes/contrib/{$name}": ["type:drupal-theme"],
+            "web/core": ["type:drupal-core"],
+            "web/libraries/{$name}": ["type:drupal-library"],
+            "web/modules/contrib/{$name}": ["type:drupal-module"],
+            "web/profiles/contrib/{$name}": ["type:drupal-profile"],
+            "web/themes/contrib/{$name}": ["type:drupal-theme"],
             "./drush/Commands/contrib/{$name}": ["type:drupal-drush"],
-            "public_html/modules/custom/{$name}": ["type:drupal-custom-module"],
-            "public_html/profiles/custom/{$name}": ["type:drupal-custom-profile"],
+            "web/modules/custom/{$name}": ["type:drupal-custom-module"],
+            "web/profiles/custom/{$name}": ["type:drupal-custom-profile"],
             "./recipes/{$name}": ["type:drupal-recipe"],
-            "public_html/themes/custom/{$name}": ["type:drupal-custom-theme"]
+            "web/themes/custom/{$name}": ["type:drupal-custom-theme"]
         },
         "drupal-core-vendor-hardening": {
             "composer/composer": false

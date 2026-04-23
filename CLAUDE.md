@@ -1,12 +1,14 @@
 # lunar_archive_initiative Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-04-22
+Auto-generated from all feature plans. Last updated: 2026-04-23
 
 ## Active Technologies
 - PHP 8.x (Drupal CMS 2.0) / Twig 3 + Canvas Experience Builder, `lunar_archive_initiative` theme SDCs, Playwright (005-canvas-utility-pages)
 - Drupal YAML config (`config/sync/`), Drupal database (node content — not exportable as config) (005-canvas-utility-pages)
 - PHP 8.x (Drupal CMS 2.0), Twig 3 + Canvas Experience Builder, SDC (Single Directory Components), TailwindCSS v4 (006-blog-canvas-templates)
 - Drupal config YAML (`config/sync/`); SDC component files in `components/` (006-blog-canvas-templates)
+- PHP 8.x, Drupal 11 (Drupal CMS 2.0) + Composer (PHP dependency mgmt), Git (version control), Pantheon hosting platform, Pantheon CLI (007-pantheon-drupal-setup)
+- MySQL database (Pantheon-provisioned), file storage (Pantheon private files) (007-pantheon-drupal-setup)
 
 PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Experience Builder, TailwindCSS v4 (compiled in `lunar_archive_initiative` theme), CVA (class-variance-authority via `html_cva` Twig function), Drupal Webform module, Phosphor Icons, Playwright (E2E tests), DDEV (local environment).
 
@@ -15,7 +17,7 @@ PHP 8.x (Drupal 11), Twig 3, JavaScript (ES modules) + Drupal CMS 2.0, Canvas Ex
 ## Project Structure
 
 ```text
-public_html/
+web/
 ├── modules/custom/        # Custom Drupal modules
 ├── themes/custom/lunar_archive_initiative/
 │   ├── components/        # SDC components (navbar, footer, button, icon, …)
@@ -36,7 +38,7 @@ ddev drush cache:rebuild
 ddev drush config:export --yes
 ddev drush config:import --yes
 
-# Theme (run from public_html/themes/custom/lunar_archive_initiative/)
+# Theme (run from web/themes/custom/lunar_archive_initiative/)
 npm run format   # Prettier — always run before build
 npm run build    # Tailwind CSS compile → build/main.min.css
 
@@ -128,6 +130,6 @@ Before starting any new feature:
 <!-- MANUAL ADDITIONS END -->
 
 ## Recent Changes
+- 007-pantheon-drupal-setup: Added PHP 8.x, Drupal 11 (Drupal CMS 2.0) + Composer (PHP dependency mgmt), Git (version control), Pantheon hosting platform, Pantheon CLI
 - 006-blog-canvas-templates: Added PHP 8.x (Drupal CMS 2.0), Twig 3 + Canvas Experience Builder, SDC (Single Directory Components), TailwindCSS v4
 - 005-canvas-utility-pages: Added PHP 8.x (Drupal CMS 2.0) / Twig 3 + Canvas Experience Builder, `lunar_archive_initiative` theme SDCs, Playwright
-- 003-website-footer: Two-column footer (branding/social/secondary-nav left, newsletter right), active-state left-border on nav links, newsletter webform with primary button styling, Canvas slot restructure
