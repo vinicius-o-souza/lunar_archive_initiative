@@ -38,7 +38,7 @@
 /web/README.md
 /web/robots.txt
 /web/update.php
-/web/public_html.config
+/web/web.config
 
 # macOS
 .DS_Store

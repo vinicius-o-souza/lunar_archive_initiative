@@ -1,7 +1,7 @@
 # Contract: menu--secondary.html.twig
 
 **Type**: Twig menu template override
-**File**: `public_html/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig`
+**File**: `web/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig`
 **Drupal hook**: Applies automatically to the `secondary` menu (machine name: `secondary`)
 
 ## Input Variables

@@ -103,7 +103,7 @@ Component tree structure (single root card):
 
 ### `card` SDC — `description` prop addition
 
-**File**: `public_html/themes/custom/lunar_archive_initiative/components/card/card.component.yml`  
+**File**: `web/themes/custom/lunar_archive_initiative/components/card/card.component.yml`  
 **Change**: Add optional `description` (string) and `tags` (array) props
 
 ```yaml
@@ -121,7 +121,7 @@ tags:
     - [Research, Archive]
 ```
 
-**File**: `public_html/themes/custom/lunar_archive_initiative/components/card/card.twig`  
+**File**: `web/themes/custom/lunar_archive_initiative/components/card/card.twig`  
 **Changes**:
 - Render `description` between heading and image/date block: `{% if description %}<p class="text-sm text-muted-foreground line-clamp-3">{{ description }}</p>{% endif %}`
 - Render `tags` via `tag-list` include below the image/date block: `{% if tags is not empty %}{% include '@lunar_archive_initiative/components/tag-list/tag-list.twig' with { tags: tags, style: 'secondary' } only %}{% endif %}`

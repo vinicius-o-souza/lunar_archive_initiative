@@ -16,9 +16,9 @@
 
 **Purpose**: Update the existing `footer` SDC schema and wire up the new component CSS file before any Twig or canvas work begins.
 
-- [x] T001 Update slot titles in `public_html/themes/custom/lunar_archive_initiative/components/footer/footer.component.yml` — set `footer_first: "Branding, Form & Social"`, `footer_last: "Secondary Navigation"`, `footer_utility_first: "Utility Links"`, `footer_utility_last: "Disclaimer Badge"`
-- [x] T002 [P] Create `public_html/themes/custom/lunar_archive_initiative/components/footer/footer.tailwind.css` — start with `@layer components;`, add `.site-footer .social-menu--icon` transition + hover drop-shadow glow (matching navbar pattern), add `.footer-badge` pill styles using `color-mix()` with `var(--primary)` — no bare hex
-- [x] T003 Add `@import "../components/footer/footer.tailwind.css";` to `public_html/themes/custom/lunar_archive_initiative/src/main.css` after the existing anchor import
+- [x] T001 Update slot titles in `web/themes/custom/lunar_archive_initiative/components/footer/footer.component.yml` — set `footer_first: "Branding, Form & Social"`, `footer_last: "Secondary Navigation"`, `footer_utility_first: "Utility Links"`, `footer_utility_last: "Disclaimer Badge"`
+- [x] T002 [P] Create `web/themes/custom/lunar_archive_initiative/components/footer/footer.tailwind.css` — start with `@layer components;`, add `.site-footer .social-menu--icon` transition + hover drop-shadow glow (matching navbar pattern), add `.footer-badge` pill styles using `color-mix()` with `var(--primary)` — no bare hex
+- [x] T003 Add `@import "../components/footer/footer.tailwind.css";` to `web/themes/custom/lunar_archive_initiative/src/main.css` after the existing anchor import
 
 ---
 
@@ -28,10 +28,10 @@
 
 **⚠️ CRITICAL**: Canvas assembly (Phases 3–5) cannot produce correct output until this phase is complete.
 
-- [x] T004 Fix footer background token in `public_html/themes/custom/lunar_archive_initiative/components/footer/footer.twig` line 50: replace `bg-primary` with `bg-surface-inverted` (R-001 — matches header dark navy via `--surface-inverted` token)
-- [x] T005 Fix `footer_first_col_variants` in `public_html/themes/custom/lunar_archive_initiative/components/footer/footer.twig`: add webform pill input styles — `[&_form]:flex [&_form]:flex-row [&_form]:gap-[1px]`, `[&_input[type="email"]]:rounded-l-full`, `[&_input[type="email"]]:pl-4`, `[&_input[type="email"]]:border-none`, `[&_input[type="submit"]]:rounded-l-none [&_input[type="submit"]]:bg-accent [&_input[type="submit"]]:text-primary`, focus/hover states (R-002 — form styles belong on footer_first, not footer_last)
-- [x] T006 Fix `footer_last_col_variants` in `public_html/themes/custom/lunar_archive_initiative/components/footer/footer.twig`: replace entire base array with `['flex flex-col gap-2']` — remove all form styles and max-width constraints (R-002 — footer_last holds secondary nav, not a CTA/form)
-- [x] T007 Build CSS and clear cache: run `npm run format && npm run build` from `public_html/themes/custom/lunar_archive_initiative/`, then `ddev drush cache:rebuild` — verify compiled `build/main.min.css` includes `.footer-badge` and `.site-footer .social-menu--icon` rules
+- [x] T004 Fix footer background token in `web/themes/custom/lunar_archive_initiative/components/footer/footer.twig` line 50: replace `bg-primary` with `bg-surface-inverted` (R-001 — matches header dark navy via `--surface-inverted` token)
+- [x] T005 Fix `footer_first_col_variants` in `web/themes/custom/lunar_archive_initiative/components/footer/footer.twig`: add webform pill input styles — `[&_form]:flex [&_form]:flex-row [&_form]:gap-[1px]`, `[&_input[type="email"]]:rounded-l-full`, `[&_input[type="email"]]:pl-4`, `[&_input[type="email"]]:border-none`, `[&_input[type="submit"]]:rounded-l-none [&_input[type="submit"]]:bg-accent [&_input[type="submit"]]:text-primary`, focus/hover states (R-002 — form styles belong on footer_first, not footer_last)
+- [x] T006 Fix `footer_last_col_variants` in `web/themes/custom/lunar_archive_initiative/components/footer/footer.twig`: replace entire base array with `['flex flex-col gap-2']` — remove all form styles and max-width constraints (R-002 — footer_last holds secondary nav, not a CTA/form)
+- [x] T007 Build CSS and clear cache: run `npm run format && npm run build` from `web/themes/custom/lunar_archive_initiative/`, then `ddev drush cache:rebuild` — verify compiled `build/main.min.css` includes `.footer-badge` and `.site-footer .social-menu--icon` rules
 
 **Checkpoint**: Visit any page in the browser — footer should now have the dark navy background. Form styles are not yet visible (Canvas slots not assembled), but no layout regressions should exist.
 
@@ -58,7 +58,7 @@
 
 **Independent Test**: Scroll to footer — three column headings ("Mission", "Get Involved", "Legal") visible as non-linked `<span>` elements; child links navigate correctly; viewport 375px shows a single stacked column.
 
-- [x] T012 [US2] Fix `public_html/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig` line 22: change `grid-cols-2` to `grid-cols-1` — mobile layout must be a flat single-column stack per spec clarification (R-004)
+- [x] T012 [US2] Fix `web/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig` line 22: change `grid-cols-2` to `grid-cols-1` — mobile layout must be a flat single-column stack per spec clarification (R-004)
 - [x] T013 [US2] Assemble `footer_last` Canvas slot: add Menu block for Secondary navigation (`secondary` machine name) — no display mode override needed, the `menu--secondary.html.twig` template handles rendering
 - [x] T014 [US2] Export config: `ddev drush config:export --yes`
 

@@ -127,7 +127,7 @@ Task T003: "Investigate Canvas multi-value field_tags support (outcome: badge ex
 ## Notes
 
 - All Drupal commands via DDEV (`ddev drush …`) — never run `drush` directly
-- After any theme change: `npm run format && npm run build` from `public_html/themes/custom/lunar_archive_initiative/`
+- After any theme change: `npm run format && npm run build` from `web/themes/custom/lunar_archive_initiative/`
 - `field_featured_image` is optional — the template renders gracefully when unpopulated (null guard in `image.twig`)
 - `field_tags` is rendered by the `tag-list` SDC (`group_slot:3`) — Canvas passes all tag names as an array via `cardinality: -1`; silent when unpopulated
 - The `basic_editorial` workflow default state is Draft — always explicitly set Published when creating error page nodes

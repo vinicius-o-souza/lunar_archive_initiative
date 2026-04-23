@@ -66,8 +66,8 @@
 
 - [ ] T013 [US1] Test Git remote: Verify `pantheon` remote is configured with correct URL format in `tests/pantheon-deployment.spec.ts`
 - [ ] T014 [US1] Test code push success: Verify all commits are visible in Pantheon Git history after push
-- [ ] T015 [US1] Test theme files: Verify `public_html/themes/custom/lunar_archive_initiative/` exists on Pantheon with all components
-- [ ] T016 [US1] Test custom modules: Verify `public_html/modules/custom/` exists with all module files
+- [ ] T015 [US1] Test theme files: Verify `web/themes/custom/lunar_archive_initiative/` exists on Pantheon with all components
+- [ ] T016 [US1] Test custom modules: Verify `web/modules/custom/` exists with all module files
 - [ ] T017 [US1] Test config: Verify `config/sync/` directory exists with all YAML configuration files
 - [ ] T018 [US1] Test dependencies: Verify `composer.lock` is present on Pantheon
 

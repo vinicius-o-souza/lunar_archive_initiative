@@ -20,9 +20,9 @@
 ## Path Conventions
 
 ```
-public_html/themes/custom/lunar_archive_initiative/   → theme root
-public_html/themes/custom/lunar_archive_initiative/templates/navigation/  → menu templates
-public_html/config/sync/       → exported Drupal config YAML
+web/themes/custom/lunar_archive_initiative/   → theme root
+web/themes/custom/lunar_archive_initiative/templates/navigation/  → menu templates
+web/config/sync/       → exported Drupal config YAML
 tests/                         → Playwright test files
 tests/.auth/admin.json         → saved admin session (gitignored)
 ```
@@ -34,7 +34,7 @@ tests/.auth/admin.json         → saved admin session (gitignored)
 **Purpose**: Verify environment is ready and Playwright auth is configured before any implementation begins.
 
 - [X] T001 Confirm DDEV is running and branch `001-website-navigations` is active: run `ddev status` and `git branch --show-current`
-- [X] T002 Confirm theme build is working: run `npm run build` from `public_html/themes/custom/lunar_archive_initiative/` and verify no errors
+- [X] T002 Confirm theme build is working: run `npm run build` from `web/themes/custom/lunar_archive_initiative/` and verify no errors
 - [X] T003 [P] Configure Playwright admin credentials: set env vars `DRUPAL_ADMIN_USER` and `DRUPAL_ADMIN_PASS` to match local DDEV admin credentials, then run `npx playwright test --project=setup` — verify `tests/.auth/admin.json` is created
 
 **Checkpoint**: Environment confirmed and Playwright auth ready — implementation can begin.
@@ -75,7 +75,7 @@ tests/.auth/admin.json         → saved admin session (gitignored)
 ### Implementation
 
 - [X] T006 [US1] Place the `system_menu_block:main` block in the navbar SDC `navigation` slot via Canvas Experience Builder: navigate to the global header layout → add menu block for Main navigation (`main`) → assign to the `navigation` slot
-- [X] T007 [US1] Review `public_html/themes/custom/lunar_archive_initiative/templates/navigation/menu--main.html.twig` — confirm flat `<nav>` with `in_active_trail` active state class (`bg-muted/50`) and no sub-menu logic. No edits expected.
+- [X] T007 [US1] Review `web/themes/custom/lunar_archive_initiative/templates/navigation/menu--main.html.twig` — confirm flat `<nav>` with `in_active_trail` active state class (`bg-muted/50`) and no sub-menu logic. No edits expected.
 
 ### Playwright Tests for US1
 
@@ -115,9 +115,9 @@ tests/.auth/admin.json         → saved admin session (gitignored)
 
 ### Implementation
 
-- [X] T015 [P] [US3] Create `public_html/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig` — two-level grid layout: top-level items render as `<span>` column headings (`<nolink>` route); child items render as `<a>` links with `focus-visible:outline-2` and `min-h-[44px]`; skip rendering any parent item whose `item.below` is empty. See `specs/001-website-navigations/contracts/menu--secondary.md` for full output contract.
+- [X] T015 [P] [US3] Create `web/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig` — two-level grid layout: top-level items render as `<span>` column headings (`<nolink>` route); child items render as `<a>` links with `focus-visible:outline-2` and `min-h-[44px]`; skip rendering any parent item whose `item.below` is empty. See `specs/001-website-navigations/contracts/menu--secondary.md` for full output contract.
 - [X] T016 [P] [US3] Create Secondary Navigation menu items in Drupal admin (`/admin/structure/menu/manage/secondary`): add three top-level `<nolink>` parent items — Explore (weight 0), Organization (weight 1), Legal (weight 2). Under each, add child links per `specs/001-website-navigations/data-model.md` Secondary Navigation Hierarchy section.
-- [X] T017 [US3] Run `npm run format && npm run build` from `public_html/themes/custom/lunar_archive_initiative/` after creating the template (depends on T015)
+- [X] T017 [US3] Run `npm run format && npm run build` from `web/themes/custom/lunar_archive_initiative/` after creating the template (depends on T015)
 - [X] T018 [US3] Place the `system_menu_block:secondary` block in the footer SDC `footer_last` slot via Canvas Experience Builder (depends on T016, T017)
 
 ### Playwright Tests for US3
@@ -136,7 +136,7 @@ tests/.auth/admin.json         → saved admin session (gitignored)
 
 ### Implementation
 
-- [X] T020 [US4] Create the two Social menu items in Drupal admin (`/admin/structure/menu/manage/social`): add LinkedIn item (title: Phosphor icon embed for `linkedin-logo`, external URL, `target="_blank"`) and GitHub item (title: Phosphor icon embed for `github-logo`, external URL). Consult `public_html/themes/custom/lunar_archive_initiative/lunar_archive_initiative.icons.yml` for icon embed syntax.
+- [X] T020 [US4] Create the two Social menu items in Drupal admin (`/admin/structure/menu/manage/social`): add LinkedIn item (title: Phosphor icon embed for `linkedin-logo`, external URL, `target="_blank"`) and GitHub item (title: Phosphor icon embed for `github-logo`, external URL). Consult `web/themes/custom/lunar_archive_initiative/lunar_archive_initiative.icons.yml` for icon embed syntax.
 - [X] T021 [US4] Place the `system_menu_block:social` block in the footer SDC `footer_first` slot via Canvas Experience Builder, positioned after the newsletter subscription button (depends on T020)
 
 ### Playwright Tests for US4
@@ -170,7 +170,7 @@ tests/.auth/admin.json         → saved admin session (gitignored)
 
 **Purpose**: Finalize configuration, export, and full test suite pass (Principle VII gate).
 
-- [X] T026 Export all Drupal configuration: run `ddev drush config:export --yes` — commit all changed YAML files in `public_html/config/sync/`
+- [X] T026 Export all Drupal configuration: run `ddev drush config:export --yes` — commit all changed YAML files in `web/config/sync/`
 - [X] T027 Run full cache rebuild: `ddev drush cache:rebuild`
 - [X] T028 [P] Verify FR-011 edge case: confirm a disabled menu item in Drupal admin does not appear in the rendered navigation
 - [X] T029 [P] Run full anonymous test suite across all browser projects: `npx playwright test tests/navigation.spec.ts` — chromium, firefox, webkit, Mobile Chrome must all pass

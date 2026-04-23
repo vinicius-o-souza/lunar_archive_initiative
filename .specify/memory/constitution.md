@@ -27,8 +27,8 @@ Changes in this amendment:
 
 Templates requiring updates:
   ✅ .specify/memory/constitution.md — updated (this file)
-  ✅ public_html/themes/custom/lunar_archive_initiative/AGENTS.md — updated
-  ✅ public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md — updated
+  ✅ web/themes/custom/lunar_archive_initiative/AGENTS.md — updated
+  ✅ web/themes/custom/lunar_archive_initiative/CUSTOMIZING.md — updated
   ✅ LUNAR_ARCHIVE_INITIATIVE.md — updated (Parts II and III, earlier in this session)
   ✅ CLAUDE.md — updated (earlier in this session)
   ✅ .specify/templates/plan-template.md — no change required
@@ -63,7 +63,7 @@ Changes in this amendment:
 
 Templates requiring updates:
   ✅ .specify/memory/constitution.md — updated (this file)
-  ✅ public_html/themes/custom/lunar_archive_initiative/AGENTS.md — updated
+  ✅ web/themes/custom/lunar_archive_initiative/AGENTS.md — updated
   ✅ .specify/templates/plan-template.md — no change required
   ✅ .specify/templates/spec-template.md — no change required
   ✅ .specify/templates/tasks-template.md — no change required
@@ -156,9 +156,9 @@ consulted in the order listed before starting any implementation task:
    and SDD workflow. Every component, node, and View MUST be traceable to a rule there.
 3. **`AGENTS.md`** (project root) — Drupal agent operational rules.
 4. **`DRUPAL_CODING_STANDARDS.md`** (project root) — PHP coding standards.
-5. **`public_html/themes/custom/lunar_archive_initiative/AGENTS.md`** — Twig and CVA
+5. **`web/themes/custom/lunar_archive_initiative/AGENTS.md`** — Twig and CVA
    coding rules for theme work.
-6. **`public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md`** — CSS,
+6. **`web/themes/custom/lunar_archive_initiative/CUSTOMIZING.md`** — CSS,
    component, and JavaScript customization guidance for theme work.
 
 In any conflict between these documents, this constitution takes precedence for
@@ -185,7 +185,7 @@ Bypassing the content model undermines the project's core purpose.
 ### II. Theme Discipline
 
 All visual customization MUST live in the `lunar_archive_initiative` theme under
-`public_html/themes/custom/`. Drupal core, contributed modules, and the Haven base theme
+`web/themes/custom/`. Drupal core, contributed modules, and the Haven base theme
 MUST NOT be edited in place. TailwindCSS MUST be compiled within the theme; inline
 styles are prohibited. New UI components MUST be implemented as Single Directory Components
 (SDCs) inside the theme's `components/` directory. Phosphor Icons is the only
@@ -222,9 +222,9 @@ animation MUST respect `prefers-reduced-motion` at module load time.
 Before making any modification to the theme — including Twig templates, SDCs,
 CSS, JavaScript, or component schemas — the following documents MUST be read in full:
 
-- `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` — mandatory Twig, CVA,
+- `web/themes/custom/lunar_archive_initiative/AGENTS.md` — mandatory Twig, CVA,
   SC-001, and component JS rules.
-- `public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` — CSS build, token
+- `web/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` — CSS build, token
   architecture, Prettier, and `ComponentInstance` / `ComponentType` pattern.
 
 Any theme change that violates a rule in either document is a Principle II violation.
@@ -371,7 +371,7 @@ changed without a constitutional amendment (MINOR version bump or higher):
 | External API integrations | None permitted |
 
 Contributed modules and libraries may be added via Composer. New SDCs may be added within
-the child theme. Custom Drupal modules may be added under `public_html/modules/custom/`.
+the child theme. Custom Drupal modules may be added under `web/modules/custom/`.
 
 ## Development Workflow
 
@@ -393,13 +393,13 @@ The following process rules MUST be followed on every change:
 6. The following files and directories MUST NOT be committed: `.env`, `settings.local.php`,
    `.ddev/config.local.yaml`, `vendor/`, and uploaded files under `web/sites/*/files`.
 7. Drupal core and contributed projects MUST NOT be edited in place.
-8. Custom code belongs exclusively in `public_html/modules/custom/` and
-   `public_html/themes/custom/`.
+8. Custom code belongs exclusively in `web/modules/custom/` and
+   `web/themes/custom/`.
 9. Before any change to the child theme, read
-   `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` and
-   `public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` in full.
+   `web/themes/custom/lunar_archive_initiative/AGENTS.md` and
+   `web/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` in full.
 10. After any change to the child theme, run `npm run format` then `npm run build` from
-    the theme directory (`public_html/themes/custom/lunar_archive_initiative/`).
+    the theme directory (`web/themes/custom/lunar_archive_initiative/`).
 11. **Commit convention**: All commits MUST follow the format in
     `LUNAR_ARCHIVE_INITIATIVE.md` Part IX:
     ```

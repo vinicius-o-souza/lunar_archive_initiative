@@ -18,7 +18,7 @@
 
 **Purpose**: Confirm environment and read required documentation before touching theme files.
 
-- [x]  T001 Read `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` and `CUSTOMIZING.md` in full — required by Constitution Principle II before any theme change
+- [x]  T001 Read `web/themes/custom/lunar_archive_initiative/AGENTS.md` and `CUSTOMIZING.md` in full — required by Constitution Principle II before any theme change
 - [x]  T002 Verify DDEV site is running (`ddev start` if needed) and confirm at least one published blog post exists at `/blog/[slug]` for testing
 
 ---
@@ -29,9 +29,9 @@
 
 **⚠️ CRITICAL**: Phase 4 (US2 card template) cannot be written until T005 yields the new `active_version` hash.
 
-- [x]  T003 Add optional `description` (type: string) and `tags` (type: array, items: string) props to `public_html/themes/custom/lunar_archive_initiative/components/card/card.component.yml` — follow existing prop structure; add `examples` entries
-- [x]  T004 Update `public_html/themes/custom/lunar_archive_initiative/components/card/card.twig` — render `{% if description %}<p class="text-sm text-muted-foreground line-clamp-3">{{ description }}</p>{% endif %}` between the heading and the image/date block; render `{% if tags is not empty %}{% include '@lunar_archive_initiative/components/tag-list/tag-list.twig' with { tags: tags, style: 'secondary' } only %}{% endif %}` below the image/date block; verify `with_context: false` on the include per AGENTS.md
-- [x]  T005 From `public_html/themes/custom/lunar_archive_initiative/`, run `npm run format` then `npm run build`; then run `ddev drush cache:rebuild` — this registers the updated card component with Canvas
+- [x]  T003 Add optional `description` (type: string) and `tags` (type: array, items: string) props to `web/themes/custom/lunar_archive_initiative/components/card/card.component.yml` — follow existing prop structure; add `examples` entries
+- [x]  T004 Update `web/themes/custom/lunar_archive_initiative/components/card/card.twig` — render `{% if description %}<p class="text-sm text-muted-foreground line-clamp-3">{{ description }}</p>{% endif %}` between the heading and the image/date block; render `{% if tags is not empty %}{% include '@lunar_archive_initiative/components/tag-list/tag-list.twig' with { tags: tags, style: 'secondary' } only %}{% endif %}` below the image/date block; verify `with_context: false` on the include per AGENTS.md
+- [x]  T005 From `web/themes/custom/lunar_archive_initiative/`, run `npm run format` then `npm run build`; then run `ddev drush cache:rebuild` — this registers the updated card component with Canvas
 - [x]  T006 Read `config/sync/canvas.component.sdc.lunar_archive_initiative.card.yml` and record the new `active_version` hash — this value is required in T011
 
 **Checkpoint**: Card SDC extended and registered. New `active_version` hash known. US1 and US2 implementation can now begin in parallel.

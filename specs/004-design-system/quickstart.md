@@ -40,9 +40,9 @@ Quick-reference for browser testing each design system component after implement
 ```bash
 # From repo root:
 grep -rn "#[0-9A-Fa-f]\{3,6\}" \
-  public_html/themes/custom/lunar_archive_initiative/components/ \
-  public_html/themes/custom/lunar_archive_initiative/templates/ \
-  public_html/themes/custom/lunar_archive_initiative/src/ \
+  web/themes/custom/lunar_archive_initiative/components/ \
+  web/themes/custom/lunar_archive_initiative/templates/ \
+  web/themes/custom/lunar_archive_initiative/src/ \
   --include="*.css" --include="*.twig" \
   | grep -v "theme.css\|fonts.css\|node_modules\|build/"
 ```

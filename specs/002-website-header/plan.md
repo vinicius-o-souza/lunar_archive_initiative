@@ -16,7 +16,7 @@ Wire the existing `navbar` SDC into a distinctive dark header: replace the place
 **Target Platform**: Drupal 11 running under DDEV (local), Linux server (production)
 **Project Type**: Drupal CMS website (coupled build)
 **Performance Goals**: Header renders with no layout shift; sticky positioning is instant via CSS
-**Constraints**: No JavaScript frameworks; no icon sets other than Phosphor Icons; no changes to core or contrib; all customization stays in `public_html/themes/custom/lunar_archive_initiative/`
+**Constraints**: No JavaScript frameworks; no icon sets other than Phosphor Icons; no changes to core or contrib; all customization stays in `web/themes/custom/lunar_archive_initiative/`
 **Scale/Scope**: Global — applies to every page of the site
 
 ## Constitution Check
@@ -54,7 +54,7 @@ specs/002-website-header/
 ### Source Code
 
 ```text
-public_html/themes/custom/lunar_archive_initiative/
+web/themes/custom/lunar_archive_initiative/
 ├── components/navbar/
 │   ├── navbar.twig           # UPDATE — CTA block, dark bg, remove rounded/padding, dark mobile menu
 │   ├── navbar.js             # UPDATE — add scroll listener to toggle .navbar--scrolled class
@@ -239,7 +239,7 @@ Step 5 — Update src/main.css (sticky + anchor offset)
 
 Step 6 — Build theme
   Command: npm run format && npm run build
-  Working dir: public_html/themes/custom/lunar_archive_initiative/
+  Working dir: web/themes/custom/lunar_archive_initiative/
 
 Step 7 — Cache rebuild
   Command: ddev drush cache:rebuild

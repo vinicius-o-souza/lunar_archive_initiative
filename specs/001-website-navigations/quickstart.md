@@ -7,21 +7,21 @@
 
 - DDEV running: `ddev start`
 - On branch `001-website-navigations`
-- Theme directory: `public_html/themes/custom/lunar_archive_initiative/`
+- Theme directory: `web/themes/custom/lunar_archive_initiative/`
 
 ## Step-by-step
 
 ### 1. Create `menu--secondary.html.twig`
 
 Create the new template at:
-`public_html/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig`
+`web/themes/custom/lunar_archive_initiative/templates/navigation/menu--secondary.html.twig`
 
 See [contracts/menu--secondary.md](contracts/menu--secondary.md) for the full output contract and accessibility requirements.
 
 ### 2. Build the theme
 
 ```bash
-cd public_html/themes/custom/lunar_archive_initiative
+cd web/themes/custom/lunar_archive_initiative
 npm run format
 npm run build
 ```
@@ -69,7 +69,7 @@ ddev drush config:set system.theme admin gin -y
 ddev drush config:export --yes
 ```
 
-Commit all changed YAML files in `public_html/config/sync/`.
+Commit all changed YAML files in `web/config/sync/`.
 
 ### 7. Cache rebuild
 

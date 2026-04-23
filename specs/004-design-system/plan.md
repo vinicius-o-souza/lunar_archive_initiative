@@ -66,7 +66,7 @@ specs/004-design-system/
 ### Source Code — files modified or created
 
 ```text
-public_html/themes/custom/lunar_archive_initiative/
+web/themes/custom/lunar_archive_initiative/
 │
 ├── fonts/
 │   ├── Geist/                       (keep — referenced by old font-face; clean up later)

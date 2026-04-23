@@ -54,7 +54,7 @@ specs/003-website-footer/
 ### Source Code (relevant paths)
 
 ```text
-public_html/themes/custom/lunar_archive_initiative/
+web/themes/custom/lunar_archive_initiative/
 ├── components/footer/
 │   ├── footer.component.yml          # EDIT: fix slot titles
 │   ├── footer.twig                   # EDIT: bg-surface-inverted, column variant fixes

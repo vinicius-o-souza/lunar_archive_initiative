@@ -96,4 +96,4 @@ The existing implementation satisfies FR-004 and SC-004.
 
 **Decision**: Update descriptions via `ddev drush config:set system.menu.<name> description "<text>" -y`, then export with `ddev drush config:export --yes`.
 
-**Rationale**: Menu descriptions are stored in `system.menu.<name>` config objects. The `config:set` command updates them without needing to edit YAML manually. After export, the updated YAML files in `public_html/config/sync/` are committed to version control.
+**Rationale**: Menu descriptions are stored in `system.menu.<name>` config objects. The `config:set` command updates them without needing to edit YAML manually. After export, the updated YAML files in `web/config/sync/` are committed to version control.

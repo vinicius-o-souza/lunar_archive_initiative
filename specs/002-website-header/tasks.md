@@ -19,8 +19,8 @@
 
 **Purpose**: Read mandatory reference documents before touching any theme file (Principle II — non-negotiable).
 
-- [X] T001 Read `public_html/themes/custom/lunar_archive_initiative/AGENTS.md` in full before any theme change
-- [X] T002 Read `public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` in full before any theme change
+- [X] T001 Read `web/themes/custom/lunar_archive_initiative/AGENTS.md` in full before any theme change
+- [X] T002 Read `web/themes/custom/lunar_archive_initiative/CUSTOMIZING.md` in full before any theme change
 
 ---
 
@@ -35,7 +35,7 @@
 - [X] T003 [US1] Place `lunar_archive_initiative:button` include inside `{% block links %}` in `navbar.twig` — `variant: 'light'`, `label: 'Fund the Vault'|t`, `href: '/shop#plans'`, `size: 'medium'`, `icon: 'arrow-right'`, `with_context: false`
 - [X] T004 [US1] Update structural classes in `navbar.twig` — dark `bg-[#0F172A]` full-width flush bar; no rounded corners, no top-padding gap; dark mobile menu; hamburger icon white
 - [X] T005 [P] [US1] Update `menu--main.html.twig` — `border-b-2 border-l-2 border-transparent` base (no layout shift); `text-white/80 hover:text-white`; desktop active: `border-[#4DA6FF]`; mobile active: `border-l-[#4DA6FF]`; `md:border-l-0` removes left on desktop; `text-sm md:text-base font-medium tracking-[0.08em] uppercase`
-- [X] T006 [US1] Run `npm run format && npm run build` from `public_html/themes/custom/lunar_archive_initiative/`
+- [X] T006 [US1] Run `npm run format && npm run build` from `web/themes/custom/lunar_archive_initiative/`
 - [X] T007 [US1] Run `ddev drush cache:rebuild`
 
 ### Tests for User Story 1

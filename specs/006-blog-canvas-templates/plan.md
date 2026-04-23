@@ -54,7 +54,7 @@ config/sync/
 ├── canvas.content_template.node.blog.full.yml   # populate component_tree
 └── canvas.content_template.node.blog.card.yml   # populate component_tree
 
-public_html/themes/custom/lunar_archive_initiative/
+web/themes/custom/lunar_archive_initiative/
 └── components/
     └── card/
         ├── card.component.yml   # add description prop

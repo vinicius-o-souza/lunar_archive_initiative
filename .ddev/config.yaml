@@ -1,5 +1,5 @@
 type: drupal11
-docroot: public_html
+docroot: web
 ddev_version_constraint: '>= 1.25.0'
 hooks:
   post-start:

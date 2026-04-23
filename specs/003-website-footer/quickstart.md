@@ -6,7 +6,7 @@
 
 - DDEV running: `ddev start`
 - Playwright setup: `npx playwright test --project=setup` (authenticates admin once)
-- Working directory for theme commands: `public_html/themes/custom/lunar_archive_initiative/`
+- Working directory for theme commands: `web/themes/custom/lunar_archive_initiative/`
 
 ---
 
@@ -125,7 +125,7 @@ slots:
 ## Step 6 — Build CSS
 
 ```bash
-# From public_html/themes/custom/lunar_archive_initiative/
+# From web/themes/custom/lunar_archive_initiative/
 npm run format
 npm run build
 ddev drush cache:rebuild

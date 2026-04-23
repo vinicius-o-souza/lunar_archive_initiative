@@ -14,8 +14,8 @@
 Per Principle II and the constitution, read these two documents before making any change:
 
 ```
-public_html/themes/custom/lunar_archive_initiative/AGENTS.md
-public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md
+web/themes/custom/lunar_archive_initiative/AGENTS.md
+web/themes/custom/lunar_archive_initiative/CUSTOMIZING.md
 ```
 
 ## Files to Change
@@ -28,11 +28,11 @@ public_html/themes/custom/lunar_archive_initiative/CUSTOMIZING.md
 | `components/navbar/navbar.tailwind.css` | Add `.navbar--scrolled` frosted-glass + accent border rule |
 | `src/main.css` | Sticky `.region-header` + `scroll-margin-top` anchor offset |
 
-All files are inside `public_html/themes/custom/lunar_archive_initiative/`.
+All files are inside `web/themes/custom/lunar_archive_initiative/`.
 
 ## Build Command
 
-After editing any theme file, run from `public_html/themes/custom/lunar_archive_initiative/`:
+After editing any theme file, run from `web/themes/custom/lunar_archive_initiative/`:
 
 ```bash
 npm run format && npm run build

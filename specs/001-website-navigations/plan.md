@@ -16,7 +16,7 @@ Implement four Default Theme menus (Main Navigation, Secondary Navigation, Socia
 **Target Platform**: Drupal 11 running under DDEV (local), Linux server (production)
 **Project Type**: Drupal CMS website (coupled build)
 **Performance Goals**: Navigation renders with no visible layout shift; mobile hamburger toggle is instant
-**Constraints**: No JavaScript frameworks; no icon sets other than Phosphor Icons; no changes to core or contrib; all customization stays in `public_html/themes/custom/lunar_archive_initiative/`
+**Constraints**: No JavaScript frameworks; no icon sets other than Phosphor Icons; no changes to core or contrib; all customization stays in `web/themes/custom/lunar_archive_initiative/`
 **Scale/Scope**: Global — all pages of the site
 
 ## Constitution Check
@@ -51,7 +51,7 @@ specs/001-website-navigations/
 ### Source Code
 
 ```text
-public_html/themes/custom/lunar_archive_initiative/
+web/themes/custom/lunar_archive_initiative/
 └── templates/
     └── navigation/
         ├── menu--main.html.twig        # EXISTS — no changes needed
@@ -59,7 +59,7 @@ public_html/themes/custom/lunar_archive_initiative/
         ├── menu.html.twig              # EXISTS — generic fallback
         └── menu--secondary.html.twig   # NEW — multi-column footer nav
 
-public_html/config/sync/
+web/config/sync/
 ├── system.menu.main.yml                # UPDATE description
 ├── system.menu.secondary.yml           # UPDATE description
 ├── system.menu.social.yml              # UPDATE description
