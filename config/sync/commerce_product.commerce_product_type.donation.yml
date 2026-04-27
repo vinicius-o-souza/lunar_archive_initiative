@@ -1,0 +1,12 @@
+uuid: 2bed1ec4-99ca-46e2-8cbd-c76cc9fb6023
+langcode: en
+status: true
+dependencies: {  }
+id: donation
+label: Donation
+traits: {  }
+locked: false
+description: 'Donation products that fund the Lunar Archive Vault.'
+variationTypes: {  }
+multipleVariations: true
+injectVariationFields: true

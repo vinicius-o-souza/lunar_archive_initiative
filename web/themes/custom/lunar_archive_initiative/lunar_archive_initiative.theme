@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\image\Entity\ImageStyle;
+
+/**
+ * Implements hook_preprocess_views_view_unformatted().
+ *
+ * Injects structured card data for the shop catalog so the unformatted
+ * template can render rich cards instead of relying on raw row content.
+ */
+function lunar_archive_initiative_preprocess_views_view_unformatted(array &$variables): void {
+  $view = $variables['view'];
+  if ($view->id() !== 'shop_catalog') {
+    return;
+  }
+  $image_style = ImageStyle::load('medium');
+  foreach ($view->result as $index => $row) {
+    $product = $row->_entity ?? NULL;
+    if ($product === NULL) {
+      continue;
+    }
+    $bundle = $product->bundle();
+    $is_donation = $bundle === 'donation';
+
+    $image_url = NULL;
+    if ($product->hasField('field_images') && !$product->get('field_images')->isEmpty()) {
+      $file = $product->get('field_images')->entity;
+      if ($file !== NULL && $image_style !== NULL) {
+        $image_url = $image_style->buildUrl($file->getFileUri());
+      }
+    }
+
+    $price_label = NULL;
+    $variation = $product->getDefaultVariation();
+    if ($variation !== NULL) {
+      $price = $variation->getPrice();
+      if ($price !== NULL) {
+        $amount = (float) $price->getNumber();
+        $currency = $price->getCurrencyCode();
+        $formatted = $currency === 'USD'
+          ? '$' . number_format($amount, 2)
+          : number_format($amount, 2) . ' ' . $currency;
+        $price_label = $is_donation ? t('From @amount', ['@amount' => $formatted]) : $formatted;
+      }
+    }
+
+    $variables['rows'][$index]['card'] = [
+      'title' => $product->label(),
+      'url' => $product->toUrl()->toString(),
+      'image_url' => $image_url,
+      'price' => $price_label,
+      'bundle' => $bundle,
+      'is_donation' => $is_donation,
+    ];
+  }
+}

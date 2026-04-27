@@ -1,0 +1,4 @@
+services:
+  lunar_shop.donation_price_hooks:
+    class: Drupal\lunar_shop\Hook\DonationPriceHooks
+    autowire: true

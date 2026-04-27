@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Thank-you page after a successful order.
+ * Variables: order_entity, message, payment_instructions.
+ */
+#}
+{% set wrapper = html_cva(
+  base: [
+    'mx-auto w-full max-w-2xl',
+    'px-4 py-16 md:py-24',
+    'text-center text-foreground'
+  ]
+) %}
+
+{% set panel = html_cva(
+  base: [
+    'rounded-2xl border border-[var(--border)] bg-card',
+    'p-8 md:p-12',
+    'flex flex-col items-center gap-6'
+  ]
+) %}
+
+<div class="{{ wrapper.apply({}) }}">
+  <div class="{{ panel.apply({}) }}">
+    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary text-3xl">
+      ★
+    </div>
+    <h1 class="text-3xl font-semibold text-primary md:text-4xl">
+      {{ 'Transmission complete'|t }}
+    </h1>
+    <div class="prose prose-slate max-w-none text-center">
+      {{ message }}
+    </div>
+    {% if payment_instructions %}
+      <div class="w-full rounded-xl bg-[var(--surface-overlay)] p-4 text-left">
+        <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          {{ 'Payment instructions'|t }}
+        </h2>
+        {{ payment_instructions }}
+      </div>
+    {% endif %}
+    {% include '@lunar_archive_initiative/templates/includes/fictional-disclaimer.twig' with { style: 'muted' } %}
+  </div>
+</div>
