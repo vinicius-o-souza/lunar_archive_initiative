@@ -1,0 +1,9 @@
+langcode: en
+status: true
+dependencies: {  }
+id: donation
+label: Donation
+traits: {  }
+locked: false
+purchasableEntityType: commerce_product_variation
+orderType: donation
