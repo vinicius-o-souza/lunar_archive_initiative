@@ -11,7 +11,9 @@ declare(strict_types=1);
  * - Adds field_stock to the "default" variation type.
  * - Deletes the placeholder "$10" product.
  * - Creates "Vault Access - Standard" and "Vault Access - Premium" products.
- * - Creates the "Donation to Lunar Archive Vault" product with 5 variations.
+ * - Creates or migrates the "Donation to Lunar Archive Vault" product with 5
+ *   variations under the "donation" variation type (deletes and recreates
+ *   any existing variations on re-run).
  *
  * Run via:
  *   ddev drush php:script scripts/setup-commerce-008.php
