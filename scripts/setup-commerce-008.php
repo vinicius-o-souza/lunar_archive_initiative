@@ -216,19 +216,59 @@ createProduct(
   $store_id,
 );
 
-// 6. Create donation product with 5 variations.
-createProduct(
-  'donation',
-  'Donation to Lunar Archive Vault',
-  '<p>Your contribution helps preserve the Vault. Every dollar keeps one photon from escaping into the void for another day.</p>',
-  [
-    ['sku' => 'donation-10', 'title' => 'Supporter - $10', 'price' => '10.00'],
-    ['sku' => 'donation-25', 'title' => 'Advocate - $25', 'price' => '25.00'],
-    ['sku' => 'donation-50', 'title' => 'Guardian - $50', 'price' => '50.00'],
-    ['sku' => 'donation-100', 'title' => 'Steward - $100', 'price' => '100.00'],
-    ['sku' => 'donation-custom', 'title' => 'Custom Amount', 'price' => '1.00'],
-  ],
-  $store_id,
-);
+// 6. Create or update donation product with 5 variations under the
+//    "donation" variation type.
+$donation_storage = $etm->getStorage('commerce_product');
+$donation_existing = $donation_storage->loadByProperties([
+  'type' => 'donation',
+  'title' => 'Donation to Lunar Archive Vault',
+]);
+$donation_product = $donation_existing ? reset($donation_existing) : NULL;
+
+if ($donation_product) {
+  // Delete any existing variations regardless of bundle to fully migrate.
+  foreach ($donation_product->getVariations() as $variation) {
+    $variation->delete();
+  }
+  $donation_product->setVariations([]);
+  message('Cleared existing donation variations for re-creation.');
+}
+else {
+  $donation_product = Product::create([
+    'type' => 'donation',
+    'title' => 'Donation to Lunar Archive Vault',
+    'body' => [
+      'value' => '<p>Your contribution helps preserve the Vault. Every dollar keeps one photon from escaping into the void for another day.</p>',
+      'format' => 'basic_html',
+    ],
+    'stores' => [$store_id],
+    'status' => TRUE,
+  ]);
+  message('Created donation product shell.');
+}
+
+$donation_variations_data = [
+  ['sku' => 'donation-10', 'title' => 'Supporter - $10', 'price' => '10.00'],
+  ['sku' => 'donation-25', 'title' => 'Advocate - $25', 'price' => '25.00'],
+  ['sku' => 'donation-50', 'title' => 'Guardian - $50', 'price' => '50.00'],
+  ['sku' => 'donation-100', 'title' => 'Steward - $100', 'price' => '100.00'],
+  ['sku' => 'donation-custom', 'title' => 'Custom Amount', 'price' => '1.00'],
+];
+
+$donation_variation_entities = [];
+foreach ($donation_variations_data as $v) {
+  $variation = ProductVariation::create([
+    'type' => 'donation',
+    'sku' => $v['sku'],
+    'title' => $v['title'],
+    'price' => new Price((string) $v['price'], 'USD'),
+    'status' => TRUE,
+  ]);
+  $variation->save();
+  $donation_variation_entities[] = $variation;
+}
+$donation_product->setVariations($donation_variation_entities);
+$donation_product->save();
+message('Recreated donation variations under "donation" variation type.');
 
 message('Done.');
