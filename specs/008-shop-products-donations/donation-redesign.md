@@ -111,7 +111,7 @@ Holds the validation logic and cart/order-item creation so the controller stays 
 
 - Path: `web/modules/custom/lunar_shop/src/Service/DonationOrderFactory.php`.
 - Constants `MIN_AMOUNT = 1`, `MAX_AMOUNT = 10000`, `CUSTOM_SKU = 'donation-custom'` move here from the deprecated `DonationPriceHooks`.
-- Registered in `lunar_shop.services.yml`. Injected: `commerce_cart.cart_provider`, `commerce_cart.cart_manager`, `entity_type.manager`, `commerce_store.current_store`, `current_user`, `messenger`.
+- Registered in `lunar_shop.services.yml`. Injected: `commerce_cart.cart_provider`, `commerce_cart.cart_manager`, `entity_type.manager`, `commerce_store.current_store`, `current_user`.
 
 ### Donation checkout flow
 

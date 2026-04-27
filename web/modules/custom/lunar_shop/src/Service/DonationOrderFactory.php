@@ -7,6 +7,7 @@ namespace Drupal\lunar_shop\Service;
 use Drupal\commerce_cart\CartManagerInterface;
 use Drupal\commerce_cart\CartProviderInterface;
 use Drupal\commerce_order\Entity\OrderInterface;
+use Drupal\commerce_order\Entity\OrderItemInterface;
 use Drupal\commerce_price\Price;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
 use Drupal\commerce_store\CurrentStoreInterface;
@@ -82,27 +83,36 @@ final class DonationOrderFactory {
     ProductVariationInterface $variation,
     ?float $custom_amount = NULL,
   ): OrderInterface {
-    $is_custom = $variation->getSku() === self::CUSTOM_SKU;
-    $unit_price = ($is_custom && $custom_amount !== NULL)
+    $is_custom_amount = $variation->getSku() === self::CUSTOM_SKU && $custom_amount !== NULL;
+    $unit_price = $is_custom_amount
       ? new Price(number_format($custom_amount, 2, '.', ''), 'USD')
       : $variation->getPrice();
 
-    // Always create a fresh donation cart — each click is a fresh intent.
+    $store = $this->currentStore->getStore();
+
+    // Finalize any existing donation cart for this user so a fresh one can be
+    // created. createCart() throws DuplicateCartException if a cart for the
+    // (order_type, store, user) tuple already exists.
+    $existing_cart = $this->cartProvider->getCart(self::ORDER_TYPE, $store, $this->currentUser);
+    if ($existing_cart) {
+      $this->cartProvider->finalizeCart($existing_cart);
+    }
+
     $cart = $this->cartProvider->createCart(
       self::ORDER_TYPE,
-      $this->currentStore->getStore(),
+      $store,
       $this->currentUser,
     );
 
+    /** @var \Drupal\commerce_order\Entity\OrderItemInterface $order_item */
     $order_item = $this->entityTypeManager
       ->getStorage('commerce_order_item')
       ->create([
         'type' => self::ORDER_ITEM_TYPE,
         'purchased_entity' => $variation,
         'quantity' => 1,
-        'unit_price' => $unit_price,
-        'overridden_unit_price' => $is_custom,
       ]);
+    $order_item->setUnitPrice($unit_price, $is_custom_amount);
     $order_item->save();
 
     $this->cartManager->addOrderItem($cart, $order_item);
