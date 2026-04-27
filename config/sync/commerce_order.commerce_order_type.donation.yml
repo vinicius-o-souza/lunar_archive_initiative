@@ -1,8 +1,14 @@
 langcode: en
 status: true
 dependencies:
+  enforced:
+    module:
+      - commerce_checkout
   config:
     - commerce_checkout.commerce_checkout_flow.donation
+third_party_settings:
+  commerce_checkout:
+    checkout_flow: donation
 label: Donation
 id: donation
 workflow: order_default
@@ -15,4 +21,3 @@ receiptBcc: ''
 receiptSubject: ''
 traits: {  }
 locked: false
-checkoutFlow: donation

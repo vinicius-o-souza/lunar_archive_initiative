@@ -59,8 +59,7 @@ dependencies:
       - commerce_product
 id: donation
 label: Donation
-purchasableEntityType: commerce_product_variation
-orderType: donation
+orderItemType: donation
 traits: {  }
 locked: false
 generateTitle: false
@@ -92,8 +91,14 @@ orderType: donation
 langcode: en
 status: true
 dependencies:
+  enforced:
+    module:
+      - commerce_checkout
   config:
     - commerce_checkout.commerce_checkout_flow.donation
+third_party_settings:
+  commerce_checkout:
+    checkout_flow: donation
 label: Donation
 id: donation
 workflow: order_default
@@ -106,7 +111,6 @@ receiptBcc: ''
 receiptSubject: ''
 traits: {  }
 locked: false
-checkoutFlow: donation
 ```
 
 - [ ] **Step 4: Update donation product type to reference new variation type**

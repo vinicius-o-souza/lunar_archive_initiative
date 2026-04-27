@@ -6,8 +6,7 @@ dependencies:
       - commerce_product
 id: donation
 label: Donation
-purchasableEntityType: commerce_product_variation
-orderType: donation
+orderItemType: donation
 traits: {  }
 locked: false
 generateTitle: false
