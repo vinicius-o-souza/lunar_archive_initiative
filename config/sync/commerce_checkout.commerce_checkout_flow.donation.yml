@@ -1,0 +1,41 @@
+langcode: en
+status: true
+dependencies: {  }
+id: donation
+label: 'Donation Checkout'
+plugin: multistep_default
+configuration:
+  display_checkout_progress: false
+  display_checkout_progress_breadcrumb_links: false
+  display_sidebar_checkout_complete: false
+  guest_order_assign: false
+  guest_new_account: false
+  guest_new_account_notify: false
+  panes:
+    login:
+      allow_guest_checkout: true
+      allow_registration: false
+      step: _disabled
+      weight: 0
+    contact_information:
+      double_entry: false
+      step: order_information
+      weight: 0
+    payment_information:
+      step: order_information
+      weight: 1
+    payment_process:
+      capture: true
+      step: payment
+      weight: 0
+    completion_message:
+      message:
+        value: "Thank you for your contribution to the Lunar Archive Initiative.\r\n\r\nYour donation directly funds the preservation of the Vault. A confirmation has been sent to your email.\r\n\r\nDonation reference: [commerce_order:order_number]"
+        format: plain_text
+      display_pane_summaries: false
+      step: complete
+      weight: 0
+    order_summary:
+      view: commerce_checkout_order_summary
+      step: _disabled
+      weight: 0
