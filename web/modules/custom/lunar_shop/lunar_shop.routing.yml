@@ -1,0 +1,9 @@
+lunar_shop.donation.start:
+  path: '/donate/start'
+  defaults:
+    _controller: 'Drupal\lunar_shop\Controller\DonationController::start'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+  options:
+    no_cache: TRUE
