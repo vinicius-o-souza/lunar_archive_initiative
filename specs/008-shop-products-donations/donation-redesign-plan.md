@@ -187,7 +187,7 @@ configuration:
       weight: 0
     completion_message:
       message:
-        value: "Thank you for your contribution to the Lunar Archive Initiative.\r\n\r\nYour donation directly funds the preservation of the Vault. A confirmation has been sent to your email.\r\n\r\nDonation reference: [commerce_order:order_number]"
+        value: "Thank you for your contribution to the Lunar Archive Initiative.\r\n\r\nYour donation directly funds the preservation of the Vault. A confirmation has been sent to your email.\r\n\r\nDonation reference: [commerce_order:order_number]\r\nAmount: [commerce_order:total_price]"
         format: plain_text
       display_pane_summaries: false
       step: complete
