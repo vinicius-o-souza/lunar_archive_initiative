@@ -570,7 +570,6 @@ namespace Drupal\lunar_shop\Controller;
 
 use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Url;
 use Drupal\lunar_shop\Service\DonationOrderFactory;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -588,14 +587,12 @@ final class DonationController extends ControllerBase {
   public function __construct(
     private readonly DonationOrderFactory $donationOrderFactory,
     private readonly CsrfTokenGenerator $csrfTokenGenerator,
-    private readonly MessengerInterface $messenger,
   ) {}
 
   public static function create(ContainerInterface $container): self {
     return new self(
       $container->get('lunar_shop.donation_order_factory'),
       $container->get('csrf_token'),
-      $container->get('messenger'),
     );
   }
 
@@ -610,7 +607,7 @@ final class DonationController extends ControllerBase {
     $variation_id = (int) $request->request->get('variation_id', 0);
     $variation = $this->donationOrderFactory->loadDonationVariation($variation_id);
     if (!$variation) {
-      $this->messenger->addError($this->t('That donation tier is not available. Please pick another option.'));
+      $this->messenger()->addError($this->t('That donation tier is not available. Please pick another option.'));
       return $this->redirectToDonate();
     }
 
@@ -621,7 +618,7 @@ final class DonationController extends ControllerBase {
         $request->request->get('amount'),
       );
       if ($custom_amount === NULL) {
-        $this->messenger->addError($this->t(
+        $this->messenger()->addError($this->t(
           'Please enter a donation amount between $@min and $@max.',
           ['@min' => DonationOrderFactory::MIN_AMOUNT, '@max' => number_format(DonationOrderFactory::MAX_AMOUNT)],
         ));
@@ -632,16 +629,21 @@ final class DonationController extends ControllerBase {
     // 4. Create donation order + redirect.
     $order = $this->donationOrderFactory->createDonationOrder($variation, $custom_amount);
     return new RedirectResponse(
-      Url::fromRoute('commerce_checkout.form', ['commerce_order' => $order->id()])->toString(),
+      Url::fromRoute('commerce_checkout.form', ['commerce_order' => $order->id()])->setAbsolute()->toString(),
+      303,
     );
   }
 
   private function redirectToDonate(): RedirectResponse {
-    return new RedirectResponse(Url::fromUserInput('/donate')->toString());
+    return new RedirectResponse(Url::fromUserInput('/donate')->setAbsolute()->toString(), 303);
   }
 
 }
 ```
+
+Notes:
+- `MessengerInterface` is not injected — `ControllerBase`/`MessengerTrait` already exposes `$this->messenger()` as a lazy accessor. Injecting a readonly property would also collide with the parent's protected `$messenger`.
+- Both redirects use `setAbsolute()` and HTTP 303 (See Other) — the semantically correct status for POST → GET transitions.
 
 - [ ] **Step 3: Rebuild caches**
 
