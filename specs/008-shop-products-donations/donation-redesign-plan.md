@@ -796,14 +796,14 @@ props:
   base: [
     'donation-tier-card',
     'flex flex-col items-stretch gap-5 rounded-xl border-2 border-transparent p-6',
-    'bg-[var(--surface)] text-[var(--foreground)]',
+    'bg-[var(--surface-elevated)] text-[var(--foreground)]',
     'transition-colors duration-150',
     'hover:border-[var(--primary)]'
   ],
   variants: {
     mode: {
       fixed: '',
-      custom: 'bg-[var(--surface-muted)]'
+      custom: 'bg-[var(--muted)]'
     }
   }
 ).apply({ mode: is_custom ? 'custom' : 'fixed' }) %}
