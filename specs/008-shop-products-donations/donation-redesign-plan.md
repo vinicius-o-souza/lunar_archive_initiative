@@ -10,6 +10,31 @@
 
 **Spec:** `specs/008-shop-products-donations/donation-redesign.md`
 
+## Progress (as of 2026-04-27)
+
+Tasks 1–5 are complete and committed. Each implementer commit was followed by spec compliance + code quality review; fix commits for review findings are visible in `git log`.
+
+| Task | Status | Notes |
+|------|--------|-------|
+| 1. Donation Commerce variation/order types | ✅ Done | Initial commit `958eee7`; schema fix `f4b5ee5` (variation type uses `orderItemType`, order type uses `third_party_settings.commerce_checkout.checkout_flow`). |
+| 2. Donation checkout flow | ✅ Done | Commit `8ee21da`; amount-token fix `32a5bb1` (added `[commerce_order:total_price]` to completion message). |
+| 3. Migrate variations to donation type | ✅ Done | Commit `f2252c2`; docblock fix `3e402c6`. |
+| 4. `DonationOrderFactory` service | ✅ Done | Commit `48fb5de`; quality fixes `29a10ee` (`finalizeCart` guard before `createCart`, tightened `$is_custom_amount`, idiomatic `setUnitPrice`). |
+| 5. `DonationController` + route | ✅ Done | Commit `be60433`; cleanup `b1ec2cb` (drop messenger injection in favour of `$this->messenger()` from `MessengerTrait`; HTTP 303 + absolute redirects). |
+| 6. `donation-tier-card` SDC | ⏳ Next |   |
+| 7. `donation-tier-list` SDC | ⏳ Pending |   |
+| 8. `DonationTierCardsBlock` plugin | ⏳ Pending |   |
+| 9. `/donate` Canvas page | ⏳ Pending |   |
+| 10. Repoint navbar CTA | ⏳ Pending |   |
+| 11. Hide donation product, redirect, exclude from shop catalog | ⏳ Pending |   |
+| 12. Remove legacy `DonationPriceHooks` | ⏳ Pending | Will also remove the `lunar_shop.donation_price_hooks` service entry that was deliberately retained in Task 4. |
+| 13. Donation receipt email | ⏳ Pending |   |
+| 14. Rewrite Playwright donation tests | ⏳ Pending |   |
+| 15. Update admin spec for unpublished donation product | ⏳ Pending |   |
+| 16. Final integration check | ⏳ Pending |   |
+
+**Resuming tomorrow:** Re-enter the subagent-driven-development workflow at Task 6. The current branch tip is `b1ec2cb`. The donation Commerce stack (variation type, order item type, order type, checkout flow) is fully imported, the 5 donation variations are migrated, and the `DonationOrderFactory` + `DonationController` are wired and verified end-to-end (POST `/donate/start` with a valid CSRF token returns a 303 to `/checkout/<id>`).
+
 ---
 
 ## Conventions used in this plan
