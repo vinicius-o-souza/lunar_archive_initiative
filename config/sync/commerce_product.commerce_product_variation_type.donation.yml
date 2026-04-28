@@ -1,3 +1,4 @@
+uuid: 56d5649c-f4a0-4aed-a0e9-e0c6a6c2e7b7
 langcode: en
 status: true
 dependencies:
@@ -6,7 +7,7 @@ dependencies:
       - commerce_product
 id: donation
 label: Donation
-orderItemType: donation
 traits: {  }
 locked: false
+orderItemType: donation
 generateTitle: false

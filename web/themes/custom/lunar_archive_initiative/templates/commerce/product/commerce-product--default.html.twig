@@ -6,43 +6,21 @@
  *   title_prefix, title_suffix.
  */
 #}
-{% set has_image = product_entity.hasField('field_images') and not product_entity.field_images.isEmpty %}
+{% set has_image = product_entity.hasField('field_image') and not product_entity.field_image.isEmpty %}
 
-{% set wrapper = html_cva(
-  base: [
-    'mx-auto w-full max-w-6xl',
-    'px-4 py-12 md:py-20',
-    'text-foreground'
-  ]
-) %}
+{% set wrapper = html_cva(base: ['mx-auto w-full max-w-6xl', 'px-4 py-12 md:py-20', 'text-foreground']) %}
 
-{% set layout = html_cva(
-  base: [
-    'grid gap-8 md:gap-12',
-    has_image ? 'grid-cols-1 md:grid-cols-2' : 'mx-auto max-w-2xl grid-cols-1'
-  ]
-) %}
+{% set layout = html_cva(base: ['grid gap-8 md:gap-12', has_image ? 'grid-cols-1 md:grid-cols-2' : 'mx-auto max-w-2xl grid-cols-1']) %}
 
-{% set media_wrap = html_cva(
-  base: [
-    'aspect-square overflow-hidden rounded-2xl',
-    'bg-[var(--surface-overlay)]'
-  ]
-) %}
+{% set media_wrap = html_cva(base: ['aspect-square overflow-hidden rounded-2xl', 'bg-[var(--surface-overlay)]']) %}
 
-{% set actions = html_cva(
-  base: [
-    'flex flex-col gap-4',
-    'rounded-2xl border border-[var(--border)] bg-card',
-    'p-6 md:p-8'
-  ]
-) %}
+{% set actions = html_cva(base: ['flex flex-col gap-4', 'rounded-2xl border border-[var(--border)] bg-card', 'p-6 md:p-8']) %}
 
-<article{{ attributes.addClass(wrapper.apply({})) }}>
+<article {{ attributes.addClass(wrapper.apply({})) }}>
   <div class="{{ layout.apply({}) }}">
     {% if has_image %}
       <div class="{{ media_wrap.apply({}) }}">
-        {{ product.field_images }}
+        {{ product.field_image }}
       </div>
     {% endif %}
 
@@ -57,8 +35,10 @@
       {% endif %}
 
       <div class="{{ actions.apply({}) }}">
-        {{ product|without('title', 'body', 'field_images', 'variation_attributes') }}
-        {% include '@lunar_archive_initiative/templates/includes/fictional-disclaimer.twig' with { style: 'muted' } %}
+        {{ product|without('title', 'body', 'field_image', 'variation_attributes') }}
+        {% include '@lunar_archive_initiative/templates/includes/fictional-disclaimer.twig' with {
+          style: 'muted'
+        } %}
       </div>
     </div>
   </div>

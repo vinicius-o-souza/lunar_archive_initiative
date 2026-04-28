@@ -1,6 +1,6 @@
 name: Lunar Shop
 type: module
-description: "Portfolio-project Commerce helpers. Currently adds a customer-editable amount field to the Custom donation variation."
+description: "Portfolio-project Commerce helpers. Provides the standalone /donate flow."
 core_version_requirement: ^11
 package: Lunar Archive Initiative
 dependencies:

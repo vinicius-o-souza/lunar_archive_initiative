@@ -178,36 +178,34 @@ test.describe('US3 — Utility Bar & Disclaimer', () => {
 
   test('US3: disclaimer badge is present and visible', async ({ page }) => {
     const footer = page.locator('.site-footer');
-    // Badge component renders <span aria-label="..."> — match by text content
-    const badge = footer.locator('span').filter({ hasText: /PORTFOLIO PROJECT/i }).first();
+    const badge = footer.getByText(/THIS IS A FICTITIOUS PROJECT/i).first();
     await expect(badge).toBeVisible();
   });
 
   test('US3: disclaimer badge contains required text', async ({ page }) => {
     const footer = page.locator('.site-footer');
-    const badge = footer.locator('span').filter({ hasText: /PORTFOLIO PROJECT/i }).first();
+    const badge = footer.getByText(/THIS IS A FICTITIOUS PROJECT/i).first();
     const text = await badge.textContent();
-    expect(text).toMatch(/PORTFOLIO PROJECT/i);
-    expect(text).toMatch(/NOT REAL/i);
+    expect(text).toMatch(/FICTITIOUS PROJECT/i);
+    expect(text).toMatch(/PORTFOLIO PURPOSES/i);
   });
 
   test('US3: disclaimer badge is in DOM reading order (not aria-hidden)', async ({ page }) => {
     const footer = page.locator('.site-footer');
-    const badge = footer.locator('span[aria-label]').filter({ hasText: /PORTFOLIO PROJECT/i }).first();
+    const badge = footer.getByText(/THIS IS A FICTITIOUS PROJECT/i).first();
     const ariaHidden = await badge.getAttribute('aria-hidden');
     expect(ariaHidden).not.toBe('true');
   });
 
-  test('US3: cookie preferences link is present in utility bar', async ({ page }) => {
+  test('US3: cookie policy link is present in footer links', async ({ page }) => {
     const footer = page.locator('.site-footer');
-    // Use exact name to avoid matching "Cookie Policy" in the secondary nav
-    const cookieLink = footer.getByRole('link', { name: 'Cookie Preferences' });
+    const cookieLink = footer.getByRole('link', { name: /Cookie Policy/i }).first();
     await expect(cookieLink).toBeVisible();
   });
 
-  test('US3: cookie preferences link is keyboard-reachable', async ({ page }) => {
+  test('US3: cookie policy link is keyboard-reachable', async ({ page }) => {
     const footer = page.locator('.site-footer');
-    const cookieLink = footer.getByRole('link', { name: 'Cookie Preferences' });
+    const cookieLink = footer.getByRole('link', { name: /Cookie Policy/i }).first();
     await cookieLink.focus();
     await expect(cookieLink).toBeFocused();
   });
@@ -222,7 +220,7 @@ test.describe('US3 — Disclaimer badge visible on all pages', () => {
     test(`US3: disclaimer badge visible on ${path}`, async ({ page }) => {
       await page.goto(path);
       await scrollToFooter(page);
-      const badge = page.locator('.site-footer span').filter({ hasText: /PORTFOLIO PROJECT/i }).first();
+      const badge = page.locator('.site-footer').getByText(/THIS IS A FICTITIOUS PROJECT/i).first();
       await expect(badge).toBeVisible();
     });
   }

@@ -314,21 +314,46 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 final class MyPlugin extends PluginBase implements ContainerFactoryPluginInterface {
 
+  /**
+   * Constructs a MyPlugin object.
+   *
+   * @param array<string, mixed> $configuration
+   *   Plugin configuration.
+   * @param string $plugin_id
+   *   The plugin ID.
+   * @param array<string, mixed> $plugin_definition
+   *   The plugin implementation definition.
+   * @param \Drupal\my_module\Service\MyServiceInterface $myService
+   *   The injected service.
+   */
   public function __construct(
     array $configuration,
-    $plugin_id,
-    $plugin_definition,
+    string $plugin_id,
+    array $plugin_definition,
     protected MyServiceInterface $myService,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 
+  /**
+   * {@inheritdoc}
+   *
+   * @param array<string, mixed> $configuration
+   *   Plugin configuration.
+   * @param mixed $plugin_definition
+   *   The plugin implementation definition.
+   */
   public static function create(
     ContainerInterface $container,
     array $configuration,
     $plugin_id,
     $plugin_definition,
   ): static {
+    if (!is_array($plugin_definition)) {
+      throw new \LogicException('Plugin definition must be an array.');
+    }
+    /** @var array<string, mixed> $plugin_definition */
+
     return new static(
       $configuration,
       $plugin_id,
@@ -850,7 +875,7 @@ final class MyServiceTest extends UnitTestCase {
 
 ## 16. PHPStan -- Static Analysis
 
-These rules ensure code passes `phpstan analyze` cleanly.
+These rules ensure code passes `ddev exec vendor/bin/phpstan analyse` cleanly.
 
 | Rule | Requirement |
 |---|---|
@@ -860,6 +885,9 @@ These rules ensure code passes `phpstan analyze` cleanly.
 | Array shapes | Annotate complex arrays with `@param array<KeyType, ValueType>` or `@var` docblocks. |
 | Null-safe calls | Use `$obj?->method()` where value may be `null`. Never chain when intermediate is non-null by contract. |
 | Entity type narrowing | Always `@var` after `load()` / `create()` — PHPStan cannot narrow `EntityInterface` automatically. |
+| Plugin arrays | Plugin constructors and `create()` methods must document `$configuration` and `$plugin_definition` value types. Validate/cast mixed plugin definitions before passing them to typed constructors. |
+| Render arrays | Public render methods should return `array<string, mixed>` unless a tighter shape is practical. |
+| Nullable Commerce prices | `ProductVariationInterface::getPrice()` can be nullable to PHPStan. Guard before passing prices to Commerce order item APIs. |
 | `CacheBackendInterface::get()` | Returns `object\|false`. Compare with `!== FALSE`, not `!= NULL` or truthiness. |
 | `getQuery()->execute()` | Returns `int[]\|string[]`. Cast with `(int)` before `load()`. |
 | `TermInterface::id()` | Returns `int\|string\|null`. Always cast to `(int)`. |
@@ -907,9 +935,11 @@ Always specify `->accessCheck(TRUE)` or `->accessCheck(FALSE)` explicitly.
 After completing any changes to a custom module:
 
 ```bash
-drush cr              # Clear caches
-drush updb -y         # Run any pending updates
-drush cex -y          # Export config if changed
+ddev drush cache:rebuild
+ddev drush updatedb --yes
+ddev drush config:export --yes      # Export config if changed
+ddev exec vendor/bin/phpstan analyse
+ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom
 ```
 
 ---
@@ -933,4 +963,5 @@ drush cex -y          # Export config if changed
 15. DTOs across module boundaries — never raw arrays
 16. `@var` annotations after `load()` / `create()` for PHPStan
 17. Methods ≤ 20 lines, ≤ 5 cyclomatic complexity
-18. `drush cr` and `drush cex` after changes
+18. `ddev drush cache:rebuild` and `ddev drush config:export --yes` after changes
+19. `ddev exec vendor/bin/phpstan analyse` and PHPCS before finishing custom PHP

@@ -7,6 +7,3 @@ services:
       - '@entity_type.manager'
       - '@commerce_store.current_store'
       - '@current_user'
-  lunar_shop.donation_price_hooks:
-    class: Drupal\lunar_shop\Hook\DonationPriceHooks
-    autowire: true

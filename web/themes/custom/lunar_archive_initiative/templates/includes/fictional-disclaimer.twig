@@ -4,23 +4,26 @@
   Variant: pass style="muted" for a soft treatment, or omit for the default pill.
 #}
 {% set style = style|default('default') %}
-{% set disclaimer = html_cva(
-  base: [
-    'inline-flex items-center gap-2',
-    'text-xs font-medium uppercase tracking-wide',
-    'rounded-full border border-transparent',
-    'px-3 py-1'
-  ],
-  variants: {
-    style: {
-      default: 'bg-primary/10 text-primary border-primary/20',
-      muted: 'bg-[var(--surface-overlay)] text-muted-foreground',
-      inverted: 'bg-white/10 text-white/80 border-white/20'
+{% set disclaimer =
+  html_cva(
+    base: ['inline-flex items-center gap-2', 'text-xs font-medium tracking-wide uppercase', 'rounded-full border border-transparent', 'px-3 py-1'],
+    variants: {
+      style: {
+        default: 'border-primary/20 bg-primary/10 text-primary',
+        muted: 'bg-[var(--surface-overlay)] text-muted-foreground',
+        inverted: 'border-white/20 bg-white/10 text-white/80'
+      }
     }
-  }
-) %}
+  )
+%}
 
-<p class="{{ disclaimer.apply({ style: style }) }}">
+<p
+  class="{{
+  disclaimer.apply({
+    style: style
+  })
+  }}"
+>
   <span aria-hidden="true">★</span>
   {{ 'Fictional portfolio project. No real transaction will occur.'|t }}
 </p>

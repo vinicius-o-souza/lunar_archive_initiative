@@ -1,4 +1,4 @@
-uuid: f8559316-7043-45c6-b07d-71f2e46f59f6
+uuid: 1f47152c-ecf6-4aa1-89a3-5a2dab704da7
 langcode: en
 status: true
 dependencies:
@@ -6,8 +6,8 @@ dependencies:
     - commerce_product
     - file
     - image
-id: commerce_product.field_images
-field_name: field_images
+id: commerce_product.field_image
+field_name: field_image
 entity_type: commerce_product
 type: image
 settings:
@@ -23,7 +23,7 @@ settings:
     height: null
 module: image
 locked: false
-cardinality: -1
+cardinality: 1
 translatable: true
 indexes: {  }
 persist_with_no_fields: false

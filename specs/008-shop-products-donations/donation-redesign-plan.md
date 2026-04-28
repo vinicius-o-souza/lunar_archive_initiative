@@ -10,9 +10,9 @@
 
 **Spec:** `specs/008-shop-products-donations/donation-redesign.md`
 
-## Progress (as of 2026-04-27)
+## Progress (as of 2026-04-28)
 
-Tasks 1–5 are complete and committed. Each implementer commit was followed by spec compliance + code quality review; fix commits for review findings are visible in `git log`.
+Tasks 1–15 are implemented locally. Tasks 1–5 are already committed; the later tasks are working-tree changes pending review/commit. Each implementer commit was followed by spec compliance + code quality review; fix commits for review findings are visible in `git log`.
 
 | Task | Status | Notes |
 |------|--------|-------|
@@ -20,20 +20,20 @@ Tasks 1–5 are complete and committed. Each implementer commit was followed by 
 | 2. Donation checkout flow | ✅ Done | Commit `8ee21da`; amount-token fix `32a5bb1` (added `[commerce_order:total_price]` to completion message). |
 | 3. Migrate variations to donation type | ✅ Done | Commit `f2252c2`; docblock fix `3e402c6`. |
 | 4. `DonationOrderFactory` service | ✅ Done | Commit `48fb5de`; quality fixes `29a10ee` (`finalizeCart` guard before `createCart`, tightened `$is_custom_amount`, idiomatic `setUnitPrice`). |
-| 5. `DonationController` + route | ✅ Done | Commit `be60433`; cleanup `b1ec2cb` (drop messenger injection in favour of `$this->messenger()` from `MessengerTrait`; HTTP 303 + absolute redirects). |
-| 6. `donation-tier-card` SDC | ⏳ Next |   |
-| 7. `donation-tier-list` SDC | ⏳ Pending |   |
-| 8. `DonationTierCardsBlock` plugin | ⏳ Pending |   |
-| 9. `/donate` Canvas page | ⏳ Pending |   |
-| 10. Repoint navbar CTA | ⏳ Pending |   |
-| 11. Hide donation product, redirect, exclude from shop catalog | ⏳ Pending |   |
-| 12. Remove legacy `DonationPriceHooks` | ⏳ Pending | Will also remove the `lunar_shop.donation_price_hooks` service entry that was deliberately retained in Task 4. |
-| 13. Donation receipt email | ⏳ Pending |   |
-| 14. Rewrite Playwright donation tests | ⏳ Pending |   |
-| 15. Update admin spec for unpublished donation product | ⏳ Pending |   |
-| 16. Final integration check | ⏳ Pending |   |
+| 5. `DonationController` + route | ✅ Done | Commit `be60433`; cleanup `b1ec2cb` (drop messenger injection in favour of `$this->messenger()` from `MessengerTrait`; HTTP 303 + absolute redirects). Follow-up keeps CSRF server-generated inside the donation block, not content-authored. |
+| 6. Internal donation card markup | ✅ Done | Supersedes the earlier SDC approach. Individual donation tier cards are no longer Canvas-placeable components. |
+| 7. Internal donation grid markup | ✅ Done | Supersedes the earlier SDC approach. The grid is rendered by the block template. |
+| 8. `DonationTierCardsBlock` plugin | ✅ Done | Added block plugin; this is the only donation component exposed to Canvas and renders the 5-tier grid internally. |
+| 9. `/donate` Canvas page | ✅ Done | Setup script creates/reuses `/donate`, places the donation tier block in the Canvas component tree, and exports the Canvas block component config. |
+| 10. Repoint navbar CTA | ✅ Done | Updated Twig fallback plus Canvas header-region button override to `/donate`. |
+| 11. Hide donation product, redirect, exclude from shop catalog | ✅ Done | Setup script unpublishes donation product and creates content-entity redirect; shop catalog filter now excludes donation products. Verified `/product/4` 301 and `/shop` product list. |
+| 12. Remove legacy `DonationPriceHooks` | ✅ Done | Removed hook class and service registration; updated module description; cache rebuild passed. |
+| 13. Donation receipt email | ✅ Done | Added `hook_mail_alter`, donation receipt Twig template, and verified theme registration/rendering. |
+| 14. Rewrite Playwright donation tests | ✅ Done | Rewrote US2 around `/donate`, updated shop catalog assertion, and updated header CTA href tests. Focused Chromium checks pass. |
+| 15. Update admin spec for unpublished donation product | ✅ Done | Added unpublished donation edit-form assertion; admin project passes. |
+| 16. Final integration check | ⚠️ Partial | Focused donation checks pass, and the full Playwright suite reports all donation/shop-admin tests passing. Full suite still has 62 unrelated failures in older blog/footer/header/navigation/pantheon selector coverage. |
 
-**Resuming tomorrow:** Re-enter the subagent-driven-development workflow at Task 6. The current branch tip is `b1ec2cb`. The donation Commerce stack (variation type, order item type, order type, checkout flow) is fully imported, the 5 donation variations are migrated, and the `DonationOrderFactory` + `DonationController` are wired and verified end-to-end (POST `/donate/start` with a valid CSRF token returns a 303 to `/checkout/<id>`).
+**Current handoff:** The standalone donation pipeline is wired through Canvas on `/donate`. The donation Commerce stack (variation type, order item type, order type, checkout flow) is imported, the 5 donation variations are migrated, and the `DonationOrderFactory` + `DonationController` are verified end-to-end through the tier cards.
 
 ---
 
@@ -593,42 +593,30 @@ declare(strict_types=1);
 
 namespace Drupal\lunar_shop\Controller;
 
-use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
 use Drupal\lunar_shop\Service\DonationOrderFactory;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /**
  * Handles POST /donate/start: creates a donation order, redirects to checkout.
  */
 final class DonationController extends ControllerBase {
 
-  public const CSRF_TOKEN_VALUE = 'lunar_shop.donate-start';
-
   public function __construct(
     private readonly DonationOrderFactory $donationOrderFactory,
-    private readonly CsrfTokenGenerator $csrfTokenGenerator,
   ) {}
 
   public static function create(ContainerInterface $container): self {
     return new self(
       $container->get('lunar_shop.donation_order_factory'),
-      $container->get('csrf_token'),
     );
   }
 
   public function start(Request $request): RedirectResponse {
-    // 1. Validate CSRF token.
-    $token = (string) $request->request->get('form_token', '');
-    if (!$this->csrfTokenGenerator->validate($token, self::CSRF_TOKEN_VALUE)) {
-      throw new AccessDeniedHttpException('Invalid form token.');
-    }
-
-    // 2. Load + validate variation.
+    // 1. Validate the hidden form_token generated by DonationTierCardsBlock.
     $variation_id = (int) $request->request->get('variation_id', 0);
     $variation = $this->donationOrderFactory->loadDonationVariation($variation_id);
     if (!$variation) {
@@ -636,7 +624,7 @@ final class DonationController extends ControllerBase {
       return $this->redirectToDonate();
     }
 
-    // 3. If custom, validate amount.
+    // 2. If custom, validate amount.
     $custom_amount = NULL;
     if ($variation->getSku() === DonationOrderFactory::CUSTOM_SKU) {
       $custom_amount = $this->donationOrderFactory->validateCustomAmount(
@@ -651,7 +639,7 @@ final class DonationController extends ControllerBase {
       }
     }
 
-    // 4. Create donation order + redirect.
+    // 3. Create donation order + redirect.
     $order = $this->donationOrderFactory->createDonationOrder($variation, $custom_amount);
     return new RedirectResponse(
       Url::fromRoute('commerce_checkout.form', ['commerce_order' => $order->id()])->setAbsolute()->toString(),
@@ -706,6 +694,8 @@ git commit -m "feat(donation): add /donate/start controller"
 
 ## Task 6: Create `donation-tier-card` SDC
 
+**Superseded on 2026-04-28:** do not implement this as a Canvas-placeable SDC. The donation card markup now lives in `web/modules/custom/lunar_shop/templates/donation-tier-cards.html.twig`, rendered only by `DonationTierCardsBlock`.
+
 The SDC renders one tier card. It supports two modes via the `is_custom` prop: fixed (price + CTA button) or custom (amount input + CTA button).
 
 **Files:**
@@ -725,8 +715,6 @@ props:
   required:
     - tier_name
     - variation_id
-    - form_action
-    - csrf_token
     - is_custom
   properties:
     tier_name:
@@ -753,16 +741,6 @@ props:
       description: ID of the Commerce variation this card represents.
       examples:
         - 2
-    form_action:
-      type: string
-      title: Form action URL
-      description: POST endpoint the card form submits to.
-      examples:
-        - /donate/start
-    csrf_token:
-      type: string
-      title: CSRF token
-      description: Server-rendered Drupal CSRF token for the donation start form.
     is_custom:
       type: boolean
       title: Custom amount mode
@@ -808,8 +786,7 @@ props:
   }
 ).apply({ mode: is_custom ? 'custom' : 'fixed' }) %}
 
-<form method="post" action="{{ form_action }}" class="{{ card_classes }}">
-  <input type="hidden" name="form_token" value="{{ csrf_token }}">
+<form method="post" action="{{ path('lunar_shop.donation.start') }}" class="{{ card_classes }}">
   <input type="hidden" name="variation_id" value="{{ variation_id }}">
 
   <div class="donation-tier-card--header flex flex-col gap-2">
@@ -877,6 +854,8 @@ git commit -m "feat(donation): add donation-tier-card SDC"
 
 ## Task 7: Create `donation-tier-list` SDC
 
+**Superseded on 2026-04-28:** do not implement this as a Canvas-placeable SDC. The donation grid now lives in `web/modules/custom/lunar_shop/templates/donation-tier-cards.html.twig`, rendered only by `DonationTierCardsBlock`.
+
 This wraps a row of `donation-tier-card`s.
 
 **Files:**
@@ -895,21 +874,11 @@ props:
   type: object
   required:
     - tiers
-    - form_action
-    - csrf_token
   properties:
     tiers:
       type: array
       title: Tiers
       description: Array of tier card props (see donation-tier-card schema).
-    form_action:
-      type: string
-      title: Form action URL
-      examples:
-        - /donate/start
-    csrf_token:
-      type: string
-      title: CSRF token
 ```
 
 - [ ] **Step 2: Create the Twig template**
@@ -922,10 +891,7 @@ props:
     {{
       include(
         'lunar_archive_initiative:donation-tier-card',
-        tier|merge({
-          form_action: form_action,
-          csrf_token: csrf_token
-        }),
+        tier,
         with_context: false
       )
     }}
@@ -952,7 +918,7 @@ git commit -m "feat(donation): add donation-tier-list SDC"
 
 ## Task 8: Create `DonationTierCardsBlock` plugin
 
-A block plugin that loads donation variations, generates a CSRF token, and renders the `donation-tier-list` SDC.
+A block plugin that loads donation variations, starts/persists an anonymous session, generates the donation form CSRF token, and renders the internal donation tier grid template.
 
 **Files:**
 - Create: `web/modules/custom/lunar_shop/src/Plugin/Block/DonationTierCardsBlock.php`
@@ -968,11 +934,9 @@ declare(strict_types=1);
 
 namespace Drupal\lunar_shop\Plugin\Block;
 
-use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
-use Drupal\lunar_shop\Controller\DonationController;
 use Drupal\lunar_shop\Service\DonationOrderFactory;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -990,7 +954,6 @@ final class DonationTierCardsBlock extends BlockBase implements ContainerFactory
     string $plugin_id,
     array $plugin_definition,
     private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly CsrfTokenGenerator $csrfTokenGenerator,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
@@ -1006,7 +969,6 @@ final class DonationTierCardsBlock extends BlockBase implements ContainerFactory
       $plugin_id,
       $plugin_definition,
       $container->get('entity_type.manager'),
-      $container->get('csrf_token'),
     );
   }
 
@@ -1049,12 +1011,9 @@ final class DonationTierCardsBlock extends BlockBase implements ContainerFactory
       '#component' => 'lunar_archive_initiative:donation-tier-list',
       '#props' => [
         'tiers' => $tiers,
-        'form_action' => '/donate/start',
-        'csrf_token' => $this->csrfTokenGenerator->get(DonationController::CSRF_TOKEN_VALUE),
       ],
       '#cache' => [
         'tags' => ['commerce_product_variation_list:donation'],
-        'contexts' => ['session'],
       ],
     ];
   }
@@ -1062,7 +1021,7 @@ final class DonationTierCardsBlock extends BlockBase implements ContainerFactory
 }
 ```
 
-The `'session'` cache context is required because the CSRF token is per-session.
+The block must carry the `session` cache context because the generated form token is session-specific.
 
 - [ ] **Step 2: Rebuild caches**
 
@@ -1235,7 +1194,7 @@ git commit -m "feat(donation): repoint navbar Fund the Vault CTA to /donate"
 
 **Files:**
 - Modify: `scripts/setup-commerce-008.php`
-- Create: `config/sync/redirect.redirect.<uuid>.yml` (UUID generated when first exported)
+- Redirect entity created by `scripts/setup-commerce-008.php` (the installed Redirect module stores redirects as content entities in this project, not config entities)
 - Modify: `config/sync/views.view.shop_catalog.yml`
 
 - [ ] **Step 1: Unpublish the donation product in the setup script**
@@ -1788,10 +1747,10 @@ The plan author ran the following self-review:
 **2. Placeholder scan:** No "TBD"/"TODO" in step bodies. The redirect config UUID is intentionally generated by Drupal on first export; the placeholder is `<uuid>` in the filename only.
 
 **3. Type consistency:**
-- `DonationOrderFactory::CSRF_TOKEN_VALUE` (in DonationController) is named `CSRF_TOKEN_VALUE`; the SDC and Block plugin both reference it via the constant. ✓
+- The donation block generates the CSRF token internally and the controller validates it; content authors do not pass form wiring props. ✓
 - `DonationOrderFactory::VARIATION_TYPE = 'donation'` matches the variation type id in Task 1. ✓
 - Block plugin id `lunar_shop_donation_tier_cards` matches the @Block annotation and the setup script's placement. ✓
-- SDC id `lunar_archive_initiative:donation-tier-card` is consistent. ✓
+- Donation tier card/list SDCs were intentionally removed; only the block component is exposed to Canvas. ✓
 
 **4. Known fragile points (flagged for the implementer)**:
 - Donation product ID assumed `4`. If the install assigns a different ID, update the redirect source in Task 11 and any test references.

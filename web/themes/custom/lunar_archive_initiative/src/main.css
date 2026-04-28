@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "../../../../modules/custom/lunar_shop/templates/**/*.twig";
+
 @import "../components/navbar/navbar.tailwind.css";
 @import "../components/anchor/anchor.tailwind.css";
 

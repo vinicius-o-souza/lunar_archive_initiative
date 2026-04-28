@@ -1,0 +1,81 @@
+{#
+/**
+ * @file
+ * Donation tier card grid rendered exclusively by the donation block.
+ */
+#}
+<div
+  class="donation-tier-list grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+>
+  {% for tier in tiers %}
+    {% set card_classes =
+      html_cva(
+        base: [
+          'donation-tier-card',
+          'flex flex-col items-stretch gap-5 rounded-xl border-2 border-transparent p-6',
+          'bg-[var(--surface-elevated)] text-[var(--foreground)]',
+          'transition-colors duration-150',
+          'hover:border-[var(--primary)]'
+        ],
+        variants: {
+          mode: {
+            fixed: '',
+            custom: 'bg-[var(--muted)]'
+          }
+        }
+      ).apply({
+        mode: tier.is_custom ? 'custom' : 'fixed'
+      })
+    %}
+
+    <form
+      method="post"
+      action="{{ path('lunar_shop.donation.start') }}"
+      class="{{ card_classes }}"
+    >
+      <input type="hidden" name="form_token" value="{{ csrf_token }}" />
+      <input
+        type="hidden"
+        name="variation_id"
+        value="{{ tier.variation_id }}"
+      />
+
+      <div class="donation-tier-card--header flex flex-col gap-2">
+        <h3 class="text-lg font-semibold">{{ tier.tier_name }}</h3>
+        {% if not tier.is_custom and tier.price_display %}
+          <p class="text-3xl font-bold text-[var(--primary)]">
+            {{ tier.price_display }}
+          </p>
+        {% endif %}
+        {% if tier.blurb %}
+          <p class="text-sm opacity-80">
+            {{ tier.blurb }}
+          </p>
+        {% endif %}
+      </div>
+
+      {% if tier.is_custom %}
+        <label class="flex flex-col gap-2 text-sm">
+          <span>{{ 'Amount (USD)'|t }}</span>
+          <input
+            type="number"
+            name="amount"
+            min="{{ tier.custom_min|default(1) }}"
+            max="{{ tier.custom_max|default(10000) }}"
+            step="0.01"
+            required
+            class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
+            placeholder="{{ '50.00'|t }}"
+          />
+        </label>
+      {% endif %}
+
+      <button
+        type="submit"
+        class="mt-auto inline-flex items-center justify-center rounded-full bg-[var(--primary)] px-6 py-3 font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+      >
+        {{ tier.cta_label }}
+      </button>
+    </form>
+  {% endfor %}
+</div>

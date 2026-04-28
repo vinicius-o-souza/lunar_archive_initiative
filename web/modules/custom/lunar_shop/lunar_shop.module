@@ -1,0 +1,70 @@
+<?php
+
+/**
+ * @file
+ * Module hooks for Lunar Shop.
+ */
+
+declare(strict_types=1);
+
+use Drupal\commerce_order\Entity\OrderInterface;
+
+/**
+ * Implements hook_mail_alter().
+ *
+ * @param array<string, mixed> $message
+ *   The mail message values.
+ */
+function lunar_shop_mail_alter(array &$message): void {
+  if ($message['id'] !== 'commerce_order_receipt') {
+    return;
+  }
+
+  $params = $message['params'] ?? [];
+  if (!is_array($params)) {
+    return;
+  }
+
+  $order = $params['order'] ?? NULL;
+  if (!$order instanceof OrderInterface || $order->bundle() !== 'donation') {
+    return;
+  }
+
+  $build = [
+    '#theme' => 'lunar_shop_donation_receipt',
+    '#order' => $order,
+    '#order_number' => $order->getOrderNumber(),
+    '#total' => $order->getTotalPrice(),
+  ];
+
+  /** @var \Drupal\Core\Render\RendererInterface $renderer */
+  $renderer = \Drupal::service('renderer');
+  $message['body'] = [(string) $renderer->renderInIsolation($build)];
+  $message['subject'] = t('Thank you for your donation to the Lunar Archive Initiative');
+}
+
+/**
+ * Implements hook_theme().
+ *
+ * @return array<string, array{variables: array<string, mixed>, template: string}>
+ *   Theme hook definitions.
+ */
+function lunar_shop_theme(): array {
+  return [
+    'lunar_shop_donation_receipt' => [
+      'variables' => [
+        'order' => NULL,
+        'order_number' => NULL,
+        'total' => NULL,
+      ],
+      'template' => 'donation-receipt',
+    ],
+    'lunar_shop_donation_tier_cards' => [
+      'variables' => [
+        'tiers' => [],
+        'csrf_token' => '',
+      ],
+      'template' => 'donation-tier-cards',
+    ],
+  ];
+}

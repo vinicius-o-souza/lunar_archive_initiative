@@ -4,9 +4,9 @@
  * Wrapper for the shop catalog view — centred container + hero intro.
  */
 #}
-<section class="mx-auto w-full max-w-6xl px-4 py-12 md:py-20 text-foreground">
+<section class="mx-auto w-full max-w-6xl px-4 py-12 text-foreground md:py-20">
   <header class="mx-auto mb-12 max-w-2xl text-center">
-    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+    <p class="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
       {{ 'Fund the Vault'|t }}
     </p>
     <p class="mt-4 text-muted-foreground">
@@ -17,10 +17,14 @@
   {% if rows %}
     {{ rows }}
   {% elseif empty %}
-    <div class="text-center text-muted-foreground">{{ empty }}</div>
+    <div class="text-center text-muted-foreground">
+      {{ empty }}
+    </div>
   {% endif %}
 
   {% if pager %}
-    <div class="mt-10">{{ pager }}</div>
+    <div class="mt-10">
+      {{ pager }}
+    </div>
   {% endif %}
 </section>

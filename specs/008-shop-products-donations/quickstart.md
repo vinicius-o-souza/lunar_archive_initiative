@@ -80,9 +80,9 @@ Navigate to `/admin/commerce/product-bundles/default/fields`:
 - `body` — Text (formatted), machine name: `body`
 
 **Add custom field**:
-- **Field name**: Images
-- **Machine name**: `field_images`
-- **Type**: Image (unlimited cardinality)
+- **Field name**: Image
+- **Machine name**: `field_image`
+- **Type**: Image (single cardinality)
 - **Widget**: Image
 - **Settings**: Max 5MB, PNG/JPG only
 
@@ -198,7 +198,7 @@ Via Drupal admin → `/admin/commerce/products` or `/admin/commerce/products/add
 
 1. **Title**: "Vault Access - Standard"
 2. **Description**: "Access to the Lunar Archive Vault with standard features."
-3. **Images**: Upload a test image
+3. **Image**: Upload a test image
 4. **Status**: Published
 5. Click "Create product"
 

@@ -58,7 +58,12 @@ CSS:            TailwindCSS v4 compiled into lunar_archive_initiative theme
                   except src/theme.css (SC-001 rule)
 Forms:          Drupal Webform module (contact_form, careers_application)
 Views:          Drupal Views module — all listing pages and embeds
+Commerce:       Drupal Commerce + Payment Example only (demo payments)
+                  Shop products and donations use separate order pipelines.
 Custom comps:   Drupal SDC (Single Directory Components) in lunar_archive_initiative
+Quality gate:   All PHP code must pass `ddev exec vendor/bin/phpstan analyse`
+                  and `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom`
+                  before merge
 ```
 
 ### Disallowed
@@ -67,6 +72,8 @@ Custom comps:   Drupal SDC (Single Directory Components) in lunar_archive_initia
 - No real payment processing or API calls
 - No JavaScript that depends on external CDNs not bundled in the theme
 - No hardcoded content in Twig templates that belongs in a content type field
+- No donation-as-product checkout UX. Donations belong on `/donate` with a dedicated
+  donation order type and checkout flow.
 
 ---
 
@@ -238,7 +245,7 @@ Display: Full — Canvas Experience Builder manages all page assembly.
 | Price | field_price | Decimal | |
 | Short description | field_short_description | Text (plain) | Teaser card |
 | Full description | field_full_description | Rich text | Product detail page |
-| Images | field_images | Media, multiple | First image = hero |
+| Image | field_image | Media, single | Product image for catalog and detail displays |
 | Specs | field_specs | Paragraph or key-value | Rendered as HTML table |
 | Related products | field_related_products | Entity ref, multiple, self | View: lai_related_products |
 | Related post | field_related_post | Entity ref to article | Conditional link on detail |
@@ -573,16 +580,15 @@ S1  cta                 background:primary, text_align:left, level:1
       "The Earth-Side Shop" / "Physical artifacts for the discerning archivist."
 
 S2  section             background:primary, 1col
-      View embed: lai_shop
-        Physical Goods tab → card teaser, 3-col
-        Archive Plans tab  → card-pricing
+      Canvas block: Shop catalog: Shop catalog block
+        Product cards: image, title, details link
       footer_slot: text "All sales fictional. Shipping to Moon not included."
 ```
 
 ### Product Detail (`/shop/[slug]`) — Full display mode on `lai_product`
 ```
 S1  hero-billboard      height:large, flex_position:bottom-left, overlay:40%
-      media: field_images[0]
+      media: field_image
       [badge category] + [H1 5xl inverted]
 
 S2  section             background:white, 2col 50/50, mobile:1col
@@ -988,6 +994,19 @@ All components and Canvas assemblies must meet these requirements. No exceptions
 - Haven `accordion`: ensure `aria-expanded` is present on trigger button
 - Drupal Webform confirmation messages: verify `role="status"` for screen reader announcement
 - Mobile touch targets: minimum `44px` height on all interactive elements
+
+### Implementation Quality Gate
+
+- All PHP code changes must pass:
+  - `ddev exec vendor/bin/phpstan analyse`
+  - `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom`
+- Drupal Commerce product purchases and one-time donations must remain separate when
+  their checkout intent differs. Donations use `/donate`, a dedicated donation variation
+  type, donation order item type, donation order type, and donation checkout flow.
+- Demo Commerce content that cannot be exported as config must be managed by idempotent
+  setup scripts. Rerunning the script must not duplicate products, Canvas pages, or
+  donation variations.
+- Payment Example is the only payment gateway permitted for this portfolio build.
 
 
 *Document: Lunar Archive Initiative — CONSTITUTION.md*

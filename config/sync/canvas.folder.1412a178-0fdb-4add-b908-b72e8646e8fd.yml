@@ -14,3 +14,4 @@ items:
   - block.views_block.projects-latest
   - block.views_block.projects-related
   - block.views_block.recent_pages-block_recent_pages
+  - block.views_block.shop_catalog-block_1

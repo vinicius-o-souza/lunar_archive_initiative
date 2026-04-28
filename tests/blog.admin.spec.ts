@@ -61,7 +61,7 @@ test.describe('US3 — full blog post Canvas template (admin view)', () => {
   });
 
   test('US3: static CTA section is present', async ({ page }) => {
-    const cta = page.locator('section.cq-full');
+    const cta = page.locator('section.cq-full').filter({ hasText: /preserving your own data/i });
     await expect(cta).toBeVisible();
     await expect(cta.getByRole('heading', { name: /preserving your own data/i })).toBeVisible();
   });

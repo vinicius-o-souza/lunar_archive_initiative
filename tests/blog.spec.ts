@@ -66,7 +66,7 @@ test.describe('US1 — full blog post (all fields)', () => {
   });
 
   test('US1: static CTA section is present', async ({ page }) => {
-    const cta = page.locator('section.cq-full');
+    const cta = page.locator('section.cq-full').filter({ hasText: /preserving your own data/i });
     await expect(cta).toBeVisible();
     await expect(cta.getByRole('heading', { name: /preserving your own data/i })).toBeVisible();
   });

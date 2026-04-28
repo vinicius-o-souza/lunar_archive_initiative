@@ -83,7 +83,7 @@ This feature implements a unified e-commerce shop with products and donations fl
   - Status: product id 2, variation sku `vault-std-001`, price $25, stock 100.
 
 - [x] T012 [P] Export configuration after setup
-  - Status: `ddev drush config:export --yes` run; new YAML files: `commerce_product.commerce_product_type.donation.yml`, `field.field.commerce_product.default.field_images.yml`, `field.field.commerce_product_variation.default.field_stock.yml`, plus storage + view/form displays.
+  - Status: `ddev drush config:export --yes` run; new YAML files: `commerce_product.commerce_product_type.donation.yml`, `field.field.commerce_product.default.field_image.yml`, `field.field.commerce_product_variation.default.field_stock.yml`, plus storage + view/form displays.
 
 ---
 
@@ -117,10 +117,10 @@ This feature implements a unified e-commerce shop with products and donations fl
 **Step 3.2: Create Product Display & Catalog Page**
 
 - [x] T014 [P] [US1] Create Views display for product catalog
-  - Status: new view `shop_catalog` created at `config/sync/views.view.shop_catalog.yml`. Renders published products + donations as a responsive card grid with image (first `field_images`), linked title, and a "View details" entity link. Sorts by type ASC then title ASC so products appear before donations.
+  - Status: new view `shop_catalog` created at `config/sync/views.view.shop_catalog.yml`. Renders published default products as a responsive card grid with the single `field_image` image, linked title, and a "View details" entity link. Exposed as a Views block for Canvas placement.
 
 - [x] T015 [P] [US1] Create Canvas shop page with product catalog block
-  - Status: Views page display at `/shop` replaces the Canvas page for v1. Two template overrides style the result with TailwindCSS: `views-view--shop-catalog.html.twig` (hero + container) and `views-view-unformatted--shop-catalog.html.twig` (responsive grid). If a richer, editor-composable shop page is needed later, the Views block can be dropped into a Canvas node — no further setup required.
+  - Status: `shop_catalog` now exposes `block_1` as the Canvas component `block.views_block.shop_catalog-block_1`. The `/shop` route is expected to be a Canvas page assembled by editors, with this block placed into the page instead of using a Views page display.
 
 **Step 3.3: Style Product Pages**
 
@@ -188,10 +188,10 @@ This feature implements a unified e-commerce shop with products and donations fl
 **Step 4.2: Display Donations in Shop**
 
 - [x] T027 [P] [US2] Update Views to include donation product in catalog
-  - Status: the `shop_catalog` view filters on `type IN (default, donation)` and sorts by type ASC so the Donation product renders alongside the two Vault products on `/shop`.
+  - Status: superseded by the donation redesign. The `shop_catalog` block filters to `type IN (default)` so one-time donations stay on `/donate` and do not render in the shop catalog.
 
 - [x] T028 [P] [US2] Add donation section to Canvas shop page
-  - Status: the Donation card lives in the main catalog grid rather than a dedicated "donate" section. The donation product detail page (`/product/4`) already renders with its own dedicated template (`commerce-product--donation.html.twig`) including the "Fund the Vault" tagline and tier selector. If a separate hero/CTA section is desired later, drop the `shop_catalog` block into a Canvas node alongside additional hero content.
+  - Status: superseded by the donation redesign. Donations live on `/donate` through the custom tier-card block/form flow; the Canvas shop page should place only the `shop_catalog` Views block for default products.
 
 **Step 4.3: Handle Custom Donation Amount**
 

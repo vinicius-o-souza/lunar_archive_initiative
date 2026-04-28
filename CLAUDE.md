@@ -46,6 +46,10 @@ npm run build    # Tailwind CSS compile → build/main.min.css
 npx playwright test                          # full suite
 npx playwright test --project=setup          # authenticate admin once
 npx playwright test tests/<feature>.spec.ts  # specific feature
+
+# PHP quality (required after custom PHP changes)
+ddev exec vendor/bin/phpstan analyse
+ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom
 ```
 
 ## Code Style
@@ -105,6 +109,15 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 - **Card**: Uses extended `card` SDC with `description` and `tags` props; tags rendered via internal `tag-list` include.
 - Featured image field (`field_featured_image`) requires null guard at the `card` level to prevent broken layout.
 
+### Commerce Donations
+- Product purchases and one-time donations use separate Commerce pipelines when their UX differs.
+- Donations live at `/donate`, not in the shop catalog, and use dedicated donation variation, order item, order type, and checkout flow config.
+- The shop catalog is a Views block (`shop_catalog:block_1`) exposed to Canvas, not a standalone Views page route; create `/shop` as a Canvas page and place the block there.
+- Default Commerce products use one `field_image` image. Keep the field storage cardinality at `1`; do not reintroduce multi-image product galleries without a new spec change.
+- Donation tier forms must generate CSRF tokens server-side; do not author tokens in Canvas content.
+- Non-exportable demo content (products, Canvas pages) must be created by idempotent setup scripts that are safe to rerun.
+- Payment Example is demo-only. Do not add a real payment gateway without a new spec and constitution update.
+
 ## Features Completed
 
 | # | Feature | Branch | Spec | Tests |
@@ -115,6 +128,7 @@ npx playwright test tests/<feature>.spec.ts  # specific feature
 | 004 | Design System (tokens, typography, animations, hex refactor) | `004-design-system` | `specs/004-design-system/` | `tests/design-system.spec.ts` |
 | 005 | Canvas Utility Pages (content pages via Canvas XB with SDC slots) | `005-canvas-utility-pages` | `specs/005-canvas-utility-pages/` | `tests/utility-pages.spec.ts` |
 | 006 | Blog Canvas Templates (full post & card display modes via Canvas XB) | `006-blog-canvas-templates` | `specs/006-blog-canvas-templates/` | `tests/blog.spec.ts`, `tests/blog.admin.spec.ts` |
+| 008 | Shop Products and Donations (Commerce catalog + standalone donation checkout) | `008-shop-products-donations` | `specs/008-shop-products-donations/` | `tests/shop.spec.ts`, `tests/shop.admin.spec.ts` |
 
 ## Next Feature Checklist
 
@@ -124,12 +138,13 @@ Before starting any new feature:
 3. Run `/speckit.plan` to generate plan.md, research.md, data-model.md, contracts/
 4. Run `/speckit.tasks` to generate tasks.md
 5. Run `/speckit.implement` to execute tasks
-6. Ensure `npx playwright test` passes before merging
+6. Ensure PHPStan, PHPCS, and `npx playwright test` pass before merging
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->
 
 ## Recent Changes
 - 007-pantheon-drupal-setup: Added PHP 8.x, Drupal 11 (Drupal CMS 2.0) + Composer (PHP dependency mgmt), Git (version control), Pantheon hosting platform, Pantheon CLI
+- 008-shop-products-donations: Added Drupal Commerce shop products, standalone `/donate` checkout, Payment Example demo gateway, PHPStan/PHPCS quality gate
 - 006-blog-canvas-templates: Added PHP 8.x (Drupal CMS 2.0), Twig 3 + Canvas Experience Builder, SDC (Single Directory Components), TailwindCSS v4
 - 005-canvas-utility-pages: Added PHP 8.x (Drupal CMS 2.0) / Twig 3 + Canvas Experience Builder, `lunar_archive_initiative` theme SDCs, Playwright

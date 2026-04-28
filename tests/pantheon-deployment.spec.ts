@@ -44,7 +44,7 @@ test.describe('US1 — Code Deployed to Pantheon via Git', () => {
     // Verify config was imported by checking that core features from config work
     // (navigation, footer, forms are all defined in config/sync/)
     await page.goto('/');
-    const nav = page.locator('nav').first();
+    const nav = page.locator('header[role="banner"] nav[aria-label]').first();
     await expect(nav).toBeVisible();
     const footer = page.locator('footer').first();
     await expect(footer).toBeVisible();
@@ -84,7 +84,7 @@ test.describe('US2 — Drupal Installation & Configuration', () => {
     // Verify theme is active by checking for theme-specific components
     const header = page.locator('header[role="banner"]');
     await expect(header).toBeVisible();
-    const navbar = page.locator('[class*="navbar"]');
+    const navbar = page.locator('.navbar').first();
     await expect(navbar).toBeVisible();
   });
 

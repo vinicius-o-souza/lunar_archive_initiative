@@ -18,13 +18,14 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  */
 final class DonationController extends ControllerBase {
 
-  public const CSRF_TOKEN_VALUE = 'lunar_shop.donate-start';
-
   public function __construct(
     private readonly DonationOrderFactory $donationOrderFactory,
     private readonly CsrfTokenGenerator $csrfTokenGenerator,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): self {
     return new self(
       $container->get('lunar_shop.donation_order_factory'),
@@ -32,11 +33,14 @@ final class DonationController extends ControllerBase {
     );
   }
 
+  /**
+   * Starts a donation checkout from a submitted donation tier form.
+   */
   public function start(Request $request): RedirectResponse {
     // 1. Validate CSRF token.
     $token = (string) $request->request->get('form_token', '');
-    if (!$this->csrfTokenGenerator->validate($token, self::CSRF_TOKEN_VALUE)) {
-      throw new AccessDeniedHttpException('Invalid form token.');
+    if (!$this->csrfTokenGenerator->validate($token, DonationOrderFactory::CSRF_TOKEN_VALUE)) {
+      throw new AccessDeniedHttpException('Invalid donation form token.');
     }
 
     // 2. Load + validate variation.
@@ -70,6 +74,9 @@ final class DonationController extends ControllerBase {
     );
   }
 
+  /**
+   * Redirects back to the standalone donation page.
+   */
   private function redirectToDonate(): RedirectResponse {
     return new RedirectResponse(Url::fromUserInput('/donate')->setAbsolute()->toString(), 303);
   }

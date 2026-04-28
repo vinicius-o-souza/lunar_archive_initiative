@@ -8,7 +8,8 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Playwright tests are mandatory for this project. Every user story and
+acceptance scenario must map to anonymous and/or admin Playwright coverage.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -156,6 +157,10 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Run PHPStan if custom PHP changed: `ddev exec vendor/bin/phpstan analyse`
+- [ ] TXXX Run PHPCS if custom PHP changed: `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom`
+- [ ] TXXX Run setup-script idempotency check if Drupal content entities are created outside config export
+- [ ] TXXX Run full Playwright suite: `npx playwright test`
 
 ---
 
@@ -178,7 +183,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Playwright tests MUST be written for every acceptance scenario
 - Models before services
 - Services before endpoints
 - Core implementation before integration
@@ -198,7 +203,7 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
+# Launch all tests for User Story 1 together:
 Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
 Task: "Integration test for [user journey] in tests/integration/test_[name].py"
 
@@ -245,7 +250,8 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- Verify Playwright tests cover every acceptance scenario
+- PHPStan and PHPCS are required for any custom PHP changes
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

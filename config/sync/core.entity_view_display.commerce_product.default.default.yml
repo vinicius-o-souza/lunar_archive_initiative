@@ -5,7 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_type.default
     - field.field.commerce_product.default.body
-    - field.field.commerce_product.default.field_images
+    - field.field.commerce_product.default.field_image
     - image.style.large
   module:
     - commerce_product
@@ -25,7 +25,7 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  field_images:
+  field_image:
     type: image
     label: hidden
     settings:

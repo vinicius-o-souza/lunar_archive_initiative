@@ -6,6 +6,3 @@ parameters:
 
   excludePaths:
     - web/modules/custom/*/tests/fixtures/*
-
-  drupal:
-    drupal_root: web

@@ -1,0 +1,9 @@
+uuid: 3282adc8-7247-4a3d-ba29-b5aa12ab884f
+langcode: en
+status: true
+dependencies: {  }
+name: 'Lunar Shop'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.lunar_shop_donation_tier_cards

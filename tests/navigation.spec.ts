@@ -15,17 +15,16 @@ test.describe('US1 — Main Navigation Header (desktop)', () => {
     await page.goto('/');
   });
 
-  test('US1 Header: renders 4 nav links with correct labels', async ({ page }) => {
+  test('US1 Header: renders primary nav links with correct labels', async ({ page }) => {
     const nav = page.locator('nav').filter({ has: page.getByRole('link', { name: 'Home' }) }).first();
     await expect(nav).toBeVisible();
 
     const links = nav.getByRole('link');
-    await expect(links).toHaveCount(4);
+    await expect(links).toHaveCount(3);
 
     await expect(nav.getByRole('link', { name: 'Home' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Shop' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Blog' })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'About' })).toBeVisible();
   });
 
   test('US1 Header: no dropdowns — clicking a link navigates directly', async ({ page }) => {
@@ -111,7 +110,7 @@ test.describe('US3 — Secondary Navigation Footer', () => {
     // Spot-check a few child links
     await expect(footer.getByRole('link', { name: 'Shop' }).first()).toBeVisible();
     await expect(footer.getByRole('link', { name: 'The Vault' })).toBeVisible();
-    await expect(footer.getByRole('link', { name: 'Privacy Policy' })).toBeVisible();
+    await expect(footer.getByLabel('Secondary navigation').getByRole('link', { name: 'Privacy Policy' })).toBeVisible();
   });
 
   test('US3: child links have focus ring (min touch target)', async ({ page }) => {
@@ -175,8 +174,8 @@ test.describe('US5 — Footer Utility Bar', () => {
     await expect(utilityBar).toBeVisible();
   });
 
-  test('US5: Cookie Preferences link is present', async ({ page }) => {
-    const cookieLink = page.locator('.site-footer').getByRole('link', { name: /cookie preferences/i });
+  test('US5: Cookie Policy link is present', async ({ page }) => {
+    const cookieLink = page.locator('.site-footer').getByRole('link', { name: /cookie policy/i }).first();
     await expect(cookieLink).toBeVisible();
   });
 

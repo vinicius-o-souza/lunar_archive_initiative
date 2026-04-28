@@ -7,7 +7,6 @@ namespace Drupal\lunar_shop\Service;
 use Drupal\commerce_cart\CartManagerInterface;
 use Drupal\commerce_cart\CartProviderInterface;
 use Drupal\commerce_order\Entity\OrderInterface;
-use Drupal\commerce_order\Entity\OrderItemInterface;
 use Drupal\commerce_price\Price;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
 use Drupal\commerce_store\CurrentStoreInterface;
@@ -25,6 +24,7 @@ final class DonationOrderFactory {
   public const VARIATION_TYPE = 'donation';
   public const ORDER_TYPE = 'donation';
   public const ORDER_ITEM_TYPE = 'donation';
+  public const CSRF_TOKEN_VALUE = 'lunar_shop.donate-start';
 
   public function __construct(
     private readonly CartProviderInterface $cartProvider,
@@ -87,6 +87,9 @@ final class DonationOrderFactory {
     $unit_price = $is_custom_amount
       ? new Price(number_format($custom_amount, 2, '.', ''), 'USD')
       : $variation->getPrice();
+    if ($unit_price === NULL) {
+      throw new \LogicException(sprintf('Donation variation %s has no price.', $variation->id()));
+    }
 
     $store = $this->currentStore->getStore();
 

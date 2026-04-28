@@ -31,7 +31,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+| Gate | Requirement | Result |
+|------|-------------|--------|
+| Content model | Content, listings, Canvas assemblies, and non-exportable demo content are modeled in Drupal; idempotent setup scripts are planned where config export is not possible. | [PASS/FAIL + notes] |
+| Theme discipline | Theme changes stay inside `lunar_archive_initiative`, use existing SDCs where practical, and obey SC-001 token rules. | [PASS/FAIL + notes] |
+| PHP quality | Any custom PHP has a justified module/service boundary and will pass `ddev exec vendor/bin/phpstan analyse` plus `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom`. | [PASS/FAIL/N/A + notes] |
+| Commerce separation | Product purchases and donations use separate Commerce pipelines when their checkout intent differs; Payment Example remains demo-only. | [PASS/FAIL/N/A + notes] |
+| Accessibility | Keyboard, focus, ARIA, labels, contrast, and 44px touch-target coverage are designed into the implementation. | [PASS/FAIL + notes] |
+| Playwright coverage | Every user story and acceptance scenario maps to anonymous and/or admin Playwright tests. | [PASS/FAIL + notes] |
 
 ## Project Structure
 

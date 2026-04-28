@@ -5,7 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_type.default
     - field.field.commerce_product.default.body
-    - field.field.commerce_product.default.field_images
+    - field.field.commerce_product.default.field_image
     - image.style.thumbnail
   module:
     - commerce
@@ -36,7 +36,7 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_images:
+  field_image:
     type: image_image
     weight: 3
     region: content

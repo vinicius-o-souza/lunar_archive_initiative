@@ -4,21 +4,13 @@
  * Empty shopping cart state.
  */
 #}
-{% set wrapper = html_cva(
-  base: [
-    'mx-auto w-full max-w-xl',
-    'px-4 py-20 md:py-28',
-    'text-center text-foreground'
-  ]
-) %}
+{% set wrapper = html_cva(base: ['mx-auto w-full max-w-xl', 'px-4 py-20 md:py-28', 'text-center text-foreground']) %}
 
 <div class="{{ wrapper.apply({}) }}">
   <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[var(--surface-overlay)] text-4xl text-muted-foreground">
     ∅
   </div>
-  <h1 class="mb-3 text-3xl font-semibold text-primary md:text-4xl">
-    {{ 'Your cart is empty'|t }}
-  </h1>
+  <h1 class="mb-3 text-3xl font-semibold text-primary md:text-4xl">{{ 'Your cart is empty'|t }}</h1>
   <p class="mb-8 text-muted-foreground">
     {{ 'No relics yet. Browse the shop to begin your collection.'|t }}
   </p>

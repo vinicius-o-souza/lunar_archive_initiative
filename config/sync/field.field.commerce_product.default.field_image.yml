@@ -1,17 +1,17 @@
-uuid: 0c03b04f-8507-4e7f-a550-0c9d7089197f
+uuid: b22a3d50-016d-4db1-b805-f30962efda14
 langcode: en
 status: true
 dependencies:
   config:
     - commerce_product.commerce_product_type.default
-    - field.storage.commerce_product.field_images
+    - field.storage.commerce_product.field_image
   module:
     - image
-id: commerce_product.default.field_images
-field_name: field_images
+id: commerce_product.default.field_image
+field_name: field_image
 entity_type: commerce_product
 bundle: default
-label: Images
+label: Image
 description: ''
 required: false
 translatable: true

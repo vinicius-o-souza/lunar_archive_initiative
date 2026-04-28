@@ -1,0 +1,22 @@
+uuid: 41947a05-5c45-4a8a-ae1d-152171af3560
+langcode: en
+status: true
+dependencies:
+  module:
+    - lunar_shop
+active_version: d1fafb43d388082b
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: lunar_shop_donation_tier_cards
+        label: 'Donation Tier Cards'
+        label_display: '0'
+        provider: lunar_shop
+    fallback_metadata:
+      slot_definitions: null
+label: 'Donation Tier Cards'
+id: block.lunar_shop_donation_tier_cards
+provider: lunar_shop
+source: block
+source_local_id: lunar_shop_donation_tier_cards

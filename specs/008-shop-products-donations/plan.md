@@ -151,7 +151,7 @@ tests/
 
 **1. data-model.md**
 - Product entity (Drupal Commerce Product bundle: `default`)
-  - Fields: title, body (description), field_images, price (variation-level field), SKU, status (published)
+  - Fields: title, body (description), field_image, price (variation-level field), SKU, status (published)
   - Validation: price >0, images required, title unique per product
 - Donation Product (Drupal Commerce Product bundle: `donation`)
   - Fields: title, body (description), status (published)

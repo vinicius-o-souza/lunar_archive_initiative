@@ -4,55 +4,29 @@
  * Two-column checkout layout.
  */
 #}
-{% set wrapper = html_cva(
-  base: [
-    'mx-auto w-full max-w-6xl',
-    'px-4 py-10 md:py-16',
-    'text-foreground'
-  ]
-) %}
+{% set wrapper = html_cva(base: ['mx-auto w-full max-w-6xl', 'px-4 py-10 md:py-16', 'text-foreground']) %}
 
-{% set grid = html_cva(
-  base: [
-    'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px]',
-    'gap-8 lg:gap-12'
-  ]
-) %}
+{% set grid = html_cva(base: ['grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px]', 'gap-8 lg:gap-12']) %}
 
-{% set main = html_cva(
-  base: [
-    'rounded-2xl border border-[var(--border)] bg-card',
-    'p-6 md:p-8',
-    'flex flex-col gap-6'
-  ]
-) %}
+{% set main = html_cva(base: ['rounded-2xl border border-[var(--border)] bg-card', 'p-6 md:p-8', 'flex flex-col gap-6']) %}
 
-{% set sidebar = html_cva(
-  base: [
-    'rounded-2xl border border-[var(--border)] bg-[var(--surface-overlay)]',
-    'p-6',
-    'h-fit lg:sticky lg:top-8',
-    'flex flex-col gap-4'
-  ]
-) %}
+{% set sidebar =
+  html_cva(base: ['rounded-2xl border border-[var(--border)] bg-[var(--surface-overlay)]', 'p-6', 'h-fit lg:sticky lg:top-8', 'flex flex-col gap-4'])
+%}
 
-{% set actions_bar = html_cva(
-  base: [
-    'mt-8 flex flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between'
-  ]
-) %}
+{% set actions_bar = html_cva(base: ['mt-8 flex flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between']) %}
 
 <div class="{{ wrapper.apply({}) }}">
   <div class="{{ grid.apply({}) }}">
     <div class="{{ main.apply({}) }}">
-      {% include '@lunar_archive_initiative/templates/includes/fictional-disclaimer.twig' with { style: 'default' } %}
+      {% include '@lunar_archive_initiative/templates/includes/fictional-disclaimer.twig' with {
+        style: 'default'
+      } %}
       {{ form|without('sidebar', 'actions') }}
     </div>
 
     <aside class="{{ sidebar.apply({}) }}">
-      <h2 class="text-lg font-semibold text-primary">
-        {{ 'Order summary'|t }}
-      </h2>
+      <h2 class="text-lg font-semibold text-primary">{{ 'Order summary'|t }}</h2>
       {{ form.sidebar }}
     </aside>
   </div>

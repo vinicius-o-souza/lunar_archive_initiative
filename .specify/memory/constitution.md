@@ -1,6 +1,73 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.7.0 → 1.7.1
+Reason: Shop catalog composition and product image field naming correction
+  (PATCH — clarifies Commerce build constraints; no principle added or removed).
+
+Changes in this amendment:
+  - Principle VIII: Clarified that the shop catalog is a Canvas-placeable Views block,
+    not a standalone Views page route.
+  - Principle VIII: Clarified that default Commerce products use the singular
+    `field_image` machine name with cardinality 1.
+  - AGENTS.md / CLAUDE.md / LUNAR_ARCHIVE_INITIATIVE.md: Updated Commerce memory and
+    page model notes to match `shop_catalog:block_1` and `field_image`.
+
+Templates requiring updates:
+  ✅ .specify/memory/constitution.md — updated (this file)
+  ✅ .specify/templates/plan-template.md — no change required
+  ✅ .specify/templates/spec-template.md — no change required
+  ✅ .specify/templates/tasks-template.md — no change required
+  ✅ AGENTS.md — updated
+  ✅ CLAUDE.md — updated
+  ✅ LUNAR_ARCHIVE_INITIATIVE.md — updated
+Follow-up TODOs: None.
+
+--- Prior amendment (1.6.0 → 1.7.0) summary ---
+Commerce/donation architecture and PHP quality gates from 008-shop-products-donations
+(MINOR).
+
+-->
+<!--
+SYNC IMPACT REPORT
+==================
+Version change: 1.6.0 → 1.7.0
+Reason: Commerce/donation architecture and PHP quality gates from
+  008-shop-products-donations (MINOR — new Commerce principle added and workflow
+  gates expanded; no principles removed or weakened).
+
+Changes in this amendment:
+  - Added Principle VIII: Commerce and Donation Separation.
+  - Principle III: Added exact DDEV commands for PHPStan and PHPCS and clarified
+    that PHPStan deprecations/warnings must be resolved, not ignored.
+  - Development Workflow: Added setup-script idempotency, config export/status,
+    static analysis, and Playwright gates for custom module/Commerce work.
+  - Stack Constraints: Added Drupal Commerce and Payment Example demo-only scope.
+  - AGENTS.md / CLAUDE.md: Added PHP quality commands and standalone donation
+    architecture notes.
+  - LUNAR_ARCHIVE_INITIATIVE.md: Added Commerce/donation stack rules and explicit
+    implementation quality commands.
+  - DRUPAL_CODING_STANDARDS.md: Added PHPStan array-shape/plugin-factory notes
+    and DDEV-based post-change commands.
+
+Templates requiring updates:
+  ✅ .specify/memory/constitution.md — updated (this file)
+  ✅ .specify/templates/plan-template.md — updated Constitution Check gates
+  ✅ .specify/templates/spec-template.md — no change required
+  ✅ .specify/templates/tasks-template.md — updated mandatory test/static-analysis tasks
+  ✅ AGENTS.md — updated
+  ✅ CLAUDE.md — updated
+  ✅ LUNAR_ARCHIVE_INITIATIVE.md — updated
+  ✅ DRUPAL_CODING_STANDARDS.md — updated
+Follow-up TODOs: None.
+
+--- Prior amendment (1.5.0 → 1.6.0) summary ---
+Design system discipline from 004-design-system (MINOR).
+
+-->
+<!--
+SYNC IMPACT REPORT
+==================
 Version change: 1.5.0 → 1.6.0
 Reason: Design system discipline from 004-design-system (MINOR — new rules added to
   Principle II, Stack Constraints updated, no principles removed or redefined).
@@ -247,10 +314,18 @@ non-negotiable requirements are:
   New hook implementations MUST NOT be added to `.module` files.
 - PHPStan MUST pass at the configured level with no suppressed errors before any commit
   touching custom PHP. PHPCS MUST pass against the `Drupal,DrupalPractice` standard.
+  The required commands are:
+  `ddev exec vendor/bin/phpstan analyse` and
+  `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom`.
+  Deprecation output from either tool MUST be resolved before the check is considered
+  clean.
 - Entity queries MUST always call `->accessCheck(TRUE)` or `->accessCheck(FALSE)` explicitly.
 - SQL string concatenation is prohibited. All database access MUST use the entity query API
   or parameterized `database` service queries.
 - Every concrete service MUST implement a corresponding interface.
+- Plugin factory arrays and render arrays MUST include PHPStan value types
+  (`array<string, mixed>` or tighter shapes). Commerce prices returned from purchasable
+  entities MUST be null-guarded before use.
 
 **Rationale**: Code quality is a primary portfolio signal. Violations directly undermine
 the project's stated purpose.
@@ -346,6 +421,38 @@ All components and Canvas assemblies MUST meet the following baseline. No except
 **Rationale**: Accessibility is a baseline quality gate, not an enhancement. A portfolio
 project that fails WCAG AA undermines the professional signal the site is meant to deliver.
 
+### VIII. Commerce and Donation Separation (NON-NEGOTIABLE)
+
+Shop products and donations MUST use distinct Commerce pipelines when their user intent
+differs. Purchases use the shop catalog, cart, default order item type, default order type,
+and default checkout flow. One-time donations use the dedicated `/donate` page, donation
+variation type, donation order item type, donation order type, and donation checkout flow.
+Donations MUST NOT be presented as ordinary catalog products or combined with shop cart
+items in one transaction.
+
+The shop catalog MUST be exposed as a Canvas-placeable Views block
+(`shop_catalog:block_1`) so `/shop` can be assembled as an editor-managed Canvas page.
+It MUST NOT own the `/shop` route through a standalone Views page display. Default shop
+products MUST use the singular `field_image` field with cardinality `1`; multi-image
+product galleries require a new feature specification.
+
+Donation tier UI MUST submit server-generated CSRF-protected forms. CSRF tokens MUST be
+created by executable code, never authored in Canvas content. Custom donation amounts MUST
+be validated server-side within the configured bounds before creating an order item.
+
+Commerce configuration MUST live in `config/sync/`. Drupal content entities that are not
+exportable as config, such as Canvas pages and demo products, MUST be created or updated
+by idempotent setup scripts. Those scripts MUST be safe to rerun and MUST preserve the
+separation between shop products and donations.
+
+Payment Example is the only permitted payment gateway for this portfolio build. Any real
+payment gateway or tax-deductible receipt language requires a new specification and a
+constitutional amendment.
+
+**Rationale**: Commerce is central to the shop feature, but donation intent is different
+from product purchase intent. Separate order pipelines keep checkout simple, prevent cart
+mixing, and make the demo architecture explicit.
+
 ## Stack Constraints
 
 The following technology choices are locked for the life of this project. They MUST NOT be
@@ -361,6 +468,7 @@ changed without a constitutional amendment (MINOR version bump or higher):
 | Heading fonts | Cormorant Garamond (locally hosted TTF — no CDN) |
 | Body fonts | Inter or DM Sans (locally hosted TTF — no CDN) |
 | Forms | Drupal Webform module (`contact_form`, `careers_application`) |
+| Commerce | Drupal Commerce with Payment Example only (demo payments) |
 | Local environment | DDEV |
 | PHP static analysis | PHPStan |
 | PHP code style | PHPCS (`Drupal,DrupalPractice` standard) |
@@ -390,6 +498,9 @@ The following process rules MUST be followed on every change:
 4. Caches MUST be cleared after any code or configuration change:
    `ddev drush cache:rebuild`.
 5. PHPStan and PHPCS MUST pass before any commit that touches custom PHP code.
+   Required commands:
+   - `ddev exec vendor/bin/phpstan analyse`
+   - `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom`
 6. The following files and directories MUST NOT be committed: `.env`, `settings.local.php`,
    `.ddev/config.local.yaml`, `vendor/`, and uploaded files under `web/sites/*/files`.
 7. Drupal core and contributed projects MUST NOT be edited in place.
@@ -418,6 +529,9 @@ The following process rules MUST be followed on every change:
     - Run `npx playwright test tests/<feature>.spec.ts` for anonymous tests.
     - Run `npx playwright test --project=admin tests/<feature>.admin.spec.ts` for admin tests.
     - All projects (chromium, firefox, webkit, Mobile Chrome) must pass.
+14. For Commerce/content setup scripts, run an idempotency check after implementation:
+    execute the script twice, rebuild caches, export config, and verify no unintended
+    config drift remains.
 
 ## Governance
 
@@ -447,4 +561,4 @@ decisions (design tokens, page structure, component props, copy requirements).
 - All code reviews MUST verify compliance with Principles III, II, VI, and VII before approval.
 - Agent guidance files (e.g., `AGENTS.md`) MUST remain consistent with this constitution.
 
-**Version**: 1.6.0 | **Ratified**: 2026-04-07 | **Last Amended**: 2026-04-14
+**Version**: 1.7.1 | **Ratified**: 2026-04-07 | **Last Amended**: 2026-04-28

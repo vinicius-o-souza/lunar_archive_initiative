@@ -17,7 +17,7 @@
 |-------|------|-----------|----------|-------|
 | `title` | Text | Max 255 chars; unique | Yes | Product name |
 | `body` | Text (formatted) | No constraints | No | Product description, markdown/HTML |
-| `field_images` | Image (multi) | MIME: PNG/JPG; <5MB each | No | Product showcase images; display first image in catalog |
+| `field_image` | Image (single) | MIME: PNG/JPG; <5MB | No | Product showcase image for catalog and detail displays |
 | `status` | Boolean | N/A | Yes | Published/unpublished toggle |
 | `created` | Timestamp | Auto | Yes | Product creation date |
 | `changed` | Timestamp | Auto | Yes | Last modified date |
@@ -206,7 +206,7 @@ Product: "Donation to Lunar Archive Vault"
 Product (default bundle)                  Product (donation bundle)
   ├─ title                                  ├─ title
   ├─ body                                   ├─ body
-  ├─ field_images                           └─ [1:many] Variations
+  ├─ field_image                            └─ [1:many] Variations
   └─ [1:many] Variations                         │
        │                                         └─ ProductVariation
        │                                              ├─ sku (donation-10, etc.)

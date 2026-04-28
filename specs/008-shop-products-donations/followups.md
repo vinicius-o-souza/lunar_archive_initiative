@@ -6,7 +6,7 @@ Items found during the post-implementation visual walkthrough on 2026-04-25 that
 
 **Status:** Not started — data task, not a code task.
 
-The two products (`Vault Access - Standard`, `Vault Access - Premium`) and the donation product have no values in `field_images`. The catalog and detail templates now handle the empty case gracefully (orbital SVG placeholder on cards; single-column collapse on detail), but the cards look identical because of it.
+The two products (`Vault Access - Standard`, `Vault Access - Premium`) and the donation product have no values in `field_image`. The catalog and detail templates now handle the empty case gracefully (orbital SVG placeholder on cards; single-column collapse on detail), but the cards look identical because of it.
 
 **To do:**
 - Upload at least one image per product via `/admin/commerce/products`.

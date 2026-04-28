@@ -27,7 +27,7 @@ component_tree:
     uuid: 6c998cca-7ba6-408f-9fbd-c58bfd196cae
     component_id: sdc.lunar_archive_initiative.button
     component_version: 0e9e84d691ccddc4
-    inputs: '{"variant":"light","outlined":false,"label":"Fund the vault","size":"medium","icon":"arrow-right","icon_first":false,"mobile_width":false,"disabled":false,"href":{"uri":"internal:\/shop#plans","options":[]}}'
+    inputs: '{"variant":"light","outlined":false,"label":"Fund the vault","size":"medium","icon":"arrow-right","icon_first":false,"mobile_width":false,"disabled":false,"href":{"uri":"internal:\/donate","options":[]}}'
   '0:logo:0':
     parent_uuid: e0c59672-0ef8-47d0-8793-696c97ba0af9
     slot: logo
